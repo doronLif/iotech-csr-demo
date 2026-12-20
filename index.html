@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IoTech CSR — Demo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23305f9c'/><path d='M9 21V13M16 21V8M23 21v-5' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+<style>
+:root{
+  --primary:#305f9c; --primary-dark:#254a7c; --primary-soft:#eaf1fa;
+  --bg:#f6f8fb; --card:#fff; --border:#e3e8ef; --border-strong:#d3dbe6;
+  --text:#1e293b; --muted:#64748b; --faint:#94a3b8;
+  --green:#15803d; --green-bg:#dcfce7; --gray:#64748b; --gray-bg:#eef2f6;
+  --amber:#b45309; --amber-bg:#fef3c7; --red:#b91c1c; --red-bg:#fee2e2;
+  --violet:#6d28d9; --violet-bg:#ede9fe;
+  --radius:12px; --shadow:0 1px 2px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.04);
+  --shadow-lg:0 20px 50px rgba(15,23,42,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--primary);text-decoration:none}
+[hidden]{display:none!important}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.muted{color:var(--muted)} .small{font-size:12px} .nowrap{white-space:nowrap}
+.spacer{flex:1}
+
+/* Demo strip */
+.demobar{background:#fffbeb;border-bottom:1px solid #fde68a;color:#854d0e;font-size:12.5px;padding:5px 20px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.demobar b{font-weight:600}
+
+/* Top bar */
+.topbar{background:var(--primary);color:#fff;height:58px;display:flex;align-items:center;padding:0 22px;gap:6px;position:sticky;top:0;z-index:40;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;margin-right:22px;letter-spacing:.1px;white-space:nowrap}
+.brand svg{width:26px;height:26px}
+.nav{display:flex;align-items:center;gap:2px;height:100%}
+.nav a{color:#fff;opacity:.86;padding:8px 12px;border-radius:8px;display:flex;align-items:center;gap:6px;font-weight:500;position:relative}
+.nav a:hover{background:rgba(255,255,255,.12);opacity:1}
+.nav a.active{opacity:1;background:rgba(255,255,255,.16)}
+.nav a.active:after{content:"";position:absolute;left:12px;right:12px;bottom:-9px;height:3px;border-radius:3px 3px 0 0;background:#fff}
+.nav .sep{width:1px;height:22px;background:rgba(255,255,255,.25);margin:0 6px}
+.topbar .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.tbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:8px;padding:6px 11px;display:inline-flex;align-items:center;gap:7px;font-weight:500;font-size:13px}
+.tbtn:hover{background:rgba(255,255,255,.22)}
+.tbtn .count{background:#fff;color:var(--primary);border-radius:999px;font-size:11px;font-weight:700;padding:0 6px;line-height:18px}
+.avatar{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--primary);display:grid;place-items:center;font-weight:700;font-size:12px}
+.acct{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;padding:4px 6px;border-radius:8px}
+.acct:hover{background:rgba(255,255,255,.12)}
+.acct .who{text-align:left;line-height:1.15}
+.acct .who small{display:block;opacity:.8;font-size:11px}
+.menu{position:absolute;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(15,23,42,.14);min-width:230px;padding:6px;z-index:60}
+.menu button{display:flex;width:100%;align-items:center;gap:9px;background:none;border:0;text-align:left;padding:8px 10px;border-radius:7px;font-size:13.5px}
+.menu button:hover{background:var(--primary-soft)}
+.menu .head{padding:8px 10px 6px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.menu .foot{border-top:1px solid var(--border);margin-top:4px;padding:7px 10px 3px;color:var(--faint);font-size:11.5px}
+.menu hr{border:0;border-top:1px solid var(--border);margin:5px 2px}
+.menu .danger{color:var(--red)}
+
+main{max-width:1320px;margin:0 auto;padding:22px 24px 60px}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0;font-weight:650;letter-spacing:-.2px}
+h2{font-size:16px;margin:0;font-weight:650}
+h3{font-size:14px;margin:0;font-weight:650}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.card-b{padding:16px 18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1.55fr 1fr}
+@media (max-width:1050px){.g2{grid-template-columns:1fr}}
+
+/* Buttons */
+.btn{border:1px solid var(--border-strong);background:#fff;border-radius:8px;padding:7px 13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;white-space:nowrap}
+.btn:hover{background:#f8fafc;border-color:#b9c5d6}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-dark)}
+.btn.primary:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{padding:4px 9px;font-size:12.5px;border-radius:7px}
+.btn.xs{padding:2px 7px;font-size:12px;border-radius:6px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--primary)}
+.btn.ghost:hover{background:var(--primary-soft)}
+.btn.link{border:0;background:none;color:var(--primary);padding:0;font-weight:500}
+.iconbtn{border:1px solid transparent;background:transparent;border-radius:7px;width:28px;height:28px;display:inline-grid;place-items:center;color:var(--muted);padding:0;vertical-align:middle}
+.iconbtn:hover{background:var(--primary-soft);color:var(--primary)}
+.iconbtn.outlined{border-color:var(--border);background:#fff}
+.qa{display:inline-flex;gap:4px;align-items:center}
+.qa .btn{padding:3px 8px;font-size:12px}
+
+/* Badges / pills */
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap;line-height:18px}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.9}
+.pill.online{color:var(--green);background:var(--green-bg)}
+.pill.offline{color:var(--gray);background:var(--gray-bg)}
+.pill.alert{color:var(--red);background:var(--red-bg)}
+.pill.warn{color:var(--amber);background:var(--amber-bg)}
+.pill.nop:before{display:none}
+.tag{display:inline-flex;align-items:center;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:600;background:var(--gray-bg);color:#475569;white-space:nowrap}
+.tag.blue{background:var(--primary-soft);color:var(--primary)}
+.apip{display:inline-flex;align-items:center;gap:3px;border:1px dashed #a78bfa;background:var(--violet-bg);color:var(--violet);border-radius:6px;padding:0 6px;font-size:10.5px;font-weight:700;letter-spacing:.2px;line-height:17px;vertical-align:middle;white-space:nowrap;cursor:help}
+.apip:before{content:"✦";font-size:9px}
+.fe{display:inline-flex;align-items:center;border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;border-radius:6px;padding:0 6px;font-size:10.5px;font-weight:700;line-height:17px;vertical-align:middle;white-space:nowrap}
+
+/* Search */
+.search-card{padding:18px 20px 16px}
+.search-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:inline-flex;background:#f1f5f9;border-radius:9px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:5px 12px;border-radius:7px;font-size:13px;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.seg button.on{background:#fff;color:var(--primary);box-shadow:0 1px 2px rgba(15,23,42,.12)}
+.search-row{display:flex;gap:10px}
+.field{position:relative;flex:1}
+.field .lead{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none;display:flex}
+input.txt,select.txt,textarea.txt{width:100%;border:1px solid var(--border-strong);border-radius:8px;padding:8px 11px;background:#fff;outline:none;transition:border-color .12s,box-shadow .12s}
+input.txt:focus,select.txt:focus,textarea.txt:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(48,95,156,.15)}
+.search-row input.txt{padding:11px 40px 11px 40px;font-size:15px;border-radius:10px}
+.search-row .btn.primary{padding:0 22px;font-size:15px;border-radius:10px}
+.field .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:8px;min-height:18px}
+.hint b{color:var(--text);font-weight:600}
+.detect{display:inline-flex;gap:6px;align-items:center;color:var(--primary);font-weight:600}
+.recent{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+.recent .lbl{font-size:12px;color:var(--muted);display:inline-flex;gap:4px;align-items:center}
+.chip{border:1px solid var(--border-strong);background:#fff;border-radius:999px;padding:3px 10px;font-size:12.5px;display:inline-flex;gap:6px;align-items:center;color:#334155}
+.chip:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+.chip .k{font-size:10.5px;font-weight:700;color:var(--faint);text-transform:uppercase}
+.chip:hover .k{color:var(--primary)}
+.try{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.try code{background:#f1f5f9;border-radius:5px;padding:1px 6px;cursor:pointer;color:#334155;font-size:12px}
+.try code:hover{background:var(--primary-soft);color:var(--primary)}
+
+/* Results */
+.results{margin-top:16px}
+.res-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.cust{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;flex-wrap:wrap}
+.cust .ava{width:46px;height:46px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
+.cust .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
+.kv{display:flex;flex-direction:column;gap:1px}
+.kv .k{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.kv .v{display:flex;align-items:center;gap:3px}
+.custgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.empty{padding:34px 20px;text-align:center;color:var(--muted)}
+.empty .big{font-size:30px;margin-bottom:6px}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.tbl th{background:#f8fafc;color:#475569;font-weight:600;font-size:12px;text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0}
+.tbl td{padding:9px 10px;border-bottom:1px solid #eef2f6;vertical-align:middle;white-space:nowrap}
+.tbl tbody tr:hover td{background:#f8fbff}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.copywrap{display:inline-flex;align-items:center;gap:2px}
+.copywrap .iconbtn{width:24px;height:24px;opacity:.55}
+tr:hover .copywrap .iconbtn,.copywrap:hover .iconbtn{opacity:1}
+.rel{display:inline-flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.dot.g{background:#22c55e}.dot.a{background:#f59e0b}.dot.r{background:#ef4444}.dot.n{background:#94a3b8}
+.sig{display:inline-flex;align-items:flex-end;gap:2px;height:16px;vertical-align:middle}
+.sig i{width:3px;background:#cbd5e1;border-radius:1px;display:block}
+.sig i:nth-child(1){height:5px}.sig i:nth-child(2){height:8px}.sig i:nth-child(3){height:12px}.sig i:nth-child(4){height:16px}
+.sig i.on{background:var(--primary)} .sig.weak i.on{background:#f59e0b} .sig.bad i.on{background:#ef4444}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:14px 18px;border-bottom:1px solid var(--border)}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.filters input,.filters select{min-width:170px;font-weight:400;color:var(--text)}
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:10px 18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.loadingbar{height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:slide 1s linear infinite}
+@keyframes slide{from{background-position:-40% 0}to{background-position:140% 0}}
+
+/* Tenant overview */
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.tlist{display:flex;flex-direction:column}
+.trow{padding:13px 18px 12px;border-bottom:1px solid #eef2f6;cursor:pointer;transition:background .12s}
+.trow:last-child{border-bottom:0}
+.trow:hover{background:#f8fbff}
+.trow.sel{background:var(--primary-soft);box-shadow:inset 3px 0 0 var(--primary)}
+.trow.dim{opacity:.55}
+.trow-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.trow-top .name{font-weight:650;font-size:14.5px}
+.trow-top .pct{margin-left:auto;font-weight:650;font-variant-numeric:tabular-nums}
+.scale{display:flex;flex-direction:column;gap:4px}
+.sline{display:grid;grid-template-columns:118px 1fr 64px;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.sline .track{height:9px;background:#f1f5f9;border-radius:999px;overflow:hidden;position:relative}
+.sline .fill{height:100%;border-radius:999px;transition:width .5s ease}
+.sline .n{text-align:right;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.c-reg{background:#cbd5e1}.c-act{background:#7aa2d6}.c-on{background:#22a35a}.c-dev{background:#b8a3e6}
+.trow.alert .sline .fill.c-on{background:#ef4444}
+.alertbox{margin-top:8px;background:var(--red-bg);color:#991b1b;border:1px solid #fecaca;border-radius:8px;padding:6px 10px;font-size:12.5px;display:flex;gap:8px;align-items:center}
+
+/* Versions */
+.vsec{margin-bottom:14px}
+.vsec:last-child{margin-bottom:0}
+.vsec-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.stack{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#f1f5f9}
+.stack i{display:block;height:100%}
+.vrows{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.vrow{display:grid;grid-template-columns:12px 1fr auto 48px;gap:8px;align-items:center;font-size:12.5px}
+.vrow i{width:10px;height:10px;border-radius:3px}
+.vrow .p{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.vrow .n{font-variant-numeric:tabular-nums;font-weight:600}
+
+/* Stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:13px 16px}
+.stat .k{font-size:12px;color:var(--muted);font-weight:600;display:flex;gap:5px;align-items:center}
+.stat .v{font-size:24px;font-weight:700;letter-spacing:-.4px;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat .d{font-size:12px;color:var(--muted)}
+
+/* Drawer / modal */
+.backdrop{position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:70;animation:fade .15s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{position:fixed;z-index:80;background:#fff;border-radius:14px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;max-height:90vh;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1100px,94vw);animation:pop .16s ease}
+.modal.narrow{width:min(560px,94vw)}
+.modal.mid{width:min(820px,94vw)}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-48%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.drawer{position:fixed;z-index:80;top:0;right:0;bottom:0;width:min(560px,100vw);background:#fff;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;animation:slidein .2s ease}
+@keyframes slidein{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
+.dlg-h{display:flex;align-items:flex-start;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.dlg-h .t{font-size:17px;font-weight:650}
+.dlg-h .s{font-size:12.5px;color:var(--muted);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dlg-b{padding:18px 20px;overflow:auto;flex:1}
+.dlg-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--border);align-items:center}
+.x{margin-left:auto}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);padding:0 20px;background:#fff}
+.tabs button{border:0;background:none;padding:10px 12px;font-weight:550;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;gap:6px;align-items:center}
+.tabs button.on{color:var(--primary);border-bottom-color:var(--primary)}
+.note{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.note .by{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;margin-bottom:3px}
+.note .by b{color:var(--text)}
+.diag{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:700px){.diag{grid-template-columns:1fr 1fr}}
+.diag .box{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fafbfd}
+.diag .box .k{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.diag .box .v{font-weight:600;margin-top:2px;display:flex;align-items:center;gap:6px}
+.timeline{position:relative;padding-left:18px}
+.timeline:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:#e2e8f0}
+.tl{position:relative;padding:0 0 14px}
+.tl:before{content:"";position:absolute;left:-17px;top:5px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--primary)}
+.tl.note-ev:before{border-color:#a78bfa}
+.tl .when{font-size:12px;color:var(--muted)}
+
+/* Checklist */
+.chk{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px}
+.chk .num{width:26px;height:26px;border-radius:50%;background:var(--violet-bg);color:var(--violet);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.chk code{background:#f1f5f9;border-radius:4px;padding:0 5px;font-size:12.5px}
+.chk p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.oklist{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+@media (max-width:700px){.oklist{grid-template-columns:1fr}}
+.oklist li{font-size:13px;display:flex;gap:7px;align-items:flex-start}
+.oklist li:before{content:"✓";color:var(--green);font-weight:700}
+
+/* Login */
+.login-wrap{min-height:calc(100vh - 90px);display:grid;place-items:center;padding:30px 16px;background:radial-gradient(900px 400px at 50% -100px,#e3edf9 0%,var(--bg) 70%)}
+.login{width:min(400px,100%);padding:30px 30px 24px}
+.login .logo{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:4px}
+.login .logo .sq{width:40px;height:40px;border-radius:11px;background:var(--primary);display:grid;place-items:center}
+.login h1{text-align:center;font-size:21px}
+.login .sub{text-align:center;margin-bottom:18px}
+.login label{display:block;font-size:12.5px;font-weight:600;color:#475569;margin:12px 0 5px}
+.banner{border-radius:9px;padding:9px 12px;font-size:13px;display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
+.banner.warn{background:var(--amber-bg);color:#92400e;border:1px solid #fde68a}
+.banner.err{background:var(--red-bg);color:#991b1b;border:1px solid #fecaca}
+.banner.info{background:var(--primary-soft);color:var(--primary-dark);border:1px solid #cfe0f3}
+.otp{display:flex;gap:10px;justify-content:center;margin:14px 0 6px}
+.otp input{width:52px;height:58px;text-align:center;font-size:24px;font-weight:600;border:1px solid var(--border-strong);border-radius:10px;outline:none}
+.otp input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(48,95,156,.15)}
+
+/* Toasts */
+.toasts{position:fixed;bottom:22px;right:22px;z-index:100;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none}
+.toast{background:#1e293b;color:#fff;border-radius:9px;padding:9px 14px;font-size:13.5px;box-shadow:0 8px 24px rgba(15,23,42,.25);display:flex;gap:8px;align-items:center;animation:up .18s ease}
+.toast.ok{background:#14532d}.toast.err{background:#7f1d1d}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.foot-note{text-align:center;color:var(--faint);font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<div class="demobar"><b>Interactive demo</b> · Light UI refresh proposal for IoTech CSR · All data is fictional sample data · Nothing is sent to any server <span class="apip" title="Marks a feature that needs a small backend addition from Nexog">API +</span> marks small backend additions for Nexog</div>
+
+<!-- ===================== TOP BAR ===================== -->
+<header class="topbar" id="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="rgba(255,255,255,.18)"/><path d="M9 21V13M16 21V8M23 21v-5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+    IoTech CSR
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#/" data-route="/">⌂ Home</a>
+    <span class="sep"></span>
+    <a href="#/users" data-route="/users">Users</a>
+    <a href="#/tenants" data-route="/tenants">Tenants</a>
+    <a href="#/domains" data-route="/domains">Domains</a>
+  </nav>
+  <div class="right">
+    <button class="tbtn" id="btnChecklist" title="Summary of backend additions for the Nexog call">☰ Backend Additions <span class="count">4</span></button>
+    <div style="position:relative">
+      <button class="acct" id="btnAcct">
+        <span class="avatar">DL</span>
+        <span class="who">Doron Lif<small>Yoda</small></span>
+        <span style="opacity:.8">▾</span>
+      </button>
+      <div class="menu" id="acctMenu" hidden style="right:0;top:44px">
+        <div class="head"><b>Doron Lif</b><div class="small muted">doron@example.com · YODA</div></div>
+        <button data-go="#/account">⚙ Settings</button>
+        <button data-go="#/audit">🗒 Audit Log <span class="apip">API +</span></button>
+        <hr>
+        <button id="btnPreviewLogin">🔐 Preview Login / OTP screen</button>
+        <button id="btnExpire" class="danger">⏱ Simulate 401 — Session Expired</button>
+        <button id="btnLogout">⎋ Logout</button>
+        <div class="foot">Version v1.0.8 · UI refresh demo</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main"></main>
+<div id="overlay"></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ======================= DATA (fictional) ======================= */
+const NOW = Date.now();
+const MIN = 60000, HR = 3600000, DAY = 86400000;
+const TENANTS = [
+  {id:1, name:'SmartGrade',  website:'smartgrade.example', zone:'Asia/Jerusalem', status:'ACTIVE', keepalive:true,  registeredUsers:4820, activeUsers:3960, onlineUsers:2915, onlineDevices:6120, registeredDevices:7340, onlineYesterday:2940, created:'2023-02-14'},
+  {id:2, name:'PowerNet',    website:'powernet.example',   zone:'Asia/Jerusalem', status:'ACTIVE', keepalive:true,  registeredUsers:2310, activeUsers:1880, onlineUsers:1402, onlineDevices:2980, registeredDevices:3510, onlineYesterday:1395, created:'2023-06-02'},
+  {id:3, name:'Dealor',      website:'dealor.example',     zone:'Asia/Jerusalem', status:'ACTIVE', keepalive:false, registeredUsers:1160, activeUsers:905,  onlineUsers:231,  onlineDevices:402,  registeredDevices:1620, onlineYesterday:688,  created:'2024-01-20'},
+  {id:4, name:'Partner',     website:'partner.example',    zone:'Asia/Jerusalem', status:'ACTIVE', keepalive:true,  registeredUsers:740,  activeUsers:590,  onlineUsers:455,  onlineDevices:870,  registeredDevices:1040, onlineYesterday:449,  created:'2024-09-11'},
+  {id:5, name:'Demo Lab',    website:'demo.example',       zone:'UTC',            status:'INACTIVE', keepalive:false, registeredUsers:36, activeUsers:21,  onlineUsers:9,    onlineDevices:14,   registeredDevices:48,   onlineYesterday:10,   created:'2025-03-05'},
+];
+const DOMAINS = [
+  {id:1,name:'smartgrade-main',tenant:1,by:'system'},{id:2,name:'smartgrade-installers',tenant:1,by:'admin'},
+  {id:3,name:'powernet-main',tenant:2,by:'system'},{id:4,name:'dealor-main',tenant:3,by:'system'},
+  {id:5,name:'partner-main',tenant:4,by:'admin'},{id:6,name:'demo-lab',tenant:5,by:'admin'},
+];
+const FIRST = ['Yael','Avi','Noa','Eitan','Maya','Omer','Shira','Daniel','Tamar','Itai','Lior','Roni','Amit','Gal','Hila','Nadav','Michal','Yossi','Dana','Uri','Tal','Roy','Adi','Nir'];
+const LAST = ['Cohen','Levi','Mizrahi','Peretz','Biton','Friedman','Katz','Azulay','Dahan','Avraham','Shapira','Gabay','Malka','Hadad','Ben-David','Ohayon'];
+const STREETS = ['Herzl','Rothschild','Ben Gurion','Jabotinsky','Weizmann','HaNassi','Allenby','HaPalmach'];
+const CITIES = ['Tel Aviv','Haifa','Jerusalem','Raanana','Beer Sheva','Netanya','Modiin','Herzliya'];
+const FW = ['2.4.1','2.4.1','2.4.1','2.3.8','2.3.8','2.3.5','2.2.0'];
+const PRODUCTS = ['Power Switch','Power Switch','Shutter Switch','Boiler Switch','Dimmer'];
+function rnd(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+const R = rnd(20261220);
+const pick = a => a[Math.floor(R()*a.length)];
+const hex = n => Array.from({length:n},()=>Math.floor(R()*16).toString(16).toUpperCase()).join('');
+
+const USERS = [];
+const DEVICES = [];
+const tenantPlan = [[1,16],[2,10],[3,8],[4,6],[5,2]];
+let uid = 1000, did = 5000;
+for (const [tid, count] of tenantPlan) {
+  for (let i=0;i<count;i++) {
+    const fn = pick(FIRST), ln = pick(LAST);
+    const doms = DOMAINS.filter(d=>d.tenant===tid);
+    const u = {
+      id: ++uid, firstName: fn, lastName: ln, name: fn+' '+ln,
+      email: (fn+'.'+ln+uid%97).toLowerCase().replace(/[^a-z0-9.]/g,'') + '@example.com',
+      mobile: '05' + pick(['0','2','3','4','8']) + String(Math.floor(1000000+R()*8999999)),
+      tenantId: tid, domain: pick(doms).name,
+      authority: R()<0.08 ? 'ROLE_CSR' : 'ROLE_USER',
+      created: NOW - Math.floor(R()*900+30)*DAY,
+      modifiedBy: R()<0.5?'system':pick(['doron.l','csr.noa','csr.avi']),
+      modified: NOW - Math.floor(R()*60)*DAY - Math.floor(R()*HR*10),
+      note: '', appVersion: null,
+    };
+    USERS.push(u);
+    const nd = 1 + Math.floor(R()*3.2);
+    for (let j=0;j<nd;j++) {
+      // Dealor: many devices went offline recently (simulated outage)
+      let offlineMin;
+      const r = R();
+      if (tid===3) offlineMin = r<0.25 ? R()*10 : (120 + R()*600);
+      else offlineMin = r<0.8 ? R()*12 : r<0.9 ? 30+R()*600 : 1500+R()*20000;
+      const last = NOW - offlineMin*MIN;
+      DEVICES.push({
+        id: ++did,
+        name: pick(['Living room','Kitchen','Boiler','Balcony','Bedroom','Kids room','Office','Hallway','Shutter - salon','Garden']) ,
+        mac: '08F9E0' + hex(6),
+        tenantId: tid, domain: u.domain, site: pick(STREETS)+' '+Math.ceil(R()*120)+', '+pick(CITIES),
+        firmware: pick(FW), productType: pick(PRODUCTS),
+        signal: -Math.floor(42 + R()*48),
+        lastOnline: last,
+        uploaded: last + Math.floor(R()*3)*MIN > NOW ? last : last + Math.floor(R()*2)*MIN,
+        registered: u.created + Math.floor(R()*20)*DAY,
+        userId: u.id,
+        disconnectReason: offlineMin < 15 ? '—' : pick(['Wi-Fi lost (beacon timeout)','Router reboot','MQTT keep-alive timeout','Power loss','Wi-Fi authentication failed']),
+        note: '',
+      });
+    }
+  }
+}
+// A couple of hand-made showcase records
+USERS[0].firstName='Yael'; USERS[0].lastName='Cohen'; USERS[0].name='Yael Cohen'; USERS[0].email='yael.cohen@example.com'; USERS[0].mobile='0521234567';
+DEVICES.filter(d=>d.userId===USERS[0].id).forEach((d,i)=>{ if(i===0) d.mac='08F9E057C536'; });
+USERS[3].note = 'Replaced boiler switch on 12/11 — old unit kept history.';
+
+const APP_VERSIONS = [
+  {label:'SmartGrade Go 3.1.0', n:3120, c:'#305f9c', go:true},
+  {label:'SmartGrade Go 3.0.4', n:1480, c:'#7aa2d6', go:true},
+  {label:'Legacy app 2.9.x',    n:2410, c:'#f59e0b'},
+  {label:'Legacy app 2.8.x and older', n:1250, c:'#fcd34d'},
+];
+const FW_VERSIONS = [
+  {label:'2.4.1 (latest)', n:7920, c:'#22a35a'},
+  {label:'2.3.8', n:3610, c:'#7aa2d6'},
+  {label:'2.3.5', n:1480, c:'#b8a3e6'},
+  {label:'2.2.0 and older', n:548, c:'#f59e0b'},
+];
+
+const tenantById = id => TENANTS.find(t=>t.id===id);
+const userById = id => USERS.find(u=>u.id===id);
+const deviceStatus = d => { const m=(NOW-d.lastOnline)/MIN; return m<15?'online':m<1440?'offline':'alert'; };
+const statusLabel = s => s==='online'?'Online':s==='offline'?'Offline':'Long offline';
+
+/* ======================= STORAGE ======================= */
+const LS = {
+  get(k, def){ try{ const v=localStorage.getItem('csrdemo.'+k); return v?JSON.parse(v):def; }catch(e){ return def; } },
+  set(k, v){ try{ localStorage.setItem('csrdemo.'+k, JSON.stringify(v)); }catch(e){} },
+};
+let session = LS.get('session', {signedIn:true});
+let recent = LS.get('recent', []);
+let notes = LS.get('notes', null);
+if (!notes) {
+  notes = [
+    {target:'user:'+USERS[0].id, text:'Customer called about the kitchen switch dropping Wi-Fi in the evening. Asked to check router channel.', by:'Noa (CSR)', at: NOW-2*DAY},
+    {target:'device:'+DEVICES.find(d=>d.mac==='08F9E057C536').id, text:'Signal -78 dBm — suggested moving the router closer or adding a repeater.', by:'Avi (CSR)', at: NOW-2*DAY+HR},
+    {target:'user:'+USERS[3].id, text:'Replaced boiler switch on 12/11 — old unit kept history.', by:'Doron Lif', at: NOW-9*DAY},
+  ];
+  LS.set('notes', notes);
+}
+let audit = LS.get('audit', null);
+if (!audit) {
+  audit = [
+    {at:NOW-35*MIN, who:'Noa (CSR)', action:'Viewed Action History', target:'08F9E057C536'},
+    {at:NOW-2*HR, who:'Avi (CSR)', action:'Added device note', target:'08F9E0'+'3B91C2'},
+    {at:NOW-5*HR, who:'Doron Lif', action:'Changed domain', target:USERS[5].email},
+    {at:NOW-1*DAY, who:'Avi (CSR)', action:'Reset (Keep History)', target:DEVICES[7].mac},
+    {at:NOW-1*DAY-2*HR, who:'Noa (CSR)', action:'Viewed OTP', target:USERS[9].email},
+    {at:NOW-2*DAY, who:'Noa (CSR)', action:'Added customer note', target:USERS[0].email},
+    {at:NOW-3*DAY, who:'Doron Lif', action:'Imported devices (CSV)', target:'SmartGrade · 120 devices'},
+  ];
+  const dealorUsers = USERS.filter(u=>u.tenantId===3);
+  const dealorDevs = DEVICES.filter(d=>d.tenantId===3);
+  audit.push(
+    {at:NOW-50*MIN, who:'Noa (CSR)', action:'Searched by Phone Number', target:dealorUsers[0].mobile},
+    {at:NOW-70*MIN, who:'Avi (CSR)', action:'Viewed Action History', target:dealorDevs[0].mac},
+    {at:NOW-3*HR, who:'Noa (CSR)', action:'Added device note', target:dealorDevs[1].mac},
+    {at:NOW-6*HR, who:'Doron Lif', action:'Reset (Keep History)', target:dealorDevs[2].mac},
+  );
+  audit.sort((a,b)=>b.at-a.at);
+  LS.set('audit', audit);
+}
+function logAudit(action, target){ audit.unshift({at:Date.now(), who:'Doron Lif', action, target}); audit = audit.slice(0,200); LS.set('audit', audit); }
+
+/* ======================= HELPERS ======================= */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN = n => Number(n).toLocaleString('en-US');
+const fmtDate = t => new Date(t).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const fmtDay = t => new Date(t).toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'});
+function rel(t){
+  const d = NOW - t, m = d/MIN;
+  if (m < 1) return 'just now';
+  if (m < 60) return Math.floor(m)+' min ago';
+  if (m < 1440) return Math.floor(m/60)+' h ago';
+  const days = Math.floor(m/1440);
+  if (days < 30) return days+(days===1?' day ago':' days ago');
+  return Math.floor(days/30)+' mo ago';
+}
+const API = (txt='API +', title='Needs a small backend addition from Nexog') => '<span class="apip" title="'+esc(title)+'">'+txt+'</span>';
+function toast(msg, kind=''){
+  const el = document.createElement('div'); el.className='toast '+kind; el.innerHTML = msg;
+  $('#toasts').appendChild(el); setTimeout(()=>{el.style.opacity='0'; el.style.transition='opacity .25s'; setTimeout(()=>el.remove(),260);}, 2200);
+}
+async function copy(text, label){
+  try { await navigator.clipboard.writeText(text); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} ta.remove(); }
+  toast('✓ Copied '+(label||'')+' <span class="mono">'+esc(text)+'</span>', 'ok');
+}
+const ICON_COPY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+function copyable(text, label, cls=''){
+  return '<span class="copywrap"><span class="'+cls+'">'+esc(text)+'</span><button class="iconbtn" title="Copy '+esc(label)+'" data-copy="'+esc(text)+'" data-copylabel="'+esc(label)+'">'+ICON_COPY+'</button></span>';
+}
+function signalBars(dbm){
+  const lvl = dbm>=-60?4:dbm>=-70?3:dbm>=-78?2:1;
+  const cls = lvl<=1?'bad':lvl===2?'weak':'';
+  return '<span class="sig '+cls+'" title="Signal '+dbm+' dBm">'+[1,2,3,4].map(i=>'<i class="'+(i<=lvl?'on':'')+'"></i>').join('')+'</span> <span class="small muted">'+dbm+'</span>';
+}
+function statusPill(d){ const s=deviceStatus(d); return '<span class="pill '+s+'">'+statusLabel(s)+'</span>'; }
+function lastOnlineCell(d){
+  const s=deviceStatus(d); const dot = s==='online'?'g':s==='offline'?'a':'r';
+  return '<span class="rel" title="'+fmtDate(d.lastOnline)+'"><span class="dot '+dot+'"></span>'+rel(d.lastOnline)+'</span>';
+}
+const normalizeMac = s => s.replace(/[:\-\s.]/g,'').toUpperCase();
+const prettyMac = m => m.replace(/(.{2})(?=.)/g,'$1:');
+
+/* ======================= ROUTER / SESSION ======================= */
+let route = '/';
+let loginPreview = false;     // preview login while signed in
+let sessionExpiredFlag = false;
+let twofa = null;             // {username}
+
+function currentRoute(){ const h = location.hash.replace(/^#/,''); return h || '/'; }
+
+function render(){
+  route = currentRoute();
+  const showLogin = !session.signedIn || loginPreview;
+  $('#topbar').hidden = showLogin;
+  closeMenus();
+  if (showLogin) { renderLogin(); return; }
+  $$('#nav a').forEach(a => a.classList.toggle('active', a.dataset.route===route || (route==='/domains' && false)));
+  const main = $('#main');
+  if (route === '/users') renderUsers(main);
+  else if (route === '/tenants') renderTenants(main);
+  else if (route === '/domains') renderDomains(main);
+  else if (route === '/account') renderAccount(main);
+  else if (route === '/audit') renderAudit(main);
+  else renderHome(main);
+  main.insertAdjacentHTML('beforeend', '<div class="foot-note">IoTech CSR · Light UI refresh demo · Sample data only · Press <b>Esc</b> to close any dialog</div>');
+}
+window.addEventListener('hashchange', () => { closeAllOverlays(); render(); });
+
+function setSession(signedIn){ session = {signedIn}; LS.set('session', session); }
+
+function simulate401(){
+  closeAllOverlays();
+  setSession(false); loginPreview = false; sessionExpiredFlag = true; twofa = null;
+  logAudit('Session expired (401)', 'auto redirect to login');
+  if (location.hash !== '#/' && location.hash !== '') location.hash = '#/'; else render();
+  toast('Server returned <b>401 Unauthorized</b> — session cleared', 'err');
+}
+function logout(){ closeAllOverlays(); setSession(false); loginPreview=false; sessionExpiredFlag=false; twofa=null; render(); }
+
+/* ======================= LOGIN ======================= */
+function renderLogin(){
+  const main = $('#main');
+  main.style.padding = '0'; main.style.maxWidth = 'none';
+  const previewNote = loginPreview && session.signedIn;
+  if (!twofa) {
+    main.innerHTML = '<div class="login-wrap"><div class="card login">'
+      + '<div class="logo"><span class="sq"><svg width="24" height="24" viewBox="0 0 32 32"><path d="M9 21V13M16 21V8M23 21v-5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span></div>'
+      + '<h1>IoTech CSR</h1><div class="sub">Management &amp; Support Portal</div>'
+      + (sessionExpiredFlag ? '<div class="banner warn" id="expiredBanner"><span>⏱</span><div><b>Session expired — please sign in again.</b><br><span class="small">Your previous session ended, so you were returned to the login screen.</span></div></div>' : '')
+      + (previewNote ? '<div class="banner info"><span>👁</span><div>Login screen preview. <button class="btn link" id="backToDemo">Back to demo</button></div></div>' : '')
+      + '<form id="loginForm" autocomplete="off"><label>Username</label><input class="txt" id="lu" value="doron" />'
+      + '<label>Password</label><input class="txt" id="lp" type="password" value="demo-password" />'
+      + '<div id="loginErr"></div>'
+      + '<button class="btn primary" style="width:100%;justify-content:center;margin-top:18px;padding:10px" type="submit">Login</button></form>'
+      + '<div class="small muted" style="text-align:center;margin-top:14px">Demo: any username / password continues to the SMS code step.</div>'
+      + '</div></div>';
+    $('#loginForm').onsubmit = e => {
+      e.preventDefault();
+      if (!$('#lu').value.trim() || !$('#lp').value) { $('#loginErr').innerHTML = '<div class="banner err" style="margin-top:12px"><span>⚠</span><div>Please enter username and password.</div></div>'; return; }
+      twofa = {username: $('#lu').value.trim()}; renderLogin();
+    };
+  } else {
+    main.innerHTML = '<div class="login-wrap"><div class="card login">'
+      + '<div class="logo"><span class="sq"><svg width="24" height="24" viewBox="0 0 32 32"><path d="M9 21V13M16 21V8M23 21v-5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span></div>'
+      + '<h1>Verification code</h1><div class="sub">We sent a 4-digit code by SMS to the phone of <b>'+esc(twofa.username)+'</b></div>'
+      + '<div class="otp" id="otp">' + [0,1,2,3].map(i=>'<input inputmode="numeric" maxlength="1" data-i="'+i+'" aria-label="Digit '+(i+1)+'">').join('') + '</div>'
+      + '<div class="small muted" style="text-align:center">Demo: type any 4 digits, e.g. <b>1 2 3 4</b>. Submits automatically when filled.</div>'
+      + '<div style="display:flex;justify-content:space-between;margin-top:18px"><button class="btn ghost" id="otpBack">← Back</button><button class="btn link">Resend code</button></div>'
+      + '</div></div>';
+    const inputs = $$('#otp input');
+    inputs[0].focus();
+    inputs.forEach((inp, i) => {
+      inp.oninput = () => {
+        inp.value = inp.value.replace(/\D/g,'').slice(0,1);
+        if (inp.value && i<3) inputs[i+1].focus();
+        if (inputs.every(x=>x.value)) finishLogin();
+      };
+      inp.onkeydown = e => { if (e.key==='Backspace' && !inp.value && i>0) inputs[i-1].focus(); };
+      inp.onpaste = e => { const t=(e.clipboardData.getData('text')||'').replace(/\D/g,''); if(t){ e.preventDefault(); t.slice(0,4).split('').forEach((c,j)=>inputs[j].value=c); if(t.length>=4) finishLogin(); } };
+    });
+    $('#otpBack').onclick = () => { twofa=null; renderLogin(); };
+  }
+  const b = $('#backToDemo'); if (b) b.onclick = () => { loginPreview=false; twofa=null; render(); };
+}
+function finishLogin(){
+  setSession(true); loginPreview=false; sessionExpiredFlag=false; twofa=null;
+  $('#main').style.padding=''; $('#main').style.maxWidth='';
+  logAudit('Signed in', 'Login + SMS code');
+  location.hash = '#/'; render();
+  toast('✓ Signed in', 'ok');
+}
+
+/* ======================= HOME ======================= */
+const homeState = { query:'', mode:'auto', tenant:null, searched:null };
+
+function detectType(q){
+  const s = q.trim();
+  if (!s) return null;
+  if (s.includes('@')) return 'email';
+  const mac = normalizeMac(s);
+  if (/^[0-9A-F]{12}$/.test(mac) && /[A-F]/.test(mac)) return 'mac';
+  const digits = s.replace(/[\s\-+()]/g,'');
+  if (/^\d+$/.test(digits) && digits.length >= 7) {
+    if (digits.length === 12 && !/^0/.test(digits) && !/^972/.test(digits)) return 'mac';
+    return 'phone';
+  }
+  if (/^[0-9A-F:\-\s]{12,17}$/i.test(s) && normalizeMac(s).length===12) return 'mac';
+  return 'name';
+}
+const TYPE_LABEL = {mac:'MAC Address', phone:'Phone Number', email:'Email', name:'Customer Name'};
+
+function renderHome(main){
+  main.style.padding=''; main.style.maxWidth='';
+  const totals = TENANTS.reduce((a,t)=>({reg:a.reg+t.registeredUsers, act:a.act+t.activeUsers, on:a.on+t.onlineUsers, dev:a.dev+t.registeredDevices, ondev:a.ondev+t.onlineDevices}), {reg:0,act:0,on:0,dev:0,ondev:0});
+  main.innerHTML = ''
+  + '<div class="pagehead"><div><h1>Welcome, Doron 👋</h1><div class="sub">Find a customer or device, and see how every tenant is doing right now.</div></div>'
+  + '<div class="small muted">Last updated: <b>'+new Date(NOW).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</b> · auto-refresh 30s</div></div>'
+
+  // Search card
+  + '<div class="card search-card" style="margin-bottom:16px">'
+  + ' <div class="search-top"><h2>Find a device or customer</h2>'
+  + '  <div class="seg" id="modeSeg">'
+  + ['auto','mac','phone','email','name'].map(m => '<button data-mode="'+m+'" class="'+(homeState.mode===m?'on':'')+'">'+({auto:'Auto',mac:'MAC',phone:'Phone',email:'Email',name:'Name'}[m])+(m==='name'?' '+API('API +','Search by customer name needs a name filter on GET /api/users'):'')+'</button>').join('')
+  + '  </div></div>'
+  + ' <form class="search-row" id="searchForm" autocomplete="off">'
+  + '  <div class="field"><span class="lead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>'
+  + '   <input class="txt" id="q" placeholder="MAC address, phone number, email or customer name…" value="'+esc(homeState.query)+'" autofocus>'
+  + '   <button type="button" class="iconbtn clear" id="qClear" title="Clear" '+(homeState.query?'':'hidden')+'>✕</button></div>'
+  + '  <button class="btn primary" type="submit" id="btnFind">Find</button>'
+  + ' </form>'
+  + ' <div class="hint" id="hint"></div>'
+  + ' <div class="recent" id="recent"></div>'
+  + ' <div class="try"><span>Try:</span><code data-try="08:F9:E0:57:C5:36">08:F9:E0:57:C5:36</code><code data-try="052-1234567">052-1234567</code><code data-try="yael.cohen@example.com">yael.cohen@example.com</code><code data-try="Cohen">Cohen</code></div>'
+  + '</div>'
+  + '<div class="results" id="results"></div>'
+
+  // Stats strip
+  + '<div class="stats" style="margin-top:22px">'
+  + ' <div class="card stat"><div class="k">Registered users</div><div class="v">'+fmtN(totals.reg)+'</div><div class="d">across '+TENANTS.length+' tenants</div></div>'
+  + ' <div class="card stat"><div class="k">Active users</div><div class="v">'+fmtN(totals.act)+'</div><div class="d">'+Math.round(totals.act/totals.reg*100)+'% of registered</div></div>'
+  + ' <div class="card stat"><div class="k">Online right now '+API()+'</div><div class="v" style="color:var(--green)">'+fmtN(totals.on)+'</div><div class="d">'+Math.round(totals.on/totals.act*100)+'% of active users · '+fmtN(totals.ondev)+' devices</div></div>'
+  + ' <div class="card stat"><div class="k">Registered devices</div><div class="v">'+fmtN(totals.dev)+'</div><div class="d">'+Math.round(totals.ondev/totals.dev*100)+'% online now '+API()+'</div></div>'
+  + '</div>'
+
+  + '<div class="grid g2">'
+  + ' <div class="card"><div class="card-h"><h2>Tenants — live overview</h2>'
+  + '   <div class="legend" style="margin-left:auto"><span><i class="c-reg"></i>Registered users</span><span><i class="c-act"></i>Active users</span><span><i class="c-on"></i>Online now '+API()+'</span><span><i class="c-dev"></i>Devices online '+API()+'</span></div></div>'
+  + '  <div class="tlist" id="tlist">'+tenantRows()+'</div>'
+  + '  <div class="pager" style="justify-content:space-between"><span class="small">Click a tenant to filter the recent activity below. <i>Active users</i> and <i>registered devices</i> already come from <span class="mono">GET /api/tenants</span>.</span>'
+  + (homeState.tenant?'<button class="btn sm" id="clearTenant">Show all tenants</button>':'')+'</div>'
+  + ' </div>'
+  + ' <div class="card"><div class="card-h"><h2>Version distribution</h2>'+API('API +','Needs a small backend aggregate: devices per firmware version and users per app version')+'</div>'
+  + '  <div class="card-b">'+versionSection('Switch firmware', FW_VERSIONS, 'devices')+versionSection('Mobile app', APP_VERSIONS, 'users')
+  + '   <div class="banner info" style="margin:6px 0 0"><span>ℹ</span><div><b>'+Math.round((APP_VERSIONS.filter(v=>v.go).reduce((a,v)=>a+v.n,0))/APP_VERSIONS.reduce((a,v)=>a+v.n,0)*100)+'%</b> of users are already on <b>SmartGrade Go</b>; '+fmtN(APP_VERSIONS.filter(v=>!v.go).reduce((a,v)=>a+v.n,0))+' are still on the legacy app.</div></div>'
+  + '  </div></div>'
+  + '</div>'
+
+  + '<div class="card" style="margin-top:16px"><div class="card-h"><h2>Recent support activity</h2>'+API('API +','Audit log endpoint')
+  + (homeState.tenant?'<span class="tag blue">'+esc(tenantById(homeState.tenant).name)+'</span>':'')
+  + '<a href="#/audit" class="btn sm" style="margin-left:auto">Open Audit Log →</a></div>'
+  + '<div class="tbl-wrap">'+auditTable(recentActivity(), 'No recent activity for this tenant')+'</div></div>';
+
+  bindHome();
+  renderRecent();
+  updateHint();
+  if (homeState.searched) renderResults();
+}
+
+function tenantRows(){
+  const maxReg = Math.max(...TENANTS.map(t=>t.registeredUsers));
+  return TENANTS.map(t => {
+    const pctActive = Math.round(t.onlineUsers / t.activeUsers * 100);
+    const drop = (t.onlineYesterday - t.onlineUsers) / t.onlineYesterday;
+    const isAlert = drop > 0.3;
+    const devPct = Math.round(t.onlineDevices / t.registeredDevices * 100);
+    const sel = homeState.tenant===t.id, dim = homeState.tenant && !sel;
+    const w = n => Math.max(1.5, n / maxReg * 100).toFixed(1)+'%';
+    // devices line scaled on its own max
+    const maxDev = Math.max(...TENANTS.map(x=>x.registeredDevices));
+    const wd = n => Math.max(1.5, n / maxDev * 100).toFixed(1)+'%';
+    return '<div class="trow'+(sel?' sel':'')+(dim?' dim':'')+(isAlert?' alert':'')+'" data-tenant="'+t.id+'">'
+      + '<div class="trow-top"><span class="name">'+esc(t.name)+'</span>'
+      + (t.status!=='ACTIVE'?'<span class="pill offline nop">Inactive</span>':'')
+      + (isAlert?'<span class="pill alert">Online drop −'+Math.round(drop*100)+'%</span>':'<span class="pill online nop">Stable</span>')
+      + '<span class="pct" title="Online users / active users" style="color:'+(isAlert?'var(--red)':'var(--green)')+'">'+pctActive+'% <span class="small muted" style="font-weight:500">online</span></span></div>'
+      + '<div class="scale">'
+      + '<div class="sline"><span>Registered users</span><div class="track"><div class="fill c-reg" style="width:'+w(t.registeredUsers)+'"></div></div><span class="n">'+fmtN(t.registeredUsers)+'</span></div>'
+      + '<div class="sline"><span>Active users</span><div class="track"><div class="fill c-act" style="width:'+w(t.activeUsers)+'"></div></div><span class="n">'+fmtN(t.activeUsers)+'</span></div>'
+      + '<div class="sline"><span>Online right now '+API()+'</span><div class="track"><div class="fill c-on" style="width:'+w(t.onlineUsers)+'"></div></div><span class="n">'+fmtN(t.onlineUsers)+'</span></div>'
+      + '<div class="sline"><span>Devices online '+API()+'</span><div class="track"><div class="fill c-dev" style="width:'+wd(t.onlineDevices)+'"></div></div><span class="n">'+fmtN(t.onlineDevices)+' <span class="muted" style="font-weight:400">/ '+fmtN(t.registeredDevices)+'</span></span></div>'
+      + '</div>'
+      + (isAlert?'<div class="alertbox"><span>⚠</span><div><b>Sudden drop:</b> online users fell from '+fmtN(t.onlineYesterday)+' yesterday to '+fmtN(t.onlineUsers)+' now. Only '+devPct+'% of '+esc(t.name)+' devices are online — possible regional outage.</div></div>':'')
+      + '</div>';
+  }).join('');
+}
+function versionSection(title, arr, unit){
+  const total = arr.reduce((a,v)=>a+v.n,0);
+  return '<div class="vsec"><div class="vsec-h"><h3>'+title+'</h3><span class="small muted">'+fmtN(total)+' '+unit+'</span></div>'
+    + '<div class="stack">'+arr.map(v=>'<i style="width:'+(v.n/total*100)+'%;background:'+v.c+'" title="'+esc(v.label)+'"></i>').join('')+'</div>'
+    + '<div class="vrows">'+arr.map(v=>'<div class="vrow"><i style="background:'+v.c+'"></i><span>'+esc(v.label)+'</span><span class="n">'+fmtN(v.n)+'</span><span class="p">'+Math.round(v.n/total*100)+'%</span></div>').join('')+'</div></div>';
+}
+
+function bindHome(){
+  const q = $('#q');
+  $$('#modeSeg button').forEach(b => b.onclick = () => { homeState.mode = b.dataset.mode; homeState.query = q.value; render(); setTimeout(()=>$('#q') && $('#q').focus(),0); });
+  q.oninput = () => { homeState.query = q.value; $('#qClear').hidden = !q.value; updateHint(); };
+  $('#qClear').onclick = () => { q.value=''; homeState.query=''; homeState.searched=null; $('#qClear').hidden=true; $('#results').innerHTML=''; updateHint(); q.focus(); };
+  $('#searchForm').onsubmit = e => { e.preventDefault(); doSearch(q.value); };
+  $$('[data-try]').forEach(c => c.onclick = () => { q.value = c.dataset.try; homeState.query = c.dataset.try; doSearch(c.dataset.try); });
+  $$('#tlist .trow').forEach(r => r.onclick = () => {
+    const id = +r.dataset.tenant;
+    homeState.tenant = homeState.tenant===id ? null : id;
+    const y = window.scrollY; render(); window.scrollTo(0,y);
+    if (homeState.tenant) toast('Filtered to <b>'+esc(tenantById(id).name)+'</b>');
+  });
+  const ct = $('#clearTenant'); if (ct) ct.onclick = () => { homeState.tenant=null; const y=window.scrollY; render(); window.scrollTo(0,y); };
+}
+function updateHint(){
+  const h = $('#hint'); if (!h) return;
+  const q = homeState.query.trim();
+  if (!q) { h.innerHTML = 'Type a MAC (with or without <span class="mono">:</span> / <span class="mono">-</span>), a phone, an email or a customer name — the type is detected automatically.'; return; }
+  const t = homeState.mode==='auto' ? detectType(q) : homeState.mode;
+  let extra = '';
+  if (t==='mac') { const m = normalizeMac(q); extra = m.length===12 ? ' → <span class="mono">'+m+'</span>' : ' · '+m.length+'/12 characters'; }
+  h.innerHTML = '<span class="detect">Detected: '+TYPE_LABEL[t]+'</span>'+extra+(t==='name'?' '+API('API +','Name search needs a name filter on GET /api/users'):'')+(t==='email'?' <span class="fe">works today</span>':'');
+}
+function renderRecent(){
+  const el = $('#recent'); if (!el) return;
+  if (!recent.length) { el.innerHTML = '<span class="lbl">🕘 Recent searches will appear here</span>'; return; }
+  el.innerHTML = '<span class="lbl">🕘 Recent</span>' + recent.map((r,i)=>'<button class="chip" data-recent="'+i+'"><span class="k">'+r.type+'</span>'+esc(r.q)+'</button>').join('')
+    + '<button class="btn link small" id="clearRecent" style="font-size:12px">Clear</button>';
+  $$('[data-recent]').forEach(c => c.onclick = () => { const r = recent[+c.dataset.recent]; homeState.mode='auto'; $('#q').value = r.q; homeState.query = r.q; doSearch(r.q, true); });
+  $('#clearRecent').onclick = () => { recent=[]; LS.set('recent', recent); renderRecent(); };
+}
+function addRecent(q, type){
+  recent = [{q, type}, ...recent.filter(r => r.q.toLowerCase() !== q.toLowerCase())].slice(0,6);
+  LS.set('recent', recent); renderRecent();
+}
+
+function doSearch(raw, fromRecent=false){
+  const q = (raw||'').trim();
+  if (!q) { toast('Type something to search'); return; }
+  const type = homeState.mode==='auto' ? detectType(q) : homeState.mode;
+  homeState.query = q;
+  let result = {q, type, users:[], devices:[], normalized:null};
+  if (type==='mac') {
+    const m = normalizeMac(q); result.normalized = m;
+    result.devices = DEVICES.filter(d => d.mac.includes(m));
+    result.users = [...new Set(result.devices.map(d=>d.userId))].map(userById);
+  } else if (type==='phone') {
+    let p = q.replace(/[\s\-+()]/g,''); if (p.startsWith('972')) p = '0'+p.slice(3);
+    result.normalized = p;
+    result.users = USERS.filter(u => u.mobile.includes(p));
+    result.devices = DEVICES.filter(d => result.users.some(u=>u.id===d.userId));
+  } else if (type==='email') {
+    result.users = USERS.filter(u => u.email.toLowerCase().includes(q.toLowerCase()));
+    result.devices = DEVICES.filter(d => result.users.some(u=>u.id===d.userId));
+  } else {
+    const s = q.toLowerCase();
+    result.users = USERS.filter(u => u.name.toLowerCase().includes(s));
+    result.devices = DEVICES.filter(d => result.users.some(u=>u.id===d.userId));
+  }
+  homeState.searched = result;
+  addRecent(q, type);
+  logAudit('Searched by '+TYPE_LABEL[type], type==='mac'?normalizeMac(q):q);
+  renderResults();
+  $('#results').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function renderResults(){
+  const el = $('#results'); if (!el) return;
+  const r = homeState.searched;
+  const term = r.type==='mac' ? r.normalized : r.q;
+  let html = '<div class="res-h"><h2>Results for <span class="'+(r.type==='mac'?'mono':'')+'">'+esc(term)+'</span></h2><span class="tag">'+TYPE_LABEL[r.type]+'</span>'
+    + (r.type==='name'?API('API +','Name search needs a name filter on GET /api/users'):'')
+    + '<span class="muted small">'+r.users.length+' customer'+(r.users.length===1?'':'s')+' · '+r.devices.length+' device'+(r.devices.length===1?'':'s')+'</span>'
+    + '<button class="btn sm" id="closeResults" style="margin-left:auto">✕ Close results</button></div>';
+  if (!r.users.length && !r.devices.length) {
+    html += '<div class="card empty"><div class="big">🔍</div><b>No '+(r.type==='mac'?'device':'customer')+' found for “'+esc(term)+'”.</b><div class="small">Check the '+TYPE_LABEL[r.type].toLowerCase()+' and try again.</div></div>';
+  } else {
+    if (r.type !== 'mac' || r.users.length > 1 || r.type==='name') {
+      html += '<div class="custgrid" style="margin-bottom:12px">' + r.users.map(u => customerCard(u)).join('') + '</div>';
+    } else if (r.users.length===1) {
+      html += '<div class="card" style="margin-bottom:12px">' + customerCard(r.users[0], true) + '</div>';
+    }
+    html += '<div class="card"><div class="card-h"><h3>Devices ('+r.devices.length+')</h3><span class="small muted">History &amp; Timers are one click away on each row</span></div>'
+      + '<div class="tbl-wrap">' + devicesTable(r.devices) + '</div></div>';
+  }
+  el.innerHTML = html;
+  $('#closeResults').onclick = () => { homeState.searched=null; el.innerHTML=''; };
+  bindDeviceRows(el);
+  $$('[data-user]', el).forEach(b => b.onclick = e => { e.stopPropagation(); openCustomer(+b.dataset.user, b.dataset.tab||'overview'); });
+}
+
+function customerCard(u, inline=false){
+  const devs = DEVICES.filter(d=>d.userId===u.id);
+  const on = devs.filter(d=>deviceStatus(d)==='online').length;
+  const nNotes = notes.filter(n=>n.target==='user:'+u.id).length;
+  const body = '<div class="ava">'+esc(u.firstName[0]+u.lastName[0])+'</div>'
+    + '<div style="flex:1;min-width:220px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:15.5px">'+esc(u.name)+'</b><span class="tag blue">'+esc(tenantById(u.tenantId).name)+'</span><span class="tag">'+esc(u.domain)+'</span>'+(nNotes?'<span class="tag" title="Internal support notes">🗒 '+nNotes+'</span>':'')+'</div>'
+    + '<div class="cust meta">'
+    + '<div class="kv"><span class="k">Email</span><span class="v">'+copyable(u.email,'email')+'</span></div>'
+    + '<div class="kv"><span class="k">Mobile</span><span class="v">'+copyable(u.mobile,'phone','mono')+'</span></div>'
+    + '<div class="kv"><span class="k">Devices</span><span class="v">'+devs.length+' <span class="small muted">('+on+' online)</span></span></div>'
+    + '<div class="kv"><span class="k">Created</span><span class="v">'+fmtDay(u.created)+'</span></div>'
+    + '</div></div>'
+    + '<div class="qa" style="align-self:center"><button class="btn sm" data-user="'+u.id+'">Open customer</button><button class="btn sm" data-user="'+u.id+'" data-tab="notes">🗒 Notes '+API()+'</button></div>';
+  return inline ? '<div class="cust">'+body+'</div>' : '<div class="card cust">'+body+'</div>';
+}
+
+function devicesTable(devs, opts={}){
+  if (!devs.length) return '<div class="empty">No devices</div>';
+  return '<table class="tbl"><thead><tr><th>Status</th><th>Name</th><th>MAC</th>'+(opts.hideCustomer?'':'<th>Customer</th>')+'<th>Tenant</th><th>Firmware</th><th>Signal</th><th>Last Online</th><th>Notes</th><th>Quick actions</th></tr></thead><tbody>'
+  + devs.map(d => {
+    const u = userById(d.userId);
+    const nn = notes.filter(n=>n.target==='device:'+d.id).length;
+    return '<tr>'
+    + '<td>'+statusPill(d)+'</td>'
+    + '<td>'+esc(d.name)+'</td>'
+    + '<td>'+copyable(d.mac,'MAC','mono')+'</td>'
+    + (opts.hideCustomer?'':'<td><button class="btn link" data-user="'+u.id+'">'+esc(u.name)+'</button></td>')
+    + '<td>'+esc(tenantById(d.tenantId).name)+'</td>'
+    + '<td class="mono">'+esc(d.firmware)+'</td>'
+    + '<td>'+signalBars(d.signal)+'</td>'
+    + '<td>'+lastOnlineCell(d)+'</td>'
+    + '<td>'+(d.note||nn?'<span class="small">'+esc(d.note||'')+(nn?' <span class="tag">🗒 '+nn+'</span>':'')+'</span>':'<span class="muted">—</span>')+'</td>'
+    + '<td><div class="qa"><button class="btn outlined" data-dev="'+d.id+'" data-open="details">Details</button><button class="btn" data-dev="'+d.id+'" data-open="history">History</button><button class="btn" data-dev="'+d.id+'" data-open="timers">Timers</button>'
+    + '<button class="iconbtn outlined" data-devmenu="'+d.id+'" title="More actions">⋯</button></div></td>'
+    + '</tr>';
+  }).join('') + '</tbody></table>';
+}
+function bindDeviceRows(root=document){
+  $$('[data-dev]', root).forEach(b => b.onclick = e => { e.stopPropagation(); openDevice(+b.dataset.dev, b.dataset.open); });
+  $$('[data-devmenu]', root).forEach(b => b.onclick = e => { e.stopPropagation(); openDevMenu(b, +b.dataset.devmenu); });
+  $$('[data-user]', root).forEach(b => { if (!b.onclick) b.onclick = e => { e.stopPropagation(); openCustomer(+b.dataset.user, b.dataset.tab||'overview'); }; });
+}
+function openDevMenu(anchor, id){
+  closeMenus();
+  const d = DEVICES.find(x=>x.id===id);
+  const m = document.createElement('div'); m.className='menu'; m.id='devMenu';
+  m.innerHTML = '<button data-a="note">🗒 Add note</button><button data-a="reset">↻ Reset</button><button data-a="resetk">↻ Reset (Keep History)</button><button data-a="purge" class="danger">🗑 Purge</button>';
+  document.body.appendChild(m);
+  const r = anchor.getBoundingClientRect();
+  m.style.top = (r.bottom + window.scrollY + 4)+'px'; m.style.left = Math.max(8, r.right + window.scrollX - 220)+'px'; m.style.position='absolute';
+  $$('button', m).forEach(b => b.onclick = () => {
+    closeMenus();
+    if (b.dataset.a==='note') openDevice(id, 'notes');
+    else confirmAction(d, b.textContent.trim());
+  });
+}
+
+/* ======================= OVERLAYS ======================= */
+let overlayStack = [];
+function closeMenus(){ $$('.menu').forEach(m => { if (m.id==='acctMenu') m.hidden = true; else m.remove(); }); }
+function closeAllOverlays(){ overlayStack=[]; $('#overlay').innerHTML=''; closeMenus(); }
+function closeTop(){ overlayStack.pop(); drawOverlays(); }
+function pushOverlay(o){ overlayStack.push(o); drawOverlays(); }
+function drawOverlays(){
+  const root = $('#overlay');
+  if (!overlayStack.length) { root.innerHTML=''; return; }
+  root.innerHTML = overlayStack.map((o,i) => '<div class="backdrop" data-bd="'+i+'" style="z-index:'+(70+i*2)+'"></div>' + o.html(70+i*2+1)).join('');
+  $$('[data-bd]', root).forEach(b => b.onclick = () => { overlayStack = overlayStack.slice(0, +b.dataset.bd); drawOverlays(); });
+  $$('[data-close]', root).forEach(b => b.onclick = () => closeTop());
+  const top = overlayStack[overlayStack.length-1];
+  if (top.bind) top.bind(root);
+  bindCommon(root);
+}
+function bindCommon(root){
+  $$('[data-copy]', root).forEach(b => b.onclick = e => { e.stopPropagation(); copy(b.dataset.copy, b.dataset.copylabel); });
+}
+document.addEventListener('keydown', e => { if (e.key==='Escape') { if (overlayStack.length) closeTop(); else closeMenus(); } });
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-copy]'); if (c) { copy(c.dataset.copy, c.dataset.copylabel); return; }
+  if (!e.target.closest('#acctMenu') && !e.target.closest('#btnAcct')) { const m=$('#acctMenu'); if (m) m.hidden = true; }
+  if (!e.target.closest('#devMenu') && !e.target.closest('[data-devmenu]')) { const m=$('#devMenu'); if (m) m.remove(); }
+});
+
+/* ---- Device drawer ---- */
+function openDevice(id, tab='details'){
+  const d = DEVICES.find(x=>x.id===id);
+  logAudit(tab==='history'?'Viewed Action History':tab==='timers'?'Viewed Timers':'Opened device', d.mac);
+  pushOverlay({ html: z => deviceDrawer(d, tab, z), bind: root => bindDeviceDrawer(d, root) });
+}
+function deviceDrawer(d, tab, z){
+  const u = userById(d.userId);
+  const tabs = [['details','Details'],['history','Action History'],['timers','Timers'],['notes','Notes '+API()+'']];
+  let body = '';
+  if (tab==='details') {
+    const s = deviceStatus(d);
+    body = '<div class="diag">'
+      + '<div class="box"><div class="k">Status</div><div class="v">'+statusPill(d)+'</div></div>'
+      + '<div class="box"><div class="k">Wi-Fi signal (RSSI)</div><div class="v">'+signalBars(d.signal)+' <span class="small muted">dBm</span></div></div>'
+      + '<div class="box"><div class="k">Firmware</div><div class="v mono">'+esc(d.firmware)+(d.firmware!=='2.4.1'?' <span class="pill warn nop">update available</span>':'')+'</div></div>'
+      + '<div class="box"><div class="k">Last online</div><div class="v" title="'+fmtDate(d.lastOnline)+'">'+rel(d.lastOnline)+'</div></div>'
+      + '<div class="box"><div class="k">Last disconnect reason</div><div class="v" style="font-weight:500">'+esc(s==='online'?'—':d.disconnectReason)+'</div></div>'
+      + '<div class="box"><div class="k">Product type</div><div class="v">'+esc(d.productType)+'</div></div>'
+      + '<div class="box"><div class="k">First registered</div><div class="v" style="font-weight:500">'+fmtDay(d.registered)+'</div></div>'
+      + '<div class="box"><div class="k">Uploaded</div><div class="v" style="font-weight:500">'+fmtDate(d.uploaded)+'</div></div>'
+      + '<div class="box"><div class="k">Domain</div><div class="v" style="font-weight:500">'+esc(d.domain)+'</div></div>'
+      + '</div>'
+      + '<h3 style="margin:18px 0 8px">Customer</h3>'
+      + '<div class="card cust" style="box-shadow:none"><div class="ava">'+esc(u.firstName[0]+u.lastName[0])+'</div><div style="flex:1"><b>'+esc(u.name)+'</b><div class="small muted">'+copyable(u.email,'email')+' · '+copyable(u.mobile,'phone','mono')+'</div></div><button class="btn sm" data-opencust="'+u.id+'">Open customer</button></div>'
+      + '<div class="small muted" style="margin-top:10px">Site: '+esc(d.site)+' · Tenant: '+esc(tenantById(d.tenantId).name)+'</div>'
+      + '<h3 style="margin:18px 0 8px">Remote actions</h3><div class="qa"><button class="btn" data-confirm="Reset">↻ Reset</button><button class="btn" data-confirm="Reset (Keep History)">↻ Reset (Keep History)</button><button class="btn" data-confirm="Purge" style="color:var(--red)">🗑 Purge</button></div>'
+      + '<div class="small muted" style="margin-top:6px">Existing CSR diagnostics and remote actions, shown here in the refreshed layout.</div>';
+  } else if (tab==='history') {
+    body = historyTable(d);
+  } else if (tab==='timers') {
+    body = timersTable(d);
+  } else {
+    body = notesPanel('device:'+d.id);
+  }
+  return '<aside class="drawer" style="z-index:'+z+';width:min(640px,100vw)">'
+    + '<div class="dlg-h"><div><div class="t">Device · '+esc(d.name)+'</div><div class="s">'+copyable(d.mac,'MAC','mono')+' '+statusPill(d)+' <span class="tag blue">'+esc(tenantById(d.tenantId).name)+'</span></div></div><button class="iconbtn x" data-close title="Close (Esc)">✕</button></div>'
+    + '<div class="tabs">'+tabs.map(([k,l])=>'<button data-dtab="'+k+'" class="'+(k===tab?'on':'')+'">'+l+'</button>').join('')+'</div>'
+    + '<div class="dlg-b">'+body+'</div>'
+    + '<div class="dlg-f"><span class="small muted" style="margin-right:auto">Esc to close</span><button class="btn" data-close>Close</button></div>'
+    + '</aside>';
+}
+function bindDeviceDrawer(d, root){
+  $$('[data-dtab]', root).forEach(b => b.onclick = () => { const top = overlayStack[overlayStack.length-1]; top.html = z => deviceDrawer(d, b.dataset.dtab, z); drawOverlays(); });
+  $$('[data-opencust]', root).forEach(b => b.onclick = () => openCustomer(+b.dataset.opencust));
+  $$('[data-confirm]', root).forEach(b => b.onclick = () => confirmAction(d, b.dataset.confirm));
+  bindNotes(root, () => { const top = overlayStack[overlayStack.length-1]; top.html = z => deviceDrawer(d, 'notes', z); drawOverlays(); rerenderBehind(); });
+}
+function rerenderBehind(){
+  // refresh underlying page (note counts) without losing overlays
+  const r = currentRoute();
+  if (!session.signedIn || loginPreview) return;
+  const y = window.scrollY; const main = $('#main');
+  if (r==='/users') renderUsers(main); else if (r==='/audit') renderAudit(main); else if (r==='/'||r==='') renderHome(main);
+  window.scrollTo(0,y);
+}
+function historyTable(d){
+  const r = rnd(d.id);
+  const ops = ['User App','Timer','Physical Button','User App','Scene','Timer'];
+  const rows = Array.from({length:8}, (_,i) => { const on = r()>.5; return {at: d.lastOnline - i*(1+r()*9)*HR, on, op: ops[Math.floor(r()*ops.length)], by: r()>.3 ? userById(d.userId).email : 'scheduler'}; });
+  return '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Status</th><th>Operation Type</th><th>Performed By</th></tr></thead><tbody>'
+    + rows.map(x=>'<tr><td title="'+fmtDate(x.at)+'">'+fmtDate(x.at)+'</td><td>'+(x.on?'<span class="pill online nop">⏻ On</span>':'<span class="pill offline nop">⏻ Off</span>')+'</td><td>'+x.op+'</td><td>'+esc(x.by)+'</td></tr>').join('')
+    + '</tbody></table></div>';
+}
+function timersTable(d){
+  const r = rnd(d.id*7);
+  const n = Math.floor(r()*3.5);
+  if (!n) return '<div class="empty">No timers found</div>';
+  const kinds = ['On & Off','Off & On','On','Off'];
+  const rows = Array.from({length:n}, (_,i) => ({name:['Morning','Evening boiler','Shabbat','Night'][i]||'Timer '+(i+1), kind:kinds[Math.floor(r()*4)], time:String(Math.floor(r()*24)).padStart(2,'0')+':'+['00','15','30','45'][Math.floor(r()*4)], days:['Sun–Thu','Every day','Fri','Mon, Wed'][Math.floor(r()*4)], en:r()>.25}));
+  return '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Timer Name</th><th>Timer Type</th><th>Time</th><th>Days</th><th>Enabled</th></tr></thead><tbody>'
+    + rows.map(x=>'<tr><td>'+x.name+'</td><td>'+x.kind+'</td><td class="mono">'+x.time+'</td><td>'+x.days+'</td><td>'+(x.en?'<span class="pill online nop">Enabled</span>':'<span class="pill offline nop">Disabled</span>')+'</td></tr>').join('')
+    + '</tbody></table></div>';
+}
+function confirmAction(d, action){
+  pushOverlay({ html: z => '<div class="modal narrow" style="z-index:'+z+'"><div class="dlg-h"><div><div class="t">'+esc(action)+' device</div><div class="s"><span class="mono">'+esc(d.mac)+'</span></div></div><button class="iconbtn x" data-close>✕</button></div>'
+    + '<div class="dlg-b"><p>Are you sure you want to <b>'+esc(action.toLowerCase())+'</b> device <b class="mono">'+esc(d.mac)+'</b>?</p><div class="banner info"><span>ℹ</span><div>Demo only — no real device is changed.</div></div></div>'
+    + '<div class="dlg-f"><button class="btn" data-close>Cancel</button><button class="btn primary" id="doConfirm">'+esc(action)+'</button></div></div>',
+    bind: root => { $('#doConfirm', root).onclick = () => { logAudit(action+' (demo)', d.mac); closeTop(); toast('✓ '+esc(action)+' simulated for '+d.mac, 'ok'); }; } });
+}
+
+/* ---- Notes panel (shared) ---- */
+function notesPanel(target){
+  const list = notes.filter(n=>n.target===target).sort((a,b)=>b.at-a.at);
+  return '<div class="banner info"><span>🗒</span><div><b>Internal support notes</b> '+API()+' — visible only to CSR staff. In this demo notes are saved in your browser.</div></div>'
+    + '<div style="display:flex;gap:8px;margin-bottom:14px"><textarea class="txt" id="noteText" rows="2" placeholder="e.g. Router replaced, asked customer to re-pair…" style="resize:vertical"></textarea><button class="btn primary" id="noteAdd" style="align-self:flex-end">Add note</button></div>'
+    + (list.length ? list.map(n=>'<div class="note"><div class="by"><b>'+esc(n.by)+'</b><span>'+fmtDate(n.at)+'</span><span>· '+rel(n.at)+'</span></div>'+esc(n.text)+'</div>').join('') : '<div class="empty small">No internal notes yet.</div>');
+}
+function bindNotes(root, refresh){
+  const add = $('#noteAdd', root); if (!add) return;
+  const ta = $('#noteText', root);
+  const save = () => {
+    const text = ta.value.trim(); if (!text) { ta.focus(); return; }
+    const target = root.dataset.notetarget || add.dataset.target;
+  };
+  add.onclick = () => {
+    const text = ta.value.trim(); if (!text) { ta.focus(); return; }
+    const target = add.closest('[data-notetarget]') ? add.closest('[data-notetarget]').dataset.notetarget : null;
+  };
+  // target stored on panel container
+  const panel = ta.parentElement.parentElement;
+}
+function notesTargetOf(root){ const el = $('[data-notetarget]', root); return el ? el.dataset.notetarget : null; }
+
+/* ---- Customer drawer ---- */
+function openCustomer(id, tab='overview'){
+  const u = userById(id);
+  pushOverlay({ html: z => customerDrawer(u, tab, z), bind: root => bindCustomerDrawer(u, root) });
+}
+function customerDrawer(u, tab, z){
+  const devs = DEVICES.filter(d=>d.userId===u.id);
+  const nn = notes.filter(n=>n.target==='user:'+u.id).length;
+  const tabs = [['overview','Overview'],['devices','Devices ('+devs.length+')'],['notes','Notes'+(nn?' ('+nn+')':'')+' '+API()],['activity','Activity '+API()]];
+  let body = '';
+  if (tab==='overview') {
+    body = '<div class="diag" style="grid-template-columns:1fr 1fr">'
+      + '<div class="box"><div class="k">Email</div><div class="v" style="font-weight:500">'+copyable(u.email,'email')+'</div></div>'
+      + '<div class="box"><div class="k">Mobile</div><div class="v" style="font-weight:500">'+copyable(u.mobile,'phone','mono')+'</div></div>'
+      + '<div class="box"><div class="k">Tenant</div><div class="v">'+esc(tenantById(u.tenantId).name)+'</div></div>'
+      + '<div class="box"><div class="k">Domain</div><div class="v" style="font-weight:500">'+esc(u.domain)+'</div></div>'
+      + '<div class="box"><div class="k">Profile</div><div class="v"><span class="tag">'+esc(u.authority.replace('ROLE_',''))+'</span></div></div>'
+      + '<div class="box"><div class="k">Created</div><div class="v" style="font-weight:500">'+fmtDay(u.created)+'</div></div>'
+      + '</div>'
+      + (u.note?'<h3 style="margin:18px 0 8px">CSR note (existing field)</h3><div class="note">'+esc(u.note)+'</div>':'')
+      + '<h3 style="margin:18px 0 8px">Latest internal note '+API()+'</h3>'
+      + (()=>{ const l = notes.filter(n=>n.target==='user:'+u.id).sort((a,b)=>b.at-a.at)[0]; return l?'<div class="note"><div class="by"><b>'+esc(l.by)+'</b><span>'+rel(l.at)+'</span></div>'+esc(l.text)+'</div>':'<div class="small muted">No internal notes yet.</div>'; })()
+      + '<div class="qa" style="margin-top:16px"><button class="btn sm" data-showotp="'+u.id+'">Show OTP</button><button class="btn sm">Change Domain</button></div>';
+  } else if (tab==='devices') {
+    body = '<div class="tbl-wrap">'+devicesTable(devs, {hideCustomer:true})+'</div>';
+  } else if (tab==='notes') {
+    body = '<div data-notetarget="user:'+u.id+'">'+notesPanel('user:'+u.id)+'</div>';
+  } else {
+    const ev = audit.filter(a => a.action!=='Added internal note' && (a.target===u.email || devs.some(d=>d.mac===a.target) || a.target===u.mobile));
+    const nl = notes.filter(n=>n.target==='user:'+u.id || devs.some(d=>n.target==='device:'+d.id)).map(n=>({at:n.at, who:n.by, action:'Added note', target:n.text}));
+    const all = [...ev, ...nl].sort((a,b)=>b.at-a.at);
+    body = all.length ? '<div class="timeline">'+all.map(a=>'<div class="tl'+(a.action==='Added note'?' note-ev':'')+'"><div><b>'+esc(a.who)+'</b> · '+esc(a.action)+'</div><div class="small">'+esc(a.target)+'</div><div class="when">'+fmtDate(a.at)+' · '+rel(a.at)+'</div></div>').join('')+'</div>'
+      : '<div class="empty small">No recorded activity for this customer yet.</div>';
+  }
+  return '<aside class="drawer" style="z-index:'+z+';width:min(760px,100vw)">'
+    + '<div class="dlg-h"><div class="ava" style="width:40px;height:40px;border-radius:11px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:700">'+esc(u.firstName[0]+u.lastName[0])+'</div><div><div class="t">'+esc(u.name)+'</div><div class="s"><span class="tag blue">'+esc(tenantById(u.tenantId).name)+'</span><span>'+esc(u.domain)+'</span></div></div><button class="iconbtn x" data-close title="Close (Esc)">✕</button></div>'
+    + '<div class="tabs">'+tabs.map(([k,l])=>'<button data-ctab="'+k+'" class="'+(k===tab?'on':'')+'">'+l+'</button>').join('')+'</div>'
+    + '<div class="dlg-b">'+body+'</div>'
+    + '<div class="dlg-f"><span class="small muted" style="margin-right:auto">Esc to close</span><button class="btn" data-close>Close</button></div>'
+    + '</aside>';
+}
+function bindCustomerDrawer(u, root){
+  $$('[data-ctab]', root).forEach(b => b.onclick = () => { const top = overlayStack[overlayStack.length-1]; top.html = z => customerDrawer(u, b.dataset.ctab, z); drawOverlays(); });
+  bindDeviceRows(root);
+  $$('[data-showotp]', root).forEach(b => b.onclick = () => { logAudit('Viewed OTP', u.email); toast('OTP for '+esc(u.mobile)+': <b class="mono">'+String(1000 + (u.id*7)%9000)+'</b> (demo)'); });
+  const panel = $('[data-notetarget]', root);
+  if (panel) wireNoteAdd(panel, panel.dataset.notetarget, () => { const top = overlayStack[overlayStack.length-1]; top.html = z => customerDrawer(u, 'notes', z); drawOverlays(); rerenderBehind(); });
+}
+function wireNoteAdd(panel, target, refresh){
+  const add = $('#noteAdd', panel), ta = $('#noteText', panel);
+  if (!add) return;
+  const save = () => {
+    const text = ta.value.trim(); if (!text) { ta.focus(); return; }
+    notes.push({target, text, by:'Doron Lif', at:Date.now()}); LS.set('notes', notes);
+    logAudit('Added internal note', targetLabel(target));
+    toast('✓ Note saved', 'ok'); refresh();
+  };
+  add.onclick = save;
+  ta.onkeydown = e => { if (e.key==='Enter' && (e.ctrlKey||e.metaKey)) save(); };
+  ta.focus();
+}
+function targetLabel(t){ const [kind,id] = t.split(':'); if (kind==='user') return userById(+id).email; const d=DEVICES.find(x=>x.id===+id); return d?d.mac:t; }
+
+// Patch: device drawer notes need wiring too (panel wrapper added here via bind override)
+const _bindDeviceDrawer = bindDeviceDrawer;
+bindDeviceDrawer = function(d, root){
+  _bindDeviceDrawer(d, root);
+  const panel = $('.dlg-b', root);
+  if (panel && $('#noteAdd', panel)) wireNoteAdd(panel, 'device:'+d.id, () => { const top = overlayStack[overlayStack.length-1]; top.html = z => deviceDrawer(d, 'notes', z); drawOverlays(); rerenderBehind(); });
+};
+
+/* ---- Checklist ---- */
+function openChecklist(){
+  pushOverlay({ html: z => '<div class="modal mid" style="z-index:'+z+'">'
+    + '<div class="dlg-h"><div><div class="t">Nexog Backend Checklist</div><div class="s">What the refreshed CSR needs from the server vs. what works today on the frontend only</div></div><button class="iconbtn x" data-close>✕</button></div>'
+    + '<div class="dlg-b">'
+    + '<h3 style="margin-bottom:10px">4 small backend additions '+API()+'</h3>'
+    + chk(1,'Live “online right now” per tenant','Add <code>onlineUsers</code> and <code>onlineDevices</code> to the response of <code>GET /api/tenants</code> (e.g. seen in the last 5–15 minutes). Powers the Home tenant scale and the sudden-drop alert. <code>activeUsers</code> and <code>registeredDevices</code> are already returned today.')
+    + chk(2,'Firmware &amp; app version summary','A small aggregate endpoint (or extra fields on <code>GET /api/tenants</code>) returning device count per firmware version and user count per mobile app version (SmartGrade Go vs. legacy app).')
+    + chk(3,'Search users by customer name','Add a <code>name</code> filter to <code>GET /api/users</code> (partial, case-insensitive match on first / last name). Search by email (<code>?email=</code>), MAC and phone already works today.')
+    + chk(4,'Internal support notes &amp; audit log','Endpoints to add / list internal notes on a customer or device, and to record and list CSR agent actions (who did what, on which customer/device, and when). Device notes (<code>csrNotes</code>) exist today; a shared internal history and action log do not.')
+    + '<h3 style="margin:18px 0 6px">Works today — frontend only <span class="fe">no backend change</span></h3>'
+    + '<ul class="oklist">'
+    + ['Light visual refresh: brand theme, cards, status pills, readable timestamps','Expired-token fix: JWT expiry check + global 401 → redirect to login with “Session expired” banner','Registered vs. active users and registered devices per tenant (existing <code>GET /api/tenants</code> fields)','Unified search bar with restored <b>Find</b> button and MAC cleanup (strips <code>:</code> <code>-</code> spaces)','Search by email via existing <code>GET /api/users?email=</code>','Recent searches (saved in the browser)','One-click Copy for MAC, phone and email, with toast confirmation','History &amp; Timers buttons directly on device rows','Debounced Users filters + “Clear filters”','Esc closes dialogs','Login screen refresh with visible errors'].map(x=>'<li><span>'+x+'</span></li>').join('')
+    + '</ul></div>'
+    + '<div class="dlg-f"><button class="btn" id="copyChecklist">'+ICON_COPY+' Copy summary</button><button class="btn primary" data-close>Close</button></div></div>',
+  bind: root => { $('#copyChecklist', root).onclick = () => copy('Nexog backend additions for CSR refresh:\n1. onlineUsers / onlineDevices on GET /api/tenants\n2. Firmware & app version summary endpoint\n3. name filter on GET /api/users\n4. Internal support notes & audit log endpoints', 'checklist'); } });
+}
+function chk(n, title, text){ return '<div class="chk"><div class="num">'+n+'</div><div><b>'+title+'</b><p>'+text+'</p></div></div>'; }
+
+/* ======================= USERS ======================= */
+const usersState = {email:'', mobile:'', tenant:'', name:'', page:0, per:20, loading:false};
+let usersDebounce;
+function filteredUsers(){
+  const s = usersState;
+  return USERS.filter(u =>
+    (!s.email || u.email.toLowerCase().includes(s.email.toLowerCase().trim())) &&
+    (!s.mobile || u.mobile.includes(s.mobile.replace(/[\s\-]/g,''))) &&
+    (!s.tenant || u.tenantId===+s.tenant) &&
+    (!s.name || u.name.toLowerCase().includes(s.name.toLowerCase().trim()))
+  ).sort((a,b)=>b.created-a.created);
+}
+function renderUsers(main){
+  main.style.padding=''; main.style.maxWidth='';
+  const s = usersState;
+  const active = ['email','mobile','tenant','name'].filter(k=>s[k]).length;
+  main.innerHTML = '<div class="pagehead"><div><h1>Users</h1><div class="sub">Filters update as you type (debounced, no flicker).</div></div><button class="btn primary">＋ Create User</button></div>'
+  + '<div class="card"><div class="filters">'
+  + '<label>Email<input class="txt" data-uf="email" placeholder="Filter by email" value="'+esc(s.email)+'"></label>'
+  + '<label>Mobile<input class="txt" data-uf="mobile" placeholder="Filter by mobile" value="'+esc(s.mobile)+'"></label>'
+  + '<label>Name <span>'+API('API +','Name filter needs backend support on GET /api/users')+'</span><input class="txt" data-uf="name" placeholder="Filter by customer name" value="'+esc(s.name)+'"></label>'
+  + '<label>Tenant<select class="txt" data-uf="tenant"><option value="">All tenants</option>'+TENANTS.map(t=>'<option value="'+t.id+'" '+(s.tenant==t.id?'selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select></label>'
+  + '<button class="btn" id="clearFilters" '+(active?'':'disabled style="opacity:.5"')+'>✕ Clear filters'+(active?' ('+active+')':'')+'</button>'
+  + '<span class="small muted" id="usersCount" style="margin-left:auto"></span>'
+  + '</div><div id="usersLoading" style="height:2px"></div><div id="usersBody"></div></div>';
+  renderUsersBody();
+  $$('[data-uf]').forEach(inp => {
+    const h = () => { usersState[inp.dataset.uf] = inp.value; usersState.page = 0;
+      if (inp.tagName==='SELECT') { renderUsers(main); return; }
+      $('#usersLoading').className = 'loadingbar';
+      clearTimeout(usersDebounce); usersDebounce = setTimeout(() => { $('#usersLoading').className=''; renderUsersBody(); updateClearBtn(); }, 300); };
+    inp.addEventListener(inp.tagName==='SELECT'?'change':'input', h);
+  });
+  $('#clearFilters').onclick = () => { Object.assign(usersState, {email:'',mobile:'',tenant:'',name:'',page:0}); renderUsers(main); toast('Filters cleared'); };
+}
+function updateClearBtn(){
+  const active = ['email','mobile','tenant','name'].filter(k=>usersState[k]).length;
+  const b = $('#clearFilters'); if (!b) return;
+  b.disabled = !active; b.style.opacity = active?'':'0.5'; b.textContent = '✕ Clear filters' + (active?' ('+active+')':'');
+  const sel = $('[data-uf="tenant"]');
+}
+function renderUsersBody(){
+  const list = filteredUsers(); const s = usersState;
+  const pages = Math.max(1, Math.ceil(list.length / s.per)); if (s.page >= pages) s.page = 0;
+  const rows = list.slice(s.page*s.per, (s.page+1)*s.per);
+  $('#usersCount').textContent = list.length + ' user' + (list.length===1?'':'s');
+  $('#usersBody').innerHTML = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name '+API('API +','Showing the name assumes the users response includes first/last name')+'</th><th>Email</th><th>Tenant</th><th>Domain</th><th>Mobile</th><th>Profiles</th><th>Created Date</th><th>Notes</th><th></th></tr></thead><tbody>'
+   + (rows.length ? rows.map(u => { const nn = notes.filter(n=>n.target==='user:'+u.id).length; return '<tr>'
+     + '<td><button class="btn link" data-user="'+u.id+'">'+esc(u.name)+'</button></td>'
+     + '<td>'+copyable(u.email,'email')+'</td>'
+     + '<td><span class="tag blue">'+esc(tenantById(u.tenantId).name)+'</span></td>'
+     + '<td class="muted">'+esc(u.domain)+'</td>'
+     + '<td>'+copyable(u.mobile,'phone','mono')+'</td>'
+     + '<td><span class="tag">'+esc(u.authority.replace('ROLE_',''))+'</span></td>'
+     + '<td title="'+fmtDate(u.created)+'">'+fmtDay(u.created)+'</td>'
+     + '<td>'+(u.note||nn?'<span class="small">'+esc(u.note ? u.note.slice(0,28)+(u.note.length>28?'…':'') : '')+(nn?' <span class="tag">🗒 '+nn+'</span>':'')+'</span>':'<span class="muted">—</span>')+'</td>'
+     + '<td><div class="qa"><button class="btn" data-ushow="'+u.id+'">Show Devices</button><button class="btn" data-user="'+u.id+'" data-tab="notes">Note</button><button class="iconbtn outlined" data-umenu="'+u.id+'">⋯</button></div></td>'
+     + '</tr>'; }).join('') : '<tr><td colspan="9"><div class="empty">No users match these filters. <button class="btn link" id="emptyClear">Clear filters</button></div></td></tr>')
+   + '</tbody></table></div>'
+   + '<div class="pager"><span>Rows per page: '+s.per+'</span><span>'+(list.length? s.page*s.per+1 : 0)+'–'+Math.min(list.length,(s.page+1)*s.per)+' of '+list.length+'</span>'
+   + '<button class="btn sm" id="prevPage" '+(s.page===0?'disabled':'')+'>‹</button><button class="btn sm" id="nextPage" '+(s.page>=pages-1?'disabled':'')+'>›</button></div>';
+  const body = $('#usersBody');
+  bindDeviceRows(body);
+  $$('[data-ushow]', body).forEach(b => b.onclick = () => openCustomer(+b.dataset.ushow, 'devices'));
+  $$('[data-umenu]', body).forEach(b => b.onclick = e => { e.stopPropagation(); openUserMenu(b, +b.dataset.umenu); });
+  const ec = $('#emptyClear', body); if (ec) ec.onclick = () => $('#clearFilters').click();
+  $('#prevPage').onclick = () => { s.page--; renderUsersBody(); };
+  $('#nextPage').onclick = () => { s.page++; renderUsersBody(); };
+}
+function openUserMenu(anchor, id){
+  closeMenus();
+  const u = userById(id);
+  const m = document.createElement('div'); m.className='menu'; m.id='devMenu';
+  m.innerHTML = '<button data-a="note">🗒 Note</button><button data-a="domain">Change Domain</button><button data-a="devices">Show Devices</button><button data-a="otp">OTP</button><button data-a="delete" class="danger">Delete</button>';
+  document.body.appendChild(m);
+  const r = anchor.getBoundingClientRect();
+  m.style.top = (r.bottom + window.scrollY + 4)+'px'; m.style.left = Math.max(8, r.right + window.scrollX - 200)+'px';
+  $$('button', m).forEach(b => b.onclick = () => { closeMenus(); const a=b.dataset.a;
+    if (a==='note') openCustomer(id,'notes'); else if (a==='devices') openCustomer(id,'devices');
+    else if (a==='otp') { logAudit('Viewed OTP', u.email); toast('OTP for '+esc(u.mobile)+': <b class="mono">'+String(1000 + (u.id*7)%9000)+'</b> (demo)'); }
+    else toast(b.textContent.trim()+' — demo only'); });
+}
+
+/* ======================= TENANTS / DOMAINS / ACCOUNT / AUDIT ======================= */
+function renderTenants(main){
+  main.style.padding=''; main.style.maxWidth='';
+  main.innerHTML = '<div class="pagehead"><div><h1>Tenants</h1><div class="sub">Users = active users, Devices = registered devices (as returned today by <span class="mono">GET /api/tenants</span>).</div></div><div class="qa"><button class="btn">⬆ Import Devices</button><button class="btn">Purge / Reset Offline Devices</button></div></div>'
+  + '<div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Name</th><th>Website</th><th>Created Date</th><th>Zone</th><th>Status</th><th>Keep Alive</th><th class="num">Registered Users</th><th class="num">Users (active)</th><th class="num">Online now '+API()+'</th><th class="num">Devices</th><th class="num">Devices online '+API()+'</th></tr></thead><tbody>'
+  + TENANTS.map(t => { const drop = (t.onlineYesterday-t.onlineUsers)/t.onlineYesterday > .3; return '<tr><td>'+t.id+'</td><td><b>'+esc(t.name)+'</b>'+(drop?' <span class="pill alert">drop</span>':'')+'</td><td class="muted">'+esc(t.website)+'</td><td>'+fmtDay(new Date(t.created).getTime())+'</td><td class="muted">'+esc(t.zone)+'</td>'
+    + '<td>'+(t.status==='ACTIVE'?'<span class="pill online nop">Active</span>':'<span class="pill offline nop">Inactive</span>')+'</td><td>'+(t.keepalive?'<span class="pill online nop">Yes</span>':'<span class="pill offline nop">No</span>')+'</td>'
+    + '<td class="num">'+fmtN(t.registeredUsers)+'</td><td class="num">'+fmtN(t.activeUsers)+'</td><td class="num" style="color:'+(drop?'var(--red)':'inherit')+'">'+fmtN(t.onlineUsers)+'</td><td class="num">'+fmtN(t.registeredDevices)+'</td><td class="num">'+fmtN(t.onlineDevices)+'</td></tr>'; }).join('')
+  + '</tbody></table></div></div>';
+}
+function renderDomains(main){
+  main.style.padding=''; main.style.maxWidth='';
+  main.innerHTML = '<div class="pagehead"><div><h1>Domains</h1></div><button class="btn primary">＋ Create Domain</button></div>'
+  + '<div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Name</th><th>Created By</th><th>Tenant</th><th class="num">Users</th></tr></thead><tbody>'
+  + DOMAINS.map(d=>'<tr><td>'+d.id+'</td><td><b>'+esc(d.name)+'</b></td><td class="muted">'+esc(d.by)+'</td><td><span class="tag blue">'+esc(tenantById(d.tenant).name)+'</span></td><td class="num">'+USERS.filter(u=>u.domain===d.name).length+'</td></tr>').join('')
+  + '</tbody></table></div></div>';
+}
+function renderAccount(main){
+  main.style.padding=''; main.style.maxWidth='';
+  main.innerHTML = '<div class="pagehead"><div><h1>Account · Settings</h1></div></div>'
+  + '<div class="card" style="max-width:620px"><div class="card-b"><div class="grid" style="grid-template-columns:1fr 1fr">'
+  + '<label class="kv"><span class="k">First name</span><input class="txt" value="Doron" readonly></label><label class="kv"><span class="k">Last name</span><input class="txt" value="Lif" readonly></label>'
+  + '<label class="kv"><span class="k">Email</span><input class="txt" value="doron@example.com" readonly></label><label class="kv"><span class="k">Language</span><input class="txt" value="English" readonly></label>'
+  + '</div><hr style="border:0;border-top:1px solid var(--border);margin:18px 0">'
+  + '<h3 style="margin-bottom:8px">Demo controls</h3><div class="qa" style="flex-wrap:wrap"><button class="btn" id="accPreview">🔐 Preview Login / OTP screen</button><button class="btn" id="accExpire" style="color:var(--red)">⏱ Simulate 401 — Session Expired</button><button class="btn" id="accReset">↺ Reset demo data</button></div>'
+  + '<div class="small muted" style="margin-top:8px">Reset clears recent searches, internal notes and audit entries saved in this browser.</div>'
+  + '</div></div>';
+  $('#accPreview').onclick = previewLogin;
+  $('#accExpire').onclick = simulate401;
+  $('#accReset').onclick = () => { ['recent','notes','audit'].forEach(k=>localStorage.removeItem('csrdemo.'+k)); location.reload(); };
+}
+function tenantOfTarget(target){
+  const t = String(target||'');
+  const u = USERS.find(u=>u.email===t || u.mobile===t); if (u) return u.tenantId;
+  const d = DEVICES.find(d=>d.mac===t); if (d) return d.tenantId;
+  const tn = TENANTS.find(x=>t.startsWith(x.name)); if (tn) return tn.id;
+  return null;
+}
+function recentActivity(){
+  const list = homeState.tenant ? audit.filter(a=>tenantOfTarget(a.target)===homeState.tenant) : audit;
+  return list.slice(0,6);
+}
+function auditTable(list, emptyText='No activity'){
+  if (!list.length) return '<div class="empty">'+emptyText+'</div>';
+  return '<table class="tbl"><thead><tr><th>When</th><th>Agent</th><th>Action</th><th>Target</th></tr></thead><tbody>'
+    + list.map(a=>'<tr><td class="nowrap" title="'+fmtDate(a.at)+'">'+fmtDate(a.at)+' <span class="small muted">· '+rel(a.at)+'</span></td><td><b>'+esc(a.who)+'</b></td><td>'+esc(a.action)+'</td><td class="mono">'+esc(a.target)+'</td></tr>').join('')
+    + '</tbody></table>';
+}
+function renderAudit(main){
+  main.style.padding=''; main.style.maxWidth='';
+  main.innerHTML = '<div class="pagehead"><div><h1>Audit Log '+API()+'</h1><div class="sub">Who did what, and when. Your actions in this demo are recorded here.</div></div></div>'
+  + '<div class="card"><div class="tbl-wrap">'+auditTable(audit)+'</div></div>';
+}
+
+/* ======================= HEADER BINDINGS ======================= */
+function previewLogin(){ closeAllOverlays(); loginPreview = true; twofa = null; render(); }
+$('#btnAcct').onclick = e => { e.stopPropagation(); const m = $('#acctMenu'); m.hidden = !m.hidden; };
+$$('#acctMenu [data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; closeMenus(); });
+$('#btnPreviewLogin').onclick = previewLogin;
+$('#btnExpire').onclick = simulate401;
+$('#btnLogout').onclick = logout;
+$('#btnChecklist').onclick = openChecklist;
+
+render();
+</script>
+</body>
+</html>
