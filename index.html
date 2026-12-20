@@ -275,11 +275,147 @@ tr:hover .copywrap .iconbtn,.copywrap:hover .iconbtn{opacity:1}
 .toast.ok{background:#14532d}.toast.err{background:#7f1d1d}
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .foot-note{text-align:center;color:var(--faint);font-size:12px;margin-top:30px}
+
+/* ===== v2: calm palette ===== */
+:root{
+  --bg:#f7f8fa; --border:#e5e8ec; --border-strong:#d5dae1;
+  --text:#1f2937; --muted:#5b6776; --faint:#94a0ae;
+  --primary-soft:#eef2f7;
+  --green:#475569; --green-bg:#f1f3f5; --gray:#64748b; --gray-bg:#f1f3f5;
+  --amber:#6b5a3e; --amber-bg:#f7f5f1;
+  --red:#a33a3a; --red-bg:#fbf1f1;
+  --violet:#5b6776; --violet-bg:#f4f6f8;
+}
+.demobar{background:#fbfbfc;border-bottom:1px solid var(--border);color:#6b7684}
+.topbar{box-shadow:none}
+.pill{font-weight:550}
+.pill.online{color:#3f5066;background:#eef1f5}
+.pill.online:before{background:#6b84a6}
+.pill.offline{color:#6b7684;background:#f3f4f6}
+.pill.offline:before{background:#b3bcc7}
+.pill.alert{color:#8f3535;background:#faf0f0}
+.pill.alert:before{background:#b45454}
+.pill.warn{color:#5b6776;background:#f1f3f5}
+.dot.g{background:#6b84a6}.dot.a{background:#b3bcc7}.dot.r{background:#8d99a8}
+.sig i.on{background:#7b8a9c}.sig.weak i.on{background:#9aa5b1}.sig.bad i.on{background:#b45454}
+.apip{border:1px solid #cfd6df;background:#f6f7f9;color:#5b6776;font-weight:650}
+.apip:before{content:none}
+.fe{border-color:#d5dae1;background:#f6f7f9;color:#5b6776}
+.banner.info{background:#f6f8fa;color:#3f4b5a;border-color:#e3e7ec}
+.banner.warn{background:#f6f8fa;color:#334155;border-color:#cfd6df;border-left:3px solid #305f9c}
+.banner.err{background:#fbf1f1;color:#8f3535;border-color:#efd3d3}
+.toast{background:#334155}.toast.ok{background:#334155}.toast.err{background:#7a3030}
+.tag.blue{background:#f1f3f6;color:#475569}
+.chk .num{background:#eef1f5;color:#475569}
+.stat .v{color:var(--text)!important}
+.btn.danger{border-color:#e2b9b9;color:#9b3a3a;background:#fff}
+.btn.danger:hover{background:#fbf1f1;border-color:#d49a9a}
+.btn.danger-solid{background:#a33a3a;border-color:#a33a3a;color:#fff}
+.btn.danger-solid:hover{background:#8c3131}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ===== v2: gauges ===== */
+.gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 16px}
+@media (max-width:1000px){.gauges{grid-template-columns:repeat(2,1fr)}}
+.gcard{padding:16px 18px;display:flex;align-items:center;gap:16px}
+.gcard .gt{flex:1;min-width:0}
+.gcard .k{font-size:12px;color:var(--muted);font-weight:600;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.gcard .big{font-size:24px;font-weight:700;letter-spacing:-.4px;margin-top:2px;font-variant-numeric:tabular-nums;color:#1f2937}
+.gcard .d{font-size:12px;color:var(--muted);margin-top:1px}
+.ring{flex:none;display:block}
+.ring text{font-family:inherit;font-variant-numeric:tabular-nums}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px;padding:16px 18px}
+.tcard{border:1px solid var(--border);border-radius:10px;padding:14px 14px 12px;cursor:pointer;background:#fff;transition:border-color .12s,background .12s}
+.tcard:hover{border-color:#c3ccd8}
+.tcard.sel{border-color:var(--primary);box-shadow:0 0 0 2px rgba(48,95,156,.12)}
+.tcard.dim{opacity:.6}
+.tcard.alert{border-color:#e6c4c4;background:#fdf9f9}
+.tcard .hd{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.tcard .hd .name{font-weight:650;font-size:14.5px}
+.tcard .gauge-wrap{display:flex;justify-content:center;margin:2px 0 8px}
+.meter{margin-top:7px}
+.meter .ml{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:3px}
+.meter .ml b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.meter .track{position:relative;height:7px;background:#eef0f3;border-radius:999px;overflow:hidden}
+.meter .track i{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.m-reg{background:#d6dbe2}.m-act{background:#a9b8cb}.m-on{background:#5b7ba6}
+.tcard.alert .m-on{background:#b45454}
+.flag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:#8f3535;background:#faf0f0;border:1px solid #efd3d3;border-radius:999px;padding:0 7px;line-height:18px}
+.neutral{display:inline-flex;align-items:center;font-size:11.5px;font-weight:550;color:#6b7684;background:#f3f4f6;border-radius:999px;padding:0 7px;line-height:18px}
+.tcard .alertline{margin-top:8px;font-size:12px;color:#8f3535;line-height:1.4}
+
+/* ===== v2: danger zone ===== */
+.dz{margin-top:28px;border:1px solid #efc9c9;border-radius:12px;background:#fff;overflow:hidden}
+.dz-h{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#fdf5f5;border-bottom:1px solid #f1d6d6;flex-wrap:wrap}
+.dz-h .ico{width:34px;height:34px;border-radius:9px;background:#f8e4e4;color:#9b3a3a;display:grid;place-items:center;font-size:17px;flex:none}
+.dz-h .t{font-size:16px;font-weight:650;color:#8a3333}
+.dz-h .s{font-size:12.5px;color:#7a5a5a}
+.dz-b{padding:16px 18px}
+.dz-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:18px}
+@media (max-width:1000px){.dz-grid{grid-template-columns:1fr}}
+.dz label.lbl,.lbl{display:block;font-size:12px;font-weight:600;color:#5b6776;margin-bottom:6px}
+.ops{display:flex;flex-direction:column;gap:6px}
+.op{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--border);border-radius:9px;padding:8px 10px;cursor:pointer;background:#fff}
+.op.on{border-color:#d9a3a3;background:#fdf7f7}
+.op input{margin-top:3px;accent-color:#a33a3a}
+.op b{font-weight:600}
+.op .small{display:block;color:var(--muted)}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchips button{border:1px solid var(--border-strong);background:#fff;border-radius:999px;padding:3px 11px;font-size:12.5px;color:#475569}
+.tchips button.on{border-color:#8a9bb3;background:#eef1f5;color:#2f3f55;font-weight:600}
+.months{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.months .seg button.on{color:#8a3333}
+.months input{width:90px}
+.dz-actions{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--border)}
+.dz-res{margin-top:16px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.dz-res .rh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fafbfc;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.dz .tbl input[type=checkbox]{accent-color:#a33a3a}
+.dz-foot{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--border);flex-wrap:wrap}
+.dz-result{margin-top:14px;border:1px solid #e3e7ec;border-radius:10px;padding:12px 14px;background:#fafbfc}
+.confirm-input{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px}
+.dz-link{color:#8a3333;font-weight:550;font-size:13px}
+
+/* ===== v3: language switch + RTL ===== */
+.langsw{position:fixed;top:11px;inset-inline-end:232px;z-index:90;display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px;gap:2px}
+.langsw button{border:0;background:transparent;color:#fff;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;line-height:20px}
+.langsw button.on{background:#fff;color:var(--primary)}
+.langsw.on-light{background:#fff;border-color:var(--border-strong);box-shadow:var(--shadow)}
+.langsw.on-light button{color:#5b6776}
+.langsw.on-light button.on{background:var(--primary);color:#fff}
+.topbar .right{margin-inline-end:118px}
+.mono, code, input[type=email], input[type=file]{unicode-bidi:isolate}
+.mono, code{direction:ltr;text-align:start}
+[dir=rtl] .mono, [dir=rtl] code{text-align:right}
+[dir=rtl] input.txt, [dir=rtl] textarea.txt{text-align:right}
+[dir=rtl] .otp{direction:ltr}
+[dir=rtl] .search-row input.txt{padding:11px 40px}
+[dir=rtl] .field .lead{left:auto;right:12px}
+[dir=rtl] .field .clear{right:auto;left:8px}
+[dir=rtl] .acct .who{text-align:right}
+[dir=rtl] .tbl th, [dir=rtl] .tbl td{text-align:right}
+[dir=rtl] .tbl .num{text-align:left}
+[dir=rtl] .dz-foot .small, [dir=rtl] [style*="margin-right:auto"]{margin-right:0!important;margin-left:auto!important}
+[dir=rtl] [style*="margin-left:auto"]{margin-left:0!important;margin-right:auto!important}
+[dir=rtl] .x{margin-left:0;margin-right:auto}
+[dir=rtl] .meter .track i{left:auto;right:0}
+[dir=rtl] .confirm-input{text-align:left;direction:ltr}
+@media (max-width:900px){.langsw{position:static;margin:6px auto;display:flex;width:max-content;background:#fff;border-color:var(--border-strong)}.langsw button{color:#5b6776}.langsw button.on{background:var(--primary);color:#fff}.topbar .right{margin-inline-end:0}}
+
+/* v3b */
+.demobar{position:relative;min-height:34px;padding-inline:150px}
+.demobar .langsw{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:16px;background:#fff;border-color:var(--border-strong)}
+.demobar .langsw button{color:#5b6776}
+.demobar .langsw button.on{background:var(--primary);color:#fff}
+.topbar .right{margin-inline-end:0}
+input.txt, textarea.txt{direction:auto}
+[dir=rtl] input.txt, [dir=rtl] textarea.txt{text-align:right}
+input.txt:placeholder-shown{direction:inherit}
+.ratio{unicode-bidi:isolate;direction:ltr;display:inline-block}
 </style>
 </head>
 <body>
 
-<div class="demobar"><b>Interactive demo</b> · Light UI refresh proposal for IoTech CSR · All data is fictional sample data · Nothing is sent to any server <span class="apip" title="Marks a feature that needs a small backend addition from Nexog">API +</span> marks small backend additions for Nexog</div>
+<div class="demobar"><div class="langsw" id="langSwitch" role="group" aria-label="Language"><button data-lang="he" lang="he">עברית</button><button data-lang="en" lang="en">EN</button></div><b>Interactive demo</b> · Light UI refresh proposal for IoTech CSR · All data is fictional sample data · Nothing is sent to any server <span class="apip" title="Marks a feature that needs a small backend addition from Nexog">API +</span> marks small backend additions for Nexog</div>
 
 <!-- ===================== TOP BAR ===================== -->
 <header class="topbar" id="topbar">
@@ -295,7 +431,7 @@ tr:hover .copywrap .iconbtn,.copywrap:hover .iconbtn{opacity:1}
     <a href="#/domains" data-route="/domains">Domains</a>
   </nav>
   <div class="right">
-    <button class="tbtn" id="btnChecklist" title="Summary of backend additions for the Nexog call">☰ Backend Additions <span class="count">4</span></button>
+    <button class="tbtn" id="btnChecklist" title="Summary of backend additions for the Nexog call">☰ Backend Additions <span class="count">2</span></button>
     <div style="position:relative">
       <button class="acct" id="btnAcct">
         <span class="avatar">DL</span>
@@ -305,7 +441,6 @@ tr:hover .copywrap .iconbtn,.copywrap:hover .iconbtn{opacity:1}
       <div class="menu" id="acctMenu" hidden style="right:0;top:44px">
         <div class="head"><b>Doron Lif</b><div class="small muted">doron@example.com · YODA</div></div>
         <button data-go="#/account">⚙ Settings</button>
-        <button data-go="#/audit">🗒 Audit Log <span class="apip">API +</span></button>
         <hr>
         <button id="btnPreviewLogin">🔐 Preview Login / OTP screen</button>
         <button id="btnExpire" class="danger">⏱ Simulate 401 — Session Expired</button>
@@ -397,6 +532,8 @@ USERS[0].firstName='Yael'; USERS[0].lastName='Cohen'; USERS[0].name='Yael Cohen'
 DEVICES.filter(d=>d.userId===USERS[0].id).forEach((d,i)=>{ if(i===0) d.mac='08F9E057C536'; });
 USERS[3].note = 'Replaced boiler switch on 12/11 — old unit kept history.';
 
+// Some devices have been offline for months (for the inactive-device cleanup area)
+DEVICES.forEach((d, i) => { if (i % 6 === 2) { const months = 1.5 + ((i * 7) % 17); d.lastOnline = NOW - months * 30.44 * DAY; d.uploaded = d.lastOnline; } });
 const APP_VERSIONS = [
   {label:'SmartGrade Go 3.1.0', n:3120, c:'#305f9c', go:true},
   {label:'SmartGrade Go 3.0.4', n:1480, c:'#7aa2d6', go:true},
@@ -483,7 +620,7 @@ async function copy(text, label){
 }
 const ICON_COPY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 function copyable(text, label, cls=''){
-  return '<span class="copywrap"><span class="'+cls+'">'+esc(text)+'</span><button class="iconbtn" title="Copy '+esc(label)+'" data-copy="'+esc(text)+'" data-copylabel="'+esc(label)+'">'+ICON_COPY+'</button></span>';
+  return '<span class="copywrap"><bdi dir="ltr" class="'+cls+'">'+esc(text)+'</bdi><button class="iconbtn" title="Copy '+esc(label)+'" data-copy="'+esc(text)+'" data-copylabel="'+esc(label)+'">'+ICON_COPY+'</button></span>';
 }
 function signalBars(dbm){
   const lvl = dbm>=-60?4:dbm>=-70?3:dbm>=-78?2:1;
@@ -518,7 +655,6 @@ function render(){
   else if (route === '/tenants') renderTenants(main);
   else if (route === '/domains') renderDomains(main);
   else if (route === '/account') renderAccount(main);
-  else if (route === '/audit') renderAudit(main);
   else renderHome(main);
   main.insertAdjacentHTML('beforeend', '<div class="foot-note">IoTech CSR · Light UI refresh demo · Sample data only · Press <b>Esc</b> to close any dialog</div>');
 }
@@ -607,11 +743,41 @@ function detectType(q){
 }
 const TYPE_LABEL = {mac:'MAC Address', phone:'Phone Number', email:'Email', name:'Customer Name'};
 
+/* ======================= v2: GAUGES ======================= */
+function ring(pct, size=76, stroke=7, alert=false, sub=''){
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, p = Math.max(0, Math.min(100, pct));
+  const col = alert ? '#b45454' : '#5b7ba6';
+  const fs = size >= 100 ? 22 : size >= 76 ? 16 : 14;
+  return '<svg class="ring" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" role="img" aria-label="'+p+'%'+(sub?' '+sub:'')+'">'
+    + '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="#e9ecf0" stroke-width="'+stroke+'"/>'
+    + '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(2)+'" stroke-dashoffset="'+(c*(1-p/100)).toFixed(2)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/>'
+    + '<text x="50%" y="'+(sub ? '48%' : '50%')+'" text-anchor="middle" dominant-baseline="central" font-size="'+fs+'" font-weight="700" fill="#1f2937">'+p+'%</text>'
+    + (sub ? '<text x="50%" y="66%" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#6b7684">'+esc(sub)+'</text>' : '')
+    + '</svg>';
+}
+function semiGauge(pct, alert=false){
+  const w = 150, h = 86, stroke = 11, r = (w - stroke) / 2, cx = w/2, cy = h - stroke/2 - 2;
+  const len = Math.PI * r, p = Math.max(0, Math.min(100, pct));
+  const col = alert ? '#b45454' : '#5b7ba6';
+  const arc = 'M '+(cx-r)+' '+cy+' A '+r+' '+r+' 0 0 1 '+(cx+r)+' '+cy;
+  return '<svg class="ring" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+p+'% online">'
+    + '<path d="'+arc+'" fill="none" stroke="#e9ecf0" stroke-width="'+stroke+'" stroke-linecap="round"/>'
+    + '<path d="'+arc+'" fill="none" stroke="'+col+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+len.toFixed(2)+'" stroke-dashoffset="'+(len*(1-p/100)).toFixed(2)+'"/>'
+    + '<text x="50%" y="'+(cy-20)+'" text-anchor="middle" font-size="24" font-weight="700" fill="'+(alert?'#8f3535':'#1f2937')+'">'+p+'%</text>'
+    + '<text x="50%" y="'+(cy-3)+'" text-anchor="middle" font-size="11" fill="#6b7684">online</text>'
+    + '</svg>';
+}
+function meter(label, value, max, cls, suffix=''){
+  const w = Math.max(1.5, value / max * 100).toFixed(1);
+  return '<div class="meter"><div class="ml"><span>'+label+'</span><b>'+fmtN(value)+suffix+'</b></div><div class="track"><i class="'+cls+'" style="width:'+w+'%"></i></div></div>';
+}
+
 function renderHome(main){
   main.style.padding=''; main.style.maxWidth='';
   const totals = TENANTS.reduce((a,t)=>({reg:a.reg+t.registeredUsers, act:a.act+t.activeUsers, on:a.on+t.onlineUsers, dev:a.dev+t.registeredDevices, ondev:a.ondev+t.onlineDevices}), {reg:0,act:0,on:0,dev:0,ondev:0});
+  const alerts = TENANTS.filter(t => (t.onlineYesterday - t.onlineUsers) / t.onlineYesterday > 0.3);
   main.innerHTML = ''
-  + '<div class="pagehead"><div><h1>Welcome, Doron 👋</h1><div class="sub">Find a customer or device, and see how every tenant is doing right now.</div></div>'
+  + '<div class="pagehead"><div><h1>Welcome, Doron</h1><div class="sub">Find a customer or device, and see how every tenant is doing right now.</div></div>'
   + '<div class="small muted">Last updated: <b>'+new Date(NOW).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</b> · auto-refresh 30s</div></div>'
 
   // Search card
@@ -632,70 +798,55 @@ function renderHome(main){
   + '</div>'
   + '<div class="results" id="results"></div>'
 
-  // Stats strip
-  + '<div class="stats" style="margin-top:22px">'
-  + ' <div class="card stat"><div class="k">Registered users</div><div class="v">'+fmtN(totals.reg)+'</div><div class="d">across '+TENANTS.length+' tenants</div></div>'
-  + ' <div class="card stat"><div class="k">Active users</div><div class="v">'+fmtN(totals.act)+'</div><div class="d">'+Math.round(totals.act/totals.reg*100)+'% of registered</div></div>'
-  + ' <div class="card stat"><div class="k">Online right now '+API()+'</div><div class="v" style="color:var(--green)">'+fmtN(totals.on)+'</div><div class="d">'+Math.round(totals.on/totals.act*100)+'% of active users · '+fmtN(totals.ondev)+' devices</div></div>'
-  + ' <div class="card stat"><div class="k">Registered devices</div><div class="v">'+fmtN(totals.dev)+'</div><div class="d">'+Math.round(totals.ondev/totals.dev*100)+'% online now '+API()+'</div></div>'
+  // Fleet gauges
+  + '<div class="pagehead" style="margin:24px 0 10px"><div><h2 style="font-size:17px">Fleet overview</h2><div class="sub">All tenants combined</div></div>'
+  + (alerts.length ? '<a href="#danger" class="dz-link" id="alertJump">⚠ '+alerts.length+' tenant'+(alerts.length>1?'s':'')+' with a sudden online drop: '+alerts.map(t=>esc(t.name)).join(', ')+'</a>' : '')
+  + '</div>'
+  + '<div class="gauges" id="gauges">'
+  + ' <div class="card gcard">'+ring(Math.round(totals.on/totals.act*100), 84, 8, false)+'<div class="gt"><div class="k">Users online right now '+API()+'</div><div class="big">'+fmtN(totals.on)+'</div><div class="d">of '+fmtN(totals.act)+' active users</div></div></div>'
+  + ' <div class="card gcard">'+ring(Math.round(totals.ondev/totals.dev*100), 84, 8, false)+'<div class="gt"><div class="k">Devices online right now '+API()+'</div><div class="big">'+fmtN(totals.ondev)+'</div><div class="d">of '+fmtN(totals.dev)+' registered devices</div></div></div>'
+  + ' <div class="card gcard">'+ring(Math.round(totals.act/totals.reg*100), 84, 8, false)+'<div class="gt"><div class="k">Active users</div><div class="big">'+fmtN(totals.act)+'</div><div class="d">of '+fmtN(totals.reg)+' registered users</div></div></div>'
+  + ' <div class="card gcard"><div class="gt"><div class="k">Tenants</div><div class="big">'+TENANTS.length+'</div><div class="d">'+(alerts.length ? '<span style="color:#8f3535;font-weight:600">'+alerts.length+' needs attention · ' : 'all stable · ')+TENANTS.filter(t=>t.status==='ACTIVE').length+' active</span></div></div></div>'
   + '</div>'
 
-  + '<div class="grid g2">'
-  + ' <div class="card"><div class="card-h"><h2>Tenants — live overview</h2>'
-  + '   <div class="legend" style="margin-left:auto"><span><i class="c-reg"></i>Registered users</span><span><i class="c-act"></i>Active users</span><span><i class="c-on"></i>Online now '+API()+'</span><span><i class="c-dev"></i>Devices online '+API()+'</span></div></div>'
-  + '  <div class="tlist" id="tlist">'+tenantRows()+'</div>'
-  + '  <div class="pager" style="justify-content:space-between"><span class="small">Click a tenant to filter the recent activity below. <i>Active users</i> and <i>registered devices</i> already come from <span class="mono">GET /api/tenants</span>.</span>'
-  + (homeState.tenant?'<button class="btn sm" id="clearTenant">Show all tenants</button>':'')+'</div>'
+  + '<div class="card"><div class="card-h"><h2>Tenants — live overview</h2>'
+  + '   <div class="legend" style="margin-left:auto"><span><i class="m-reg"></i>Registered users</span><span><i class="m-act"></i>Active users</span><span><i class="m-on"></i>Online now '+API()+'</span></div></div>'
+  + '  <div class="tg" id="tlist">'+tenantCards()+'</div>'
+  + '  <div class="pager" style="justify-content:space-between"><span class="small">The gauge shows online users as a share of active users. Click a tenant to highlight it. <i>Active users</i> and <i>registered devices</i> already come from <span class="mono">GET /api/tenants</span>.</span>'
+  + (homeState.tenant?'<button class="btn sm" id="clearTenant">Clear highlight</button>':'')+'</div>'
   + ' </div>'
-  + ' <div class="card"><div class="card-h"><h2>Version distribution</h2>'+API('API +','Needs a small backend aggregate: devices per firmware version and users per app version')+'</div>'
-  + '  <div class="card-b">'+versionSection('Switch firmware', FW_VERSIONS, 'devices')+versionSection('Mobile app', APP_VERSIONS, 'users')
-  + '   <div class="banner info" style="margin:6px 0 0"><span>ℹ</span><div><b>'+Math.round((APP_VERSIONS.filter(v=>v.go).reduce((a,v)=>a+v.n,0))/APP_VERSIONS.reduce((a,v)=>a+v.n,0)*100)+'%</b> of users are already on <b>SmartGrade Go</b>; '+fmtN(APP_VERSIONS.filter(v=>!v.go).reduce((a,v)=>a+v.n,0))+' are still on the legacy app.</div></div>'
-  + '  </div></div>'
-  + '</div>'
 
-  + '<div class="card" style="margin-top:16px"><div class="card-h"><h2>Recent support activity</h2>'+API('API +','Audit log endpoint')
-  + (homeState.tenant?'<span class="tag blue">'+esc(tenantById(homeState.tenant).name)+'</span>':'')
-  + '<a href="#/audit" class="btn sm" style="margin-left:auto">Open Audit Log →</a></div>'
-  + '<div class="tbl-wrap">'+auditTable(recentActivity(), 'No recent activity for this tenant')+'</div></div>';
+  + dangerZoneHTML();
 
   bindHome();
+  bindDanger();
   renderRecent();
   updateHint();
   if (homeState.searched) renderResults();
+  if (location.hash === '#danger') setTimeout(()=>{ const d=$('#danger'); if (d) d.scrollIntoView({behavior:'smooth'}); }, 50);
 }
 
-function tenantRows(){
+function tenantCards(){
   const maxReg = Math.max(...TENANTS.map(t=>t.registeredUsers));
   return TENANTS.map(t => {
-    const pctActive = Math.round(t.onlineUsers / t.activeUsers * 100);
+    const pct = Math.round(t.onlineUsers / t.activeUsers * 100);
     const drop = (t.onlineYesterday - t.onlineUsers) / t.onlineYesterday;
     const isAlert = drop > 0.3;
     const devPct = Math.round(t.onlineDevices / t.registeredDevices * 100);
     const sel = homeState.tenant===t.id, dim = homeState.tenant && !sel;
-    const w = n => Math.max(1.5, n / maxReg * 100).toFixed(1)+'%';
-    // devices line scaled on its own max
-    const maxDev = Math.max(...TENANTS.map(x=>x.registeredDevices));
-    const wd = n => Math.max(1.5, n / maxDev * 100).toFixed(1)+'%';
-    return '<div class="trow'+(sel?' sel':'')+(dim?' dim':'')+(isAlert?' alert':'')+'" data-tenant="'+t.id+'">'
-      + '<div class="trow-top"><span class="name">'+esc(t.name)+'</span>'
-      + (t.status!=='ACTIVE'?'<span class="pill offline nop">Inactive</span>':'')
-      + (isAlert?'<span class="pill alert">Online drop −'+Math.round(drop*100)+'%</span>':'<span class="pill online nop">Stable</span>')
-      + '<span class="pct" title="Online users / active users" style="color:'+(isAlert?'var(--red)':'var(--green)')+'">'+pctActive+'% <span class="small muted" style="font-weight:500">online</span></span></div>'
-      + '<div class="scale">'
-      + '<div class="sline"><span>Registered users</span><div class="track"><div class="fill c-reg" style="width:'+w(t.registeredUsers)+'"></div></div><span class="n">'+fmtN(t.registeredUsers)+'</span></div>'
-      + '<div class="sline"><span>Active users</span><div class="track"><div class="fill c-act" style="width:'+w(t.activeUsers)+'"></div></div><span class="n">'+fmtN(t.activeUsers)+'</span></div>'
-      + '<div class="sline"><span>Online right now '+API()+'</span><div class="track"><div class="fill c-on" style="width:'+w(t.onlineUsers)+'"></div></div><span class="n">'+fmtN(t.onlineUsers)+'</span></div>'
-      + '<div class="sline"><span>Devices online '+API()+'</span><div class="track"><div class="fill c-dev" style="width:'+wd(t.onlineDevices)+'"></div></div><span class="n">'+fmtN(t.onlineDevices)+' <span class="muted" style="font-weight:400">/ '+fmtN(t.registeredDevices)+'</span></span></div>'
+    return '<div class="tcard'+(sel?' sel':'')+(dim?' dim':'')+(isAlert?' alert':'')+'" data-tenant="'+t.id+'">'
+      + '<div class="hd"><span class="name">'+esc(t.name)+'</span>'
+      + (t.status!=='ACTIVE'?'<span class="neutral">Inactive</span>':'')
+      + (isAlert?'<span class="flag">▼ drop −'+Math.round(drop*100)+'%</span>':'')
       + '</div>'
-      + (isAlert?'<div class="alertbox"><span>⚠</span><div><b>Sudden drop:</b> online users fell from '+fmtN(t.onlineYesterday)+' yesterday to '+fmtN(t.onlineUsers)+' now. Only '+devPct+'% of '+esc(t.name)+' devices are online — possible regional outage.</div></div>':'')
+      + '<div class="gauge-wrap">'+semiGauge(pct, isAlert)+'</div>'
+      + meter('Registered users', t.registeredUsers, maxReg, 'm-reg')
+      + meter('Active users', t.activeUsers, maxReg, 'm-act')
+      + meter('Online right now '+API(), t.onlineUsers, maxReg, 'm-on')
+      + '<div class="meter"><div class="ml"><span>Devices online '+API()+'</span><b><span class="ratio">'+fmtN(t.onlineDevices)+' / '+fmtN(t.registeredDevices)+'</span> <span class="muted" style="font-weight:400">· '+devPct+'%</span></b></div><div class="track"><i class="m-on" style="width:'+devPct+'%"></i></div></div>'
+      + (isAlert?'<div class="alertline"><b>Sudden drop:</b> online users fell from '+fmtN(t.onlineYesterday)+' yesterday to '+fmtN(t.onlineUsers)+' now. Only '+devPct+'% of devices are online.</div>':'')
       + '</div>';
   }).join('');
-}
-function versionSection(title, arr, unit){
-  const total = arr.reduce((a,v)=>a+v.n,0);
-  return '<div class="vsec"><div class="vsec-h"><h3>'+title+'</h3><span class="small muted">'+fmtN(total)+' '+unit+'</span></div>'
-    + '<div class="stack">'+arr.map(v=>'<i style="width:'+(v.n/total*100)+'%;background:'+v.c+'" title="'+esc(v.label)+'"></i>').join('')+'</div>'
-    + '<div class="vrows">'+arr.map(v=>'<div class="vrow"><i style="background:'+v.c+'"></i><span>'+esc(v.label)+'</span><span class="n">'+fmtN(v.n)+'</span><span class="p">'+Math.round(v.n/total*100)+'%</span></div>').join('')+'</div></div>';
 }
 
 function bindHome(){
@@ -705,18 +856,17 @@ function bindHome(){
   $('#qClear').onclick = () => { q.value=''; homeState.query=''; homeState.searched=null; $('#qClear').hidden=true; $('#results').innerHTML=''; updateHint(); q.focus(); };
   $('#searchForm').onsubmit = e => { e.preventDefault(); doSearch(q.value); };
   $$('[data-try]').forEach(c => c.onclick = () => { q.value = c.dataset.try; homeState.query = c.dataset.try; doSearch(c.dataset.try); });
-  $$('#tlist .trow').forEach(r => r.onclick = () => {
+  $$('#tlist .tcard').forEach(r => r.onclick = () => {
     const id = +r.dataset.tenant;
     homeState.tenant = homeState.tenant===id ? null : id;
     const y = window.scrollY; render(); window.scrollTo(0,y);
-    if (homeState.tenant) toast('Filtered to <b>'+esc(tenantById(id).name)+'</b>');
   });
   const ct = $('#clearTenant'); if (ct) ct.onclick = () => { homeState.tenant=null; const y=window.scrollY; render(); window.scrollTo(0,y); };
 }
 function updateHint(){
   const h = $('#hint'); if (!h) return;
   const q = homeState.query.trim();
-  if (!q) { h.innerHTML = 'Type a MAC (with or without <span class="mono">:</span> / <span class="mono">-</span>), a phone, an email or a customer name — the type is detected automatically.'; return; }
+  if (!q) { h.innerHTML = 'Type a MAC (with or without : / -), a phone, an email or a customer name — the type is detected automatically.'; return; }
   const t = homeState.mode==='auto' ? detectType(q) : homeState.mode;
   let extra = '';
   if (t==='mac') { const m = normalizeMac(q); extra = m.length===12 ? ' → <span class="mono">'+m+'</span>' : ' · '+m.length+'/12 characters'; }
@@ -793,16 +943,15 @@ function renderResults(){
 function customerCard(u, inline=false){
   const devs = DEVICES.filter(d=>d.userId===u.id);
   const on = devs.filter(d=>deviceStatus(d)==='online').length;
-  const nNotes = notes.filter(n=>n.target==='user:'+u.id).length;
   const body = '<div class="ava">'+esc(u.firstName[0]+u.lastName[0])+'</div>'
-    + '<div style="flex:1;min-width:220px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:15.5px">'+esc(u.name)+'</b><span class="tag blue">'+esc(tenantById(u.tenantId).name)+'</span><span class="tag">'+esc(u.domain)+'</span>'+(nNotes?'<span class="tag" title="Internal support notes">🗒 '+nNotes+'</span>':'')+'</div>'
+    + '<div style="flex:1;min-width:220px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:15.5px">'+esc(u.name)+'</b><span class="tag blue">'+esc(tenantById(u.tenantId).name)+'</span><span class="tag">'+esc(u.domain)+'</span>'+'</div>'
     + '<div class="cust meta">'
     + '<div class="kv"><span class="k">Email</span><span class="v">'+copyable(u.email,'email')+'</span></div>'
     + '<div class="kv"><span class="k">Mobile</span><span class="v">'+copyable(u.mobile,'phone','mono')+'</span></div>'
     + '<div class="kv"><span class="k">Devices</span><span class="v">'+devs.length+' <span class="small muted">('+on+' online)</span></span></div>'
     + '<div class="kv"><span class="k">Created</span><span class="v">'+fmtDay(u.created)+'</span></div>'
     + '</div></div>'
-    + '<div class="qa" style="align-self:center"><button class="btn sm" data-user="'+u.id+'">Open customer</button><button class="btn sm" data-user="'+u.id+'" data-tab="notes">🗒 Notes '+API()+'</button></div>';
+    + '<div class="qa" style="align-self:center"><button class="btn sm" data-user="'+u.id+'">Open customer</button><button class="btn sm" data-cnote="'+u.id+'">Note</button></div>';
   return inline ? '<div class="cust">'+body+'</div>' : '<div class="card cust">'+body+'</div>';
 }
 
@@ -811,7 +960,6 @@ function devicesTable(devs, opts={}){
   return '<table class="tbl"><thead><tr><th>Status</th><th>Name</th><th>MAC</th>'+(opts.hideCustomer?'':'<th>Customer</th>')+'<th>Tenant</th><th>Firmware</th><th>Signal</th><th>Last Online</th><th>Notes</th><th>Quick actions</th></tr></thead><tbody>'
   + devs.map(d => {
     const u = userById(d.userId);
-    const nn = notes.filter(n=>n.target==='device:'+d.id).length;
     return '<tr>'
     + '<td>'+statusPill(d)+'</td>'
     + '<td>'+esc(d.name)+'</td>'
@@ -821,7 +969,7 @@ function devicesTable(devs, opts={}){
     + '<td class="mono">'+esc(d.firmware)+'</td>'
     + '<td>'+signalBars(d.signal)+'</td>'
     + '<td>'+lastOnlineCell(d)+'</td>'
-    + '<td>'+(d.note||nn?'<span class="small">'+esc(d.note||'')+(nn?' <span class="tag">🗒 '+nn+'</span>':'')+'</span>':'<span class="muted">—</span>')+'</td>'
+    + '<td>'+(d.note?'<span class="small">'+esc(d.note)+'</span>':'<span class="muted">—</span>')+'</td>'
     + '<td><div class="qa"><button class="btn outlined" data-dev="'+d.id+'" data-open="details">Details</button><button class="btn" data-dev="'+d.id+'" data-open="history">History</button><button class="btn" data-dev="'+d.id+'" data-open="timers">Timers</button>'
     + '<button class="iconbtn outlined" data-devmenu="'+d.id+'" title="More actions">⋯</button></div></td>'
     + '</tr>';
@@ -836,13 +984,13 @@ function openDevMenu(anchor, id){
   closeMenus();
   const d = DEVICES.find(x=>x.id===id);
   const m = document.createElement('div'); m.className='menu'; m.id='devMenu';
-  m.innerHTML = '<button data-a="note">🗒 Add note</button><button data-a="reset">↻ Reset</button><button data-a="resetk">↻ Reset (Keep History)</button><button data-a="purge" class="danger">🗑 Purge</button>';
+  m.innerHTML = '<button data-a="note">🗒 Note</button><button data-a="reset">↻ Reset</button><button data-a="resetk">↻ Reset (Keep History)</button><button data-a="purge" class="danger">🗑 Purge</button>';
   document.body.appendChild(m);
   const r = anchor.getBoundingClientRect();
   m.style.top = (r.bottom + window.scrollY + 4)+'px'; m.style.left = Math.max(8, r.right + window.scrollX - 220)+'px'; m.style.position='absolute';
   $$('button', m).forEach(b => b.onclick = () => {
     closeMenus();
-    if (b.dataset.a==='note') openDevice(id, 'notes');
+    if (b.dataset.a==='note') openCsrNote('device', id);
     else confirmAction(d, b.textContent.trim());
   });
 }
@@ -866,6 +1014,7 @@ function drawOverlays(){
 function bindCommon(root){
   $$('[data-copy]', root).forEach(b => b.onclick = e => { e.stopPropagation(); copy(b.dataset.copy, b.dataset.copylabel); });
 }
+document.addEventListener('click', e => { const b = e.target.closest('[data-cnote]'); if (b) { e.stopPropagation(); openCsrNote('user', +b.dataset.cnote); } const t = e.target.closest('#tImport'); if (t) openImport(); });
 document.addEventListener('keydown', e => { if (e.key==='Escape') { if (overlayStack.length) closeTop(); else closeMenus(); } });
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-copy]'); if (c) { copy(c.dataset.copy, c.dataset.copylabel); return; }
@@ -881,14 +1030,14 @@ function openDevice(id, tab='details'){
 }
 function deviceDrawer(d, tab, z){
   const u = userById(d.userId);
-  const tabs = [['details','Details'],['history','Action History'],['timers','Timers'],['notes','Notes '+API()+'']];
+  const tabs = [['details','Details'],['history','Action History'],['timers','Timers']];
   let body = '';
   if (tab==='details') {
     const s = deviceStatus(d);
     body = '<div class="diag">'
       + '<div class="box"><div class="k">Status</div><div class="v">'+statusPill(d)+'</div></div>'
       + '<div class="box"><div class="k">Wi-Fi signal (RSSI)</div><div class="v">'+signalBars(d.signal)+' <span class="small muted">dBm</span></div></div>'
-      + '<div class="box"><div class="k">Firmware</div><div class="v mono">'+esc(d.firmware)+(d.firmware!=='2.4.1'?' <span class="pill warn nop">update available</span>':'')+'</div></div>'
+      + '<div class="box"><div class="k">Firmware</div><div class="v mono">'+esc(d.firmware)+''+'</div></div>'
       + '<div class="box"><div class="k">Last online</div><div class="v" title="'+fmtDate(d.lastOnline)+'">'+rel(d.lastOnline)+'</div></div>'
       + '<div class="box"><div class="k">Last disconnect reason</div><div class="v" style="font-weight:500">'+esc(s==='online'?'—':d.disconnectReason)+'</div></div>'
       + '<div class="box"><div class="k">Product type</div><div class="v">'+esc(d.productType)+'</div></div>'
@@ -903,10 +1052,8 @@ function deviceDrawer(d, tab, z){
       + '<div class="small muted" style="margin-top:6px">Existing CSR diagnostics and remote actions, shown here in the refreshed layout.</div>';
   } else if (tab==='history') {
     body = historyTable(d);
-  } else if (tab==='timers') {
-    body = timersTable(d);
   } else {
-    body = notesPanel('device:'+d.id);
+    body = timersTable(d);
   }
   return '<aside class="drawer" style="z-index:'+z+';width:min(640px,100vw)">'
     + '<div class="dlg-h"><div><div class="t">Device · '+esc(d.name)+'</div><div class="s">'+copyable(d.mac,'MAC','mono')+' '+statusPill(d)+' <span class="tag blue">'+esc(tenantById(d.tenantId).name)+'</span></div></div><button class="iconbtn x" data-close title="Close (Esc)">✕</button></div>'
@@ -919,7 +1066,6 @@ function bindDeviceDrawer(d, root){
   $$('[data-dtab]', root).forEach(b => b.onclick = () => { const top = overlayStack[overlayStack.length-1]; top.html = z => deviceDrawer(d, b.dataset.dtab, z); drawOverlays(); });
   $$('[data-opencust]', root).forEach(b => b.onclick = () => openCustomer(+b.dataset.opencust));
   $$('[data-confirm]', root).forEach(b => b.onclick = () => confirmAction(d, b.dataset.confirm));
-  bindNotes(root, () => { const top = overlayStack[overlayStack.length-1]; top.html = z => deviceDrawer(d, 'notes', z); drawOverlays(); rerenderBehind(); });
 }
 function rerenderBehind(){
   // refresh underlying page (note counts) without losing overlays
@@ -954,29 +1100,6 @@ function confirmAction(d, action){
     bind: root => { $('#doConfirm', root).onclick = () => { logAudit(action+' (demo)', d.mac); closeTop(); toast('✓ '+esc(action)+' simulated for '+d.mac, 'ok'); }; } });
 }
 
-/* ---- Notes panel (shared) ---- */
-function notesPanel(target){
-  const list = notes.filter(n=>n.target===target).sort((a,b)=>b.at-a.at);
-  return '<div class="banner info"><span>🗒</span><div><b>Internal support notes</b> '+API()+' — visible only to CSR staff. In this demo notes are saved in your browser.</div></div>'
-    + '<div style="display:flex;gap:8px;margin-bottom:14px"><textarea class="txt" id="noteText" rows="2" placeholder="e.g. Router replaced, asked customer to re-pair…" style="resize:vertical"></textarea><button class="btn primary" id="noteAdd" style="align-self:flex-end">Add note</button></div>'
-    + (list.length ? list.map(n=>'<div class="note"><div class="by"><b>'+esc(n.by)+'</b><span>'+fmtDate(n.at)+'</span><span>· '+rel(n.at)+'</span></div>'+esc(n.text)+'</div>').join('') : '<div class="empty small">No internal notes yet.</div>');
-}
-function bindNotes(root, refresh){
-  const add = $('#noteAdd', root); if (!add) return;
-  const ta = $('#noteText', root);
-  const save = () => {
-    const text = ta.value.trim(); if (!text) { ta.focus(); return; }
-    const target = root.dataset.notetarget || add.dataset.target;
-  };
-  add.onclick = () => {
-    const text = ta.value.trim(); if (!text) { ta.focus(); return; }
-    const target = add.closest('[data-notetarget]') ? add.closest('[data-notetarget]').dataset.notetarget : null;
-  };
-  // target stored on panel container
-  const panel = ta.parentElement.parentElement;
-}
-function notesTargetOf(root){ const el = $('[data-notetarget]', root); return el ? el.dataset.notetarget : null; }
-
 /* ---- Customer drawer ---- */
 function openCustomer(id, tab='overview'){
   const u = userById(id);
@@ -984,8 +1107,8 @@ function openCustomer(id, tab='overview'){
 }
 function customerDrawer(u, tab, z){
   const devs = DEVICES.filter(d=>d.userId===u.id);
-  const nn = notes.filter(n=>n.target==='user:'+u.id).length;
-  const tabs = [['overview','Overview'],['devices','Devices ('+devs.length+')'],['notes','Notes'+(nn?' ('+nn+')':'')+' '+API()],['activity','Activity '+API()]];
+  const tabs = [['overview','Overview'],['devices','Devices ('+devs.length+')']];
+  if (tab!=='devices') tab='overview';
   let body = '';
   if (tab==='overview') {
     body = '<div class="diag" style="grid-template-columns:1fr 1fr">'
@@ -996,20 +1119,11 @@ function customerDrawer(u, tab, z){
       + '<div class="box"><div class="k">Profile</div><div class="v"><span class="tag">'+esc(u.authority.replace('ROLE_',''))+'</span></div></div>'
       + '<div class="box"><div class="k">Created</div><div class="v" style="font-weight:500">'+fmtDay(u.created)+'</div></div>'
       + '</div>'
-      + (u.note?'<h3 style="margin:18px 0 8px">CSR note (existing field)</h3><div class="note">'+esc(u.note)+'</div>':'')
-      + '<h3 style="margin:18px 0 8px">Latest internal note '+API()+'</h3>'
-      + (()=>{ const l = notes.filter(n=>n.target==='user:'+u.id).sort((a,b)=>b.at-a.at)[0]; return l?'<div class="note"><div class="by"><b>'+esc(l.by)+'</b><span>'+rel(l.at)+'</span></div>'+esc(l.text)+'</div>':'<div class="small muted">No internal notes yet.</div>'; })()
-      + '<div class="qa" style="margin-top:16px"><button class="btn sm" data-showotp="'+u.id+'">Show OTP</button><button class="btn sm">Change Domain</button></div>';
-  } else if (tab==='devices') {
-    body = '<div class="tbl-wrap">'+devicesTable(devs, {hideCustomer:true})+'</div>';
-  } else if (tab==='notes') {
-    body = '<div data-notetarget="user:'+u.id+'">'+notesPanel('user:'+u.id)+'</div>';
+      + '<h3 style="margin:18px 0 8px">CSR note</h3>'
+      + (u.note?'<div class="note">'+esc(u.note)+'</div>':'<div class="small muted">No note.</div>')
+      + '<div class="qa" style="margin-top:16px"><button class="btn sm" data-cnote="'+u.id+'">Note</button><button class="btn sm" data-showotp="'+u.id+'">Show OTP</button><button class="btn sm">Change Domain</button></div>';
   } else {
-    const ev = audit.filter(a => a.action!=='Added internal note' && (a.target===u.email || devs.some(d=>d.mac===a.target) || a.target===u.mobile));
-    const nl = notes.filter(n=>n.target==='user:'+u.id || devs.some(d=>n.target==='device:'+d.id)).map(n=>({at:n.at, who:n.by, action:'Added note', target:n.text}));
-    const all = [...ev, ...nl].sort((a,b)=>b.at-a.at);
-    body = all.length ? '<div class="timeline">'+all.map(a=>'<div class="tl'+(a.action==='Added note'?' note-ev':'')+'"><div><b>'+esc(a.who)+'</b> · '+esc(a.action)+'</div><div class="small">'+esc(a.target)+'</div><div class="when">'+fmtDate(a.at)+' · '+rel(a.at)+'</div></div>').join('')+'</div>'
-      : '<div class="empty small">No recorded activity for this customer yet.</div>';
+    body = '<div class="tbl-wrap">'+devicesTable(devs, {hideCustomer:true})+'</div>';
   }
   return '<aside class="drawer" style="z-index:'+z+';width:min(760px,100vw)">'
     + '<div class="dlg-h"><div class="ava" style="width:40px;height:40px;border-radius:11px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:700">'+esc(u.firstName[0]+u.lastName[0])+'</div><div><div class="t">'+esc(u.name)+'</div><div class="s"><span class="tag blue">'+esc(tenantById(u.tenantId).name)+'</span><span>'+esc(u.domain)+'</span></div></div><button class="iconbtn x" data-close title="Close (Esc)">✕</button></div>'
@@ -1022,8 +1136,6 @@ function bindCustomerDrawer(u, root){
   $$('[data-ctab]', root).forEach(b => b.onclick = () => { const top = overlayStack[overlayStack.length-1]; top.html = z => customerDrawer(u, b.dataset.ctab, z); drawOverlays(); });
   bindDeviceRows(root);
   $$('[data-showotp]', root).forEach(b => b.onclick = () => { logAudit('Viewed OTP', u.email); toast('OTP for '+esc(u.mobile)+': <b class="mono">'+String(1000 + (u.id*7)%9000)+'</b> (demo)'); });
-  const panel = $('[data-notetarget]', root);
-  if (panel) wireNoteAdd(panel, panel.dataset.notetarget, () => { const top = overlayStack[overlayStack.length-1]; top.html = z => customerDrawer(u, 'notes', z); drawOverlays(); rerenderBehind(); });
 }
 function wireNoteAdd(panel, target, refresh){
   const add = $('#noteAdd', panel), ta = $('#noteText', panel);
@@ -1040,30 +1152,20 @@ function wireNoteAdd(panel, target, refresh){
 }
 function targetLabel(t){ const [kind,id] = t.split(':'); if (kind==='user') return userById(+id).email; const d=DEVICES.find(x=>x.id===+id); return d?d.mac:t; }
 
-// Patch: device drawer notes need wiring too (panel wrapper added here via bind override)
-const _bindDeviceDrawer = bindDeviceDrawer;
-bindDeviceDrawer = function(d, root){
-  _bindDeviceDrawer(d, root);
-  const panel = $('.dlg-b', root);
-  if (panel && $('#noteAdd', panel)) wireNoteAdd(panel, 'device:'+d.id, () => { const top = overlayStack[overlayStack.length-1]; top.html = z => deviceDrawer(d, 'notes', z); drawOverlays(); rerenderBehind(); });
-};
-
 /* ---- Checklist ---- */
 function openChecklist(){
   pushOverlay({ html: z => '<div class="modal mid" style="z-index:'+z+'">'
-    + '<div class="dlg-h"><div><div class="t">Nexog Backend Checklist</div><div class="s">What the refreshed CSR needs from the server vs. what works today on the frontend only</div></div><button class="iconbtn x" data-close>✕</button></div>'
+    + '<div class="dlg-h"><div><div class="t">Nexog Backend Checklist</div><div class="s">The 2 backend additions that matter right now, and what already works on the frontend only</div></div><button class="iconbtn x" data-close>✕</button></div>'
     + '<div class="dlg-b">'
-    + '<h3 style="margin-bottom:10px">4 small backend additions '+API()+'</h3>'
-    + chk(1,'Live “online right now” per tenant','Add <code>onlineUsers</code> and <code>onlineDevices</code> to the response of <code>GET /api/tenants</code> (e.g. seen in the last 5–15 minutes). Powers the Home tenant scale and the sudden-drop alert. <code>activeUsers</code> and <code>registeredDevices</code> are already returned today.')
-    + chk(2,'Firmware &amp; app version summary','A small aggregate endpoint (or extra fields on <code>GET /api/tenants</code>) returning device count per firmware version and user count per mobile app version (SmartGrade Go vs. legacy app).')
-    + chk(3,'Search users by customer name','Add a <code>name</code> filter to <code>GET /api/users</code> (partial, case-insensitive match on first / last name). Search by email (<code>?email=</code>), MAC and phone already works today.')
-    + chk(4,'Internal support notes &amp; audit log','Endpoints to add / list internal notes on a customer or device, and to record and list CSR agent actions (who did what, on which customer/device, and when). Device notes (<code>csrNotes</code>) exist today; a shared internal history and action log do not.')
+    + '<h3 style="margin-bottom:10px">2 backend additions '+API()+'</h3>'
+    + chk(1,'Live “online right now” per tenant','Add <code>onlineUsers</code> and <code>onlineDevices</code> to the response of <code>GET /api/tenants</code> (e.g. seen in the last 5–15 minutes). Powers the gauges on Home and the sudden-drop alert. <code>activeUsers</code> and <code>registeredDevices</code> are already returned today.')
+    + chk(2,'Search users by customer name','Add a <code>name</code> filter to <code>GET /api/users</code> (partial, case-insensitive match on first / last name), so Home search and the Users table support Name alongside MAC, phone and email. Search by email (<code>?email=</code>), MAC and phone already works today.')
     + '<h3 style="margin:18px 0 6px">Works today — frontend only <span class="fe">no backend change</span></h3>'
     + '<ul class="oklist">'
-    + ['Light visual refresh: brand theme, cards, status pills, readable timestamps','Expired-token fix: JWT expiry check + global 401 → redirect to login with “Session expired” banner','Registered vs. active users and registered devices per tenant (existing <code>GET /api/tenants</code> fields)','Unified search bar with restored <b>Find</b> button and MAC cleanup (strips <code>:</code> <code>-</code> spaces)','Search by email via existing <code>GET /api/users?email=</code>','Recent searches (saved in the browser)','One-click Copy for MAC, phone and email, with toast confirmation','History &amp; Timers buttons directly on device rows','Debounced Users filters + “Clear filters”','Esc closes dialogs','Login screen refresh with visible errors'].map(x=>'<li><span>'+x+'</span></li>').join('')
+    + ['Light, calm visual refresh: brand blue, slate greys, clean gauges','Expired-token fix: JWT expiry check + global 401 → redirect to login with “Session expired” banner','Registered vs. active users and registered devices per tenant (existing <code>GET /api/tenants</code> fields)','Unified search bar with restored <b>Find</b> button and MAC cleanup (strips <code>:</code> <code>-</code> spaces)','Search by email via existing <code>GET /api/users?email=</code>','Recent searches (saved in the browser)','One-click Copy for MAC, phone and email, with toast confirmation','History &amp; Timers buttons directly on device rows','Debounced Users filters + “Clear filters”','Esc closes dialogs','Danger Zone styling for the existing inactive-device Reset / Purge and Import tools'].map(x=>'<li><span>'+x+'</span></li>').join('')
     + '</ul></div>'
     + '<div class="dlg-f"><button class="btn" id="copyChecklist">'+ICON_COPY+' Copy summary</button><button class="btn primary" data-close>Close</button></div></div>',
-  bind: root => { $('#copyChecklist', root).onclick = () => copy('Nexog backend additions for CSR refresh:\n1. onlineUsers / onlineDevices on GET /api/tenants\n2. Firmware & app version summary endpoint\n3. name filter on GET /api/users\n4. Internal support notes & audit log endpoints', 'checklist'); } });
+  bind: root => { $('#copyChecklist', root).onclick = () => copy('Nexog backend additions for CSR refresh:\n1. onlineUsers / onlineDevices on GET /api/tenants\n2. name filter on GET /api/users', 'checklist'); } });
 }
 function chk(n, title, text){ return '<div class="chk"><div class="num">'+n+'</div><div><b>'+title+'</b><p>'+text+'</p></div></div>'; }
 
@@ -1114,7 +1216,7 @@ function renderUsersBody(){
   const rows = list.slice(s.page*s.per, (s.page+1)*s.per);
   $('#usersCount').textContent = list.length + ' user' + (list.length===1?'':'s');
   $('#usersBody').innerHTML = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name '+API('API +','Showing the name assumes the users response includes first/last name')+'</th><th>Email</th><th>Tenant</th><th>Domain</th><th>Mobile</th><th>Profiles</th><th>Created Date</th><th>Notes</th><th></th></tr></thead><tbody>'
-   + (rows.length ? rows.map(u => { const nn = notes.filter(n=>n.target==='user:'+u.id).length; return '<tr>'
+   + (rows.length ? rows.map(u => { return '<tr>'
      + '<td><button class="btn link" data-user="'+u.id+'">'+esc(u.name)+'</button></td>'
      + '<td>'+copyable(u.email,'email')+'</td>'
      + '<td><span class="tag blue">'+esc(tenantById(u.tenantId).name)+'</span></td>'
@@ -1122,8 +1224,8 @@ function renderUsersBody(){
      + '<td>'+copyable(u.mobile,'phone','mono')+'</td>'
      + '<td><span class="tag">'+esc(u.authority.replace('ROLE_',''))+'</span></td>'
      + '<td title="'+fmtDate(u.created)+'">'+fmtDay(u.created)+'</td>'
-     + '<td>'+(u.note||nn?'<span class="small">'+esc(u.note ? u.note.slice(0,28)+(u.note.length>28?'…':'') : '')+(nn?' <span class="tag">🗒 '+nn+'</span>':'')+'</span>':'<span class="muted">—</span>')+'</td>'
-     + '<td><div class="qa"><button class="btn" data-ushow="'+u.id+'">Show Devices</button><button class="btn" data-user="'+u.id+'" data-tab="notes">Note</button><button class="iconbtn outlined" data-umenu="'+u.id+'">⋯</button></div></td>'
+     + '<td>'+(u.note?'<span class="small">'+esc(u.note.slice(0,28)+(u.note.length>28?'…':''))+'</span>':'<span class="muted">—</span>')+'</td>'
+     + '<td><div class="qa"><button class="btn" data-ushow="'+u.id+'">Show Devices</button><button class="btn" data-cnote="'+u.id+'">Note</button><button class="iconbtn outlined" data-umenu="'+u.id+'">⋯</button></div></td>'
      + '</tr>'; }).join('') : '<tr><td colspan="9"><div class="empty">No users match these filters. <button class="btn link" id="emptyClear">Clear filters</button></div></td></tr>')
    + '</tbody></table></div>'
    + '<div class="pager"><span>Rows per page: '+s.per+'</span><span>'+(list.length? s.page*s.per+1 : 0)+'–'+Math.min(list.length,(s.page+1)*s.per)+' of '+list.length+'</span>'
@@ -1145,7 +1247,7 @@ function openUserMenu(anchor, id){
   const r = anchor.getBoundingClientRect();
   m.style.top = (r.bottom + window.scrollY + 4)+'px'; m.style.left = Math.max(8, r.right + window.scrollX - 200)+'px';
   $$('button', m).forEach(b => b.onclick = () => { closeMenus(); const a=b.dataset.a;
-    if (a==='note') openCustomer(id,'notes'); else if (a==='devices') openCustomer(id,'devices');
+    if (a==='note') openCsrNote('user', id); else if (a==='devices') openCustomer(id,'devices');
     else if (a==='otp') { logAudit('Viewed OTP', u.email); toast('OTP for '+esc(u.mobile)+': <b class="mono">'+String(1000 + (u.id*7)%9000)+'</b> (demo)'); }
     else toast(b.textContent.trim()+' — demo only'); });
 }
@@ -1153,7 +1255,7 @@ function openUserMenu(anchor, id){
 /* ======================= TENANTS / DOMAINS / ACCOUNT / AUDIT ======================= */
 function renderTenants(main){
   main.style.padding=''; main.style.maxWidth='';
-  main.innerHTML = '<div class="pagehead"><div><h1>Tenants</h1><div class="sub">Users = active users, Devices = registered devices (as returned today by <span class="mono">GET /api/tenants</span>).</div></div><div class="qa"><button class="btn">⬆ Import Devices</button><button class="btn">Purge / Reset Offline Devices</button></div></div>'
+  main.innerHTML = '<div class="pagehead"><div><h1>Tenants</h1><div class="sub">Users = active users, Devices = registered devices (as returned today by <span class="mono">GET /api/tenants</span>).</div></div><div class="qa"><button class="btn" id="tImport">⬆ Import Devices</button><a class="btn danger" href="#danger">⚠ Purge / Reset Offline Devices</a></div><div class="small muted" style="width:100%;text-align:right">Purge / Reset lives in the <a class="dz-link" href="#danger">Danger Zone</a> at the bottom of Home.</div></div>'
   + '<div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Name</th><th>Website</th><th>Created Date</th><th>Zone</th><th>Status</th><th>Keep Alive</th><th class="num">Registered Users</th><th class="num">Users (active)</th><th class="num">Online now '+API()+'</th><th class="num">Devices</th><th class="num">Devices online '+API()+'</th></tr></thead><tbody>'
   + TENANTS.map(t => { const drop = (t.onlineYesterday-t.onlineUsers)/t.onlineYesterday > .3; return '<tr><td>'+t.id+'</td><td><b>'+esc(t.name)+'</b>'+(drop?' <span class="pill alert">drop</span>':'')+'</td><td class="muted">'+esc(t.website)+'</td><td>'+fmtDay(new Date(t.created).getTime())+'</td><td class="muted">'+esc(t.zone)+'</td>'
     + '<td>'+(t.status==='ACTIVE'?'<span class="pill online nop">Active</span>':'<span class="pill offline nop">Inactive</span>')+'</td><td>'+(t.keepalive?'<span class="pill online nop">Yes</span>':'<span class="pill offline nop">No</span>')+'</td>'
@@ -1175,33 +1277,205 @@ function renderAccount(main){
   + '<label class="kv"><span class="k">Email</span><input class="txt" value="doron@example.com" readonly></label><label class="kv"><span class="k">Language</span><input class="txt" value="English" readonly></label>'
   + '</div><hr style="border:0;border-top:1px solid var(--border);margin:18px 0">'
   + '<h3 style="margin-bottom:8px">Demo controls</h3><div class="qa" style="flex-wrap:wrap"><button class="btn" id="accPreview">🔐 Preview Login / OTP screen</button><button class="btn" id="accExpire" style="color:var(--red)">⏱ Simulate 401 — Session Expired</button><button class="btn" id="accReset">↺ Reset demo data</button></div>'
-  + '<div class="small muted" style="margin-top:8px">Reset clears recent searches, internal notes and audit entries saved in this browser.</div>'
+  + '<div class="small muted" style="margin-top:8px">Reset clears recent searches saved in this browser.</div>'
   + '</div></div>';
   $('#accPreview').onclick = previewLogin;
   $('#accExpire').onclick = simulate401;
-  $('#accReset').onclick = () => { ['recent','notes','audit'].forEach(k=>localStorage.removeItem('csrdemo.'+k)); location.reload(); };
+  $('#accReset').onclick = () => { ['recent','session'].forEach(k=>localStorage.removeItem('csrdemo.'+k)); location.reload(); };
 }
-function tenantOfTarget(target){
-  const t = String(target||'');
-  const u = USERS.find(u=>u.email===t || u.mobile===t); if (u) return u.tenantId;
-  const d = DEVICES.find(d=>d.mac===t); if (d) return d.tenantId;
-  const tn = TENANTS.find(x=>t.startsWith(x.name)); if (tn) return tn.id;
-  return null;
+/* ======================= v2: DANGER ZONE (existing Purge / Reset offline devices + Import, from Tenants) ======================= */
+const MONTH = 30.44 * DAY;
+const OFFLINE_OPS = {
+  PURGE: {label:'Purge', desc:'Reset the devices and delete them from the database (cannot be undone)', word:'PURGE', past:'purged'},
+  RESET: {label:'Reset', desc:'Reset the devices (unregister them) but keep them in the database; their history is deleted', word:'RESET', past:'reset'},
+  RESET_KEEP_HISTORY: {label:'Reset (Keep History)', desc:'Reset the devices (unregister them), keep them in the database and preserve their history', word:'RESET', past:'reset'},
+};
+const dz = { op:'PURGE', tenants:[], months:6, fetched:null, sel:new Set(), result:null };
+const handled = new Map(); // device id -> 'purged' | 'reset'
+const monthsOffline = d => (NOW - d.lastOnline) / MONTH;
+function dzTenantIds(){ return dz.tenants.includes('all') || !dz.tenants.length ? TENANTS.map(t=>t.id) : dz.tenants; }
+function dzTenantLabel(){ const ids = dzTenantIds(); return ids.length===TENANTS.length ? 'all tenants' : ids.map(id=>tenantById(id).name).join(', '); }
+function findOffline(months, ids){
+  return DEVICES.filter(d => !d.purged && ids.includes(d.tenantId) && monthsOffline(d) > months).sort((a,b)=>a.lastOnline-b.lastOnline);
 }
-function recentActivity(){
-  const list = homeState.tenant ? audit.filter(a=>tenantOfTarget(a.target)===homeState.tenant) : audit;
-  return list.slice(0,6);
+
+function dangerZoneHTML(){
+  const op = OFFLINE_OPS[dz.op];
+  let html = '<section class="dz" id="danger">'
+   + '<div class="dz-h"><div class="ico">⚠</div><div><div class="t">Danger Zone — Inactive Devices Cleanup &amp; DB Purge</div>'
+   + '<div class="s">Existing CSR tools (today on the Tenants page): find devices that have been offline for a number of months, then Reset or Purge them. Import devices from a CSV.</div></div>'
+   + '<div style="margin-left:auto" class="qa"><button class="btn" id="dzImport">⬆ Import Devices (CSV)</button></div></div>'
+   + '<div class="dz-b">'
+   + '<div class="dz-grid">'
+   + '<div><span class="lbl">1 · Operation</span><div class="ops">'
+   + Object.entries(OFFLINE_OPS).map(([k,o])=>'<label class="op'+(dz.op===k?' on':'')+'"><input type="radio" name="dzop" value="'+k+'" '+(dz.op===k?'checked':'')+'><span><b>'+o.label+'</b><span class="small">'+o.desc+'</span></span></label>').join('')
+   + '</div></div>'
+   + '<div><span class="lbl">2 · Tenants</span><div class="tchips" id="dzTenants">'
+   + '<button data-t="all" class="'+(dz.tenants.includes('all')||!dz.tenants.length?'on':'')+'">All tenants</button>'
+   + TENANTS.map(t=>'<button data-t="'+t.id+'" class="'+(dz.tenants.includes(t.id)?'on':'')+'">'+esc(t.name)+'</button>').join('')
+   + '</div><div class="small muted" style="margin-top:8px">Pick one or more tenants, or All tenants.</div></div>'
+   + '<div><span class="lbl">3 · Offline for more than</span><div class="months"><div class="seg" id="dzPresets">'
+   + [3,6,12].map(m=>'<button data-m="'+m+'" class="'+(dz.months===m?'on':'')+'">'+m+(m===12?'+':'')+' months</button>').join('')
+   + '</div><input class="txt" id="dzMonths" type="number" min="1" step="1" value="'+dz.months+'" aria-label="Number of months"><span class="small muted">months</span></div>'
+   + '<div class="small muted" style="margin-top:8px">Whole number of months, at least 1 — same as today’s “Number of Months”.</div></div>'
+   + '</div>'
+   + '<div class="dz-actions"><span class="small muted">Looks up devices offline for more than '+dz.months+' months under '+esc(dzTenantLabel())+'. Nothing is changed until you confirm.</span>'
+   + '<button class="btn" id="dzFind" style="margin-left:auto">Find offline devices</button></div>';
+
+  if (dz.fetched) {
+    const f = dz.fetched, list = f.list;
+    const byT = {}; list.forEach(d => { const n = tenantById(d.tenantId).name; byT[n] = (byT[n]||0)+1; });
+    const nSel = list.filter(d=>dz.sel.has(d.id)).length;
+    html += '<div class="dz-res" id="dzResults"><div class="rh"><span>Found <b>'+list.length+'</b> device(s) offline for more than <b>'+f.months+' months</b> under <b>'+esc(f.label)+'</b></span>'
+      + Object.entries(byT).map(([n,c])=>'<span class="tag">'+esc(n)+': '+c+'</span>').join('')
+      + '<span style="margin-left:auto" class="qa"><button class="btn sm" id="dzExport" '+(list.length?'':'disabled')+'>⬇ Export list (CSV)</button></span></div>';
+    if (list.length) {
+      html += '<div class="tbl-wrap"><table class="tbl"><thead><tr><th><input type="checkbox" id="dzAll" '+(nSel===list.length?'checked':'')+' title="Select all"></th><th>MAC</th><th>Name</th><th>Tenant</th><th>Customer</th><th>Firmware</th><th>Last Online</th><th>Offline for</th><th>State</th></tr></thead><tbody>'
+        + list.map(d => { const u = userById(d.userId); const mo = monthsOffline(d); const h = handled.get(d.id);
+          return '<tr><td><input type="checkbox" data-dzsel="'+d.id+'" '+(dz.sel.has(d.id)?'checked':'')+'></td>'
+          + '<td>'+copyable(d.mac,'MAC','mono')+'</td><td>'+esc(d.name)+'</td><td>'+esc(tenantById(d.tenantId).name)+'</td><td>'+(u?esc(u.name):'—')+'</td><td class="mono">'+esc(d.firmware)+'</td>'
+          + '<td title="'+fmtDate(d.lastOnline)+'">'+fmtDay(d.lastOnline)+'</td><td>'+mo.toFixed(1)+' months</td>'
+          + '<td>'+(h?'<span class="neutral">'+h+'</span>':'<span class="pill offline">Offline</span>')+'</td></tr>'; }).join('')
+        + '</tbody></table></div>'
+        + '<div class="dz-foot"><span class="small muted" style="margin-right:auto">'+(nSel+' of '+list.length+' selected.')+' Only devices from this list are affected; right before running, the list is checked again and any device that came back online is skipped.</span>'
+        + '<button class="btn sm" id="dzCloseList">Close list</button>'
+        + '<button class="btn '+(dz.op==='PURGE'?'danger-solid':'danger')+'" id="dzRun" '+(nSel?'':'disabled')+'>'+OFFLINE_OPS[dz.op].label+' ('+nSel+') Devices</button></div>';
+    } else {
+      html += '<div class="empty">No devices have been offline for more than '+f.months+' months under '+esc(f.label)+'.</div>';
+    }
+    html += '</div>';
+  }
+  if (dz.result) {
+    const r = dz.result;
+    html += '<div class="dz-result" id="dzResult"><b>'+r.op.label+' Offline Devices — Result</b> <span class="neutral">demo only</span>'
+      + '<div style="margin-top:4px">'+r.op.label+' completed for <b>'+r.done.length+'</b> device(s).</div>'
+      + (r.skipped.length ? '<div class="small" style="margin-top:4px"><b>Skipped '+r.skipped.length+' device(s)</b> that no longer matched the criteria at the time of the operation: '+r.skipped.map(m=>'<span class="mono">'+m+'</span>').join(', ')+'</div>' : '')
+      + '</div>';
+  }
+  html += '</div></section>';
+  return html;
 }
-function auditTable(list, emptyText='No activity'){
-  if (!list.length) return '<div class="empty">'+emptyText+'</div>';
-  return '<table class="tbl"><thead><tr><th>When</th><th>Agent</th><th>Action</th><th>Target</th></tr></thead><tbody>'
-    + list.map(a=>'<tr><td class="nowrap" title="'+fmtDate(a.at)+'">'+fmtDate(a.at)+' <span class="small muted">· '+rel(a.at)+'</span></td><td><b>'+esc(a.who)+'</b></td><td>'+esc(a.action)+'</td><td class="mono">'+esc(a.target)+'</td></tr>').join('')
-    + '</tbody></table>';
+
+function refreshDanger(scroll=false){
+  const old = $('#danger'); if (!old) return;
+  const tmp = document.createElement('div'); tmp.innerHTML = dangerZoneHTML();
+  old.replaceWith(tmp.firstElementChild);
+  bindDanger();
+  if (scroll) { const r = $('#dzResults'); if (r) r.scrollIntoView({behavior:'smooth', block:'nearest'}); }
 }
-function renderAudit(main){
-  main.style.padding=''; main.style.maxWidth='';
-  main.innerHTML = '<div class="pagehead"><div><h1>Audit Log '+API()+'</h1><div class="sub">Who did what, and when. Your actions in this demo are recorded here.</div></div></div>'
-  + '<div class="card"><div class="tbl-wrap">'+auditTable(audit)+'</div></div>';
+
+function bindDanger(){
+  if (!$('#danger')) return;
+  $$('input[name=dzop]').forEach(i => i.onchange = () => { dz.op = i.value; refreshDanger(); });
+  $$('#dzTenants button').forEach(b => b.onclick = () => {
+    const v = b.dataset.t;
+    if (v==='all') dz.tenants = ['all'];
+    else {
+      dz.tenants = dz.tenants.filter(x => x!=='all');
+      const id = +v;
+      dz.tenants = dz.tenants.includes(id) ? dz.tenants.filter(x => x!==id) : [...dz.tenants, id];
+      if (!dz.tenants.length) dz.tenants = ['all'];
+    }
+    refreshDanger();
+  });
+  $$('#dzPresets button').forEach(b => b.onclick = () => { dz.months = +b.dataset.m; refreshDanger(); });
+  $('#dzMonths').onchange = e => { const v = Number(e.target.value); if (Number.isInteger(v) && v>=1) dz.months = v; refreshDanger(); };
+  $('#dzFind').onclick = () => {
+    const ids = dzTenantIds();
+    const list = findOffline(dz.months, ids);
+    dz.fetched = {months: dz.months, ids, label: dzTenantLabel(), list};
+    dz.sel = new Set(list.map(d=>d.id));
+    dz.result = null;
+    refreshDanger(true);
+  };
+  $('#dzImport').onclick = openImport;
+  const all = $('#dzAll');
+  if (all) all.onchange = () => { dz.sel = all.checked ? new Set(dz.fetched.list.map(d=>d.id)) : new Set(); refreshDanger(); };
+  $$('[data-dzsel]').forEach(c => c.onchange = () => { const id = +c.dataset.dzsel; if (c.checked) dz.sel.add(id); else dz.sel.delete(id); refreshDanger(); });
+  const cl = $('#dzCloseList'); if (cl) cl.onclick = () => { dz.fetched = null; refreshDanger(); };
+  const ex = $('#dzExport'); if (ex) ex.onclick = () => {
+    const rows = [['MAC','Name','Tenant','Last Online','Months Offline']].concat(dz.fetched.list.map(d=>[d.mac, d.name, tenantById(d.tenantId).name, fmtDate(d.lastOnline), monthsOffline(d).toFixed(1)]));
+    const blob = new Blob([rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n')], {type:'text/csv'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'offline-devices-'+dz.fetched.months+'m.csv'; document.body.appendChild(a); a.click(); a.remove();
+    toast('✓ Exported '+dz.fetched.list.length+' devices to CSV');
+  };
+  const run = $('#dzRun'); if (run) run.onclick = openDzConfirm;
+}
+
+function openDzConfirm(){
+  const op = OFFLINE_OPS[dz.op], f = dz.fetched;
+  const sel = f.list.filter(d=>dz.sel.has(d.id));
+  if (!sel.length) return;
+  const explain = dz.op==='PURGE'
+    ? 'The devices will be reset and <b>deleted from the database</b>. This action <b>cannot</b> be undone!'
+    : dz.op==='RESET'
+      ? 'The devices will be reset (unregistered from their sites) but <b>kept in the database</b>, so they can be registered again. Their <b>history will be deleted</b>.'
+      : 'The devices will be reset (unregistered from their sites) but <b>kept in the database</b>, so they can be registered again. Their <b>history will be preserved</b>.';
+  pushOverlay({ html: z => '<div class="modal narrow" style="z-index:'+z+';border-top:4px solid #c97070">'
+    + '<div class="dlg-h"><div><div class="t" style="color:#8a3333">⚠ Confirm '+op.label+' Offline Devices</div><div class="s">Danger Zone · demo only, no real device is changed</div></div><button class="iconbtn x" data-close>✕</button></div>'
+    + '<div class="dlg-b"><p>'+('Are you sure you want to '+op.label.toLowerCase()+' '+sel.length+' device(s) that have been offline for more than '+f.months+' months under '+esc(f.label)+'?')+'</p>'
+    + '<p class="small muted">Only devices from this list are affected. Right before running, the list is checked again against the server and any device that no longer matches (for example it came back online) is skipped.</p>'
+    + '<p>'+explain+'</p>'
+    + '<label class="lbl" for="dzWord">Type '+op.word+' to confirm</label><input class="txt confirm-input" id="dzWord" placeholder="'+op.word+'" autocomplete="off">'
+    + '<div class="small muted" style="margin-top:4px">Type '+op.word+' (case sensitive) to enable the '+op.label.toLowerCase()+' button.</div></div>'
+    + '<div class="dlg-f"><button class="btn" data-close>Cancel</button><button class="btn danger-solid" id="dzConfirm" disabled>'+op.label+'</button></div></div>',
+  bind: root => {
+    const inp = $('#dzWord', root), btn = $('#dzConfirm', root);
+    inp.oninput = () => { btn.disabled = inp.value !== op.word; };
+    inp.focus();
+    btn.onclick = () => {
+      if (inp.value !== op.word) return;
+      // simulate re-verification: one listed device "came back online" if the selection is big enough
+      const skipped = sel.length >= 4 ? [sel[sel.length-1]] : [];
+      const done = sel.filter(d => !skipped.includes(d));
+      done.forEach(d => {
+        if (dz.op==='PURGE') { d.purged = true; handled.set(d.id, 'purged'); }
+        else handled.set(d.id, dz.op==='RESET' ? 'reset' : 'reset · history kept');
+      });
+      dz.result = {op, done: done.map(d=>d.mac), skipped: skipped.map(d=>d.mac)};
+      dz.fetched.list = dz.fetched.list.filter(d => !d.purged);
+      dz.sel = new Set([...dz.sel].filter(id => dz.fetched.list.some(d=>d.id===id)));
+      closeTop();
+      refreshDanger();
+      const res = $('#dzResult'); if (res) res.scrollIntoView({behavior:'smooth', block:'nearest'});
+      toast(op.label+' simulated for '+done.length+' device(s)');
+    };
+  } });
+}
+
+function openImport(){
+  pushOverlay({ html: z => '<div class="modal narrow" style="z-index:'+z+'"><div class="dlg-h"><div><div class="t">Import Devices</div><div class="s">Existing CSR feature · demo only</div></div><button class="iconbtn x" data-close>✕</button></div>'
+    + '<div class="dlg-b"><p>Select a CSV file to import devices.</p><input type="file" accept=".csv" id="dzFile" class="txt">'
+    + '<div style="margin-top:10px"><button class="btn sm" id="dzSample">Use a sample CSV</button></div><div id="dzFileSel" class="banner info" style="margin-top:10px" hidden></div></div>'
+    + '<div class="dlg-f"><button class="btn" data-close>Cancel</button><button class="btn primary" id="dzDoImport" disabled>Import</button></div></div>',
+  bind: root => {
+    let name = null;
+    const set = n => { name = n; const s = $('#dzFileSel', root); s.hidden = false; s.textContent = 'Selected: '+n; $('#dzDoImport', root).disabled = false; };
+    $('#dzFile', root).onchange = e => { const f = e.target.files && e.target.files[0]; if (f) set(f.name); };
+    $('#dzSample', root).onclick = () => set('devices-import-sample.csv');
+    $('#dzDoImport', root).onclick = () => { if (!name) return; closeTop(); openImportResult(name); };
+  } });
+}
+function openImportResult(name){
+  const cats = [
+    ['Successfully Imported', ['08F9E0A1B2C3','08F9E0A1B2C4','08F9E0A1B2C5','08F9E0A1B2C6']],
+    ['Already Registered', ['08F9E057C536']],
+    ['Already Imported', ['08F9E0C0FFEE']],
+    ['Failed to Import', ['08F9E0-BAD']],
+  ];
+  pushOverlay({ html: z => '<div class="modal mid" style="z-index:'+z+'"><div class="dlg-h"><div><div class="t">Import Results</div><div class="s">'+esc(name)+' · demo only</div></div><button class="iconbtn x" data-close>✕</button></div>'
+    + '<div class="dlg-b">'+cats.map(([l,m])=>'<div style="margin-bottom:12px"><b>'+l+': '+m.length+'</b><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">'+m.map(x=>'<span class="tag mono">'+x+'</span>').join('')+'</div></div>').join('')+'</div>'
+    + '<div class="dlg-f"><button class="btn" data-close>Close</button></div></div>' });
+}
+
+/* existing CSR "Note" on a user / device (csrNotes) */
+function openCsrNote(kind, id){
+  const obj = kind==='user' ? userById(id) : DEVICES.find(d=>d.id===id);
+  const subject = kind==='user' ? obj.email : obj.mac;
+  pushOverlay({ html: z => '<div class="modal narrow" style="z-index:'+z+'"><div class="dlg-h"><div><div class="t">Note</div><div class="s"><span class="mono">'+esc(subject)+'</span></div></div><button class="iconbtn x" data-close>✕</button></div>'
+    + '<div class="dlg-b"><textarea class="txt" id="csrNoteText" rows="4" placeholder="CSR note…">'+esc(obj.note||'')+'</textarea></div>'
+    + '<div class="dlg-f"><button class="btn" data-close>Cancel</button><button class="btn primary" id="csrNoteSave">Save</button></div></div>',
+  bind: root => { $('#csrNoteSave', root).onclick = () => { obj.note = $('#csrNoteText', root).value.trim(); closeTop(); toast('✓ Note saved'); rerenderBehind(); }; $('#csrNoteText', root).focus(); } });
 }
 
 /* ======================= HEADER BINDINGS ======================= */
@@ -1214,6 +1488,328 @@ $('#btnLogout').onclick = logout;
 $('#btnChecklist').onclick = openChecklist;
 
 render();
+
+/* ======================= v3: HEBREW / EN ======================= */
+const HE = {
+  // demo strip / header / nav
+  'Interactive demo':'דמו אינטראקטיבי',
+  '· Light UI refresh proposal for IoTech CSR · All data is fictional sample data · Nothing is sent to any server':'· הצעה לרענון עיצוב בהיר של IoTech CSR · כל הנתונים הם נתוני דוגמה בדיוניים · שום דבר לא נשלח לשרת',
+  'marks small backend additions for Nexog':'מסמן תוספות קטנות לצד השרת של נקסוג',
+  'Marks a feature that needs a small backend addition from Nexog':'מסמן יכולת שדורשת תוספת קטנה בצד השרת של נקסוג',
+  'API +':'API +',
+  '⌂ Home':'⌂ בית', 'Users':'משתמשים', 'Tenants':'טננטים', 'Domains':'דומיינים',
+  '☰ Backend Additions':'☰ תוספות לשרת', 'Summary of backend additions for the Nexog call':'סיכום התוספות לשרת לשיחה עם נקסוג',
+  'Yoda':'יודה', '⚙ Settings':'⚙ הגדרות',
+  '🔐 Preview Login / OTP screen':'🔐 תצוגה מקדימה של מסך התחברות / קוד SMS',
+  '⏱ Simulate 401 — Session Expired':'⏱ הדמיית 401 — פג תוקף החיבור',
+  '⎋ Logout':'⎋ התנתקות', 'Version v1.0.8 · UI refresh demo':'גרסה v1.0.8 · דמו רענון עיצוב',
+  'IoTech CSR · Light UI refresh demo · Sample data only · Press':'IoTech CSR · דמו רענון עיצוב בהיר · נתוני דוגמה בלבד · לחצו',
+  'to close any dialog':'כדי לסגור כל חלון',
+  // home
+  'Welcome, Doron':'ברוך הבא, דורון',
+  'Find a customer or device, and see how every tenant is doing right now.':'מצאו לקוח או מכשיר, וראו איך כל טננט מתפקד כרגע.',
+  'Last updated:':'עודכן לאחרונה:', '· auto-refresh 30s':'· רענון אוטומטי כל 30 שנ׳',
+  'Find a device or customer':'חיפוש מכשיר או לקוח',
+  'Auto':'אוטומטי', 'MAC':'MAC', 'Phone':'טלפון', 'Email':'אימייל', 'Name':'שם',
+  'Search by customer name needs a name filter on GET /api/users':'חיפוש לפי שם לקוח דורש מסנן name ב־GET /api/users',
+  'MAC address, phone number, email or customer name…':'כתובת MAC, מספר טלפון, אימייל או שם לקוח…',
+  'Clear':'ניקוי', 'Find':'חיפוש',
+  'Type a MAC (with or without': 'הקלידו MAC (עם או בלי',
+  '), a phone, an email or a customer name — the type is detected automatically.':' ), טלפון, אימייל או שם לקוח — סוג החיפוש מזוהה אוטומטית.',
+  'Detected:':'זוהה:', 'MAC Address':'כתובת MAC', 'Phone Number':'מספר טלפון', 'Customer Name':'שם לקוח',
+  'works today':'עובד כבר היום',
+  '🕘 Recent searches will appear here':'🕘 חיפושים אחרונים יופיעו כאן', '🕘 Recent':'🕘 אחרונים',
+  'Try:':'נסו:',
+  'Results for':'תוצאות עבור', '✕ Close results':'✕ סגירת תוצאות',
+  'History & Timers are one click away on each row':'היסטוריה וטיימרים בלחיצה אחת בכל שורה',
+  'Open customer':'פתיחת לקוח', 'Note':'הערה', 'Created':'נוצר', 'Devices':'מכשירים',
+  'Fleet overview':'סקירת כלל המערכת', 'All tenants combined':'כל הטננטים יחד',
+  'Users online right now':'משתמשים מחוברים כרגע', 'Devices online right now':'מכשירים מחוברים כרגע',
+  'Active users':'משתמשים פעילים', 'Registered users':'משתמשים רשומים', 'Registered Users':'משתמשים רשומים',
+  'Tenants — live overview':'טננטים — סקירה חיה',
+  'Registered users':'משתמשים רשומים', 'Online now':'מחוברים עכשיו', 'online':'מחוברים',
+  'Devices online':'מכשירים מחוברים', 'Inactive':'לא פעיל', 'Active':'פעיל',
+  'Sudden drop:':'ירידה פתאומית:',
+  'The gauge shows online users as a share of active users. Click a tenant to highlight it.':'המחוון מציג את המשתמשים המחוברים כאחוז מהמשתמשים הפעילים. לחצו על טננט כדי להדגיש אותו.',
+  'already come from':'כבר מגיעים מ־', 'Clear highlight':'ביטול הדגשה',
+  'and':'וגם',
+  // danger zone
+  'Danger Zone — Inactive Devices Cleanup & DB Purge':'אזור מסוכן — ניקוי מכשירים לא פעילים ומחיקה ממסד הנתונים',
+  'Existing CSR tools (today on the Tenants page): find devices that have been offline for a number of months, then Reset or Purge them. Import devices from a CSV.':'כלים קיימים ב־CSR (היום בעמוד הטננטים): איתור מכשירים שלא היו מחוברים במשך מספר חודשים, ואז איפוס או מחיקה שלהם. ייבוא מכשירים מקובץ CSV.',
+  '⬆ Import Devices (CSV)':'⬆ ייבוא מכשירים (CSV)', '⬆ Import Devices':'⬆ ייבוא מכשירים',
+  '1 · Operation':'1 · פעולה', '2 · Tenants':'2 · טננטים', '3 · Offline for more than':'3 · לא מחובר יותר מ־',
+  'Purge':'מחיקה (Purge)', 'Reset':'איפוס (Reset)', 'Reset (Keep History)':'איפוס ושמירת היסטוריה',
+  'Reset the devices and delete them from the database (cannot be undone)':'איפוס המכשירים ומחיקתם ממסד הנתונים (לא ניתן לבטל)',
+  'Reset the devices (unregister them) but keep them in the database; their history is deleted':'איפוס המכשירים (ביטול השיוך שלהם), אך הם נשארים במסד הנתונים; ההיסטוריה שלהם נמחקת',
+  'Reset the devices (unregister them), keep them in the database and preserve their history':'איפוס המכשירים (ביטול השיוך שלהם), הם נשארים במסד הנתונים וההיסטוריה שלהם נשמרת',
+  'All tenants':'כל הטננטים', 'Pick one or more tenants, or All tenants.':'בחרו טננט אחד או יותר, או את כל הטננטים.',
+  'months':'חודשים', 'Number of months':'מספר חודשים',
+  'Whole number of months, at least 1 — same as today’s “Number of Months”.':'מספר חודשים שלם, לפחות 1 — כמו השדה “Number of Months” היום.',
+  'Looks up devices offline for more than':'מאתר מכשירים שלא היו מחוברים יותר מ־',
+  'Nothing is changed until you confirm.':'שום דבר לא משתנה עד שתאשרו.',
+  'Find offline devices':'איתור מכשירים לא מחוברים',
+  'Found':'נמצאו', 'device(s) offline for more than':'מכשירים שלא היו מחוברים יותר מ־', 'months under':'חודשים תחת',
+  '⬇ Export list (CSV)':'⬇ ייצוא הרשימה (CSV)',
+  'Customer':'לקוח', 'Firmware':'קושחה', 'Last Online':'חיבור אחרון', 'Offline for':'לא מחובר כבר', 'State':'מצב',
+  'Offline':'לא מחובר', 'Online':'מחובר', 'Long offline':'לא מחובר זמן רב', 'Select all':'בחירת הכול',
+  'selected. Only devices from this list are affected; right before running, the list is checked again and any device that came back online is skipped.':'נבחרו. רק מכשירים מהרשימה הזו מושפעים; רגע לפני הביצוע הרשימה נבדקת שוב, ומכשיר שחזר להיות מחובר ידולג.',
+  'Close list':'סגירת הרשימה', 'Devices)':'מכשירים)',
+  'purged':'נמחק', 'reset':'אופס', 'reset · history kept':'אופס · ההיסטוריה נשמרה',
+  'Offline Devices — Result':'מכשירים לא מחוברים — תוצאה', 'demo only':'דמו בלבד',
+  'completed for':'הושלמה עבור', 'device(s).':'מכשירים.',
+  'that no longer matched the criteria at the time of the operation:':'שכבר לא עמדו בקריטריונים בזמן הפעולה:',
+  'Danger Zone · demo only, no real device is changed':'אזור מסוכן · דמו בלבד, שום מכשיר אמיתי לא משתנה',
+  'Are you sure you want to':'האם אתם בטוחים שברצונכם',
+  'that have been offline for more than':'שלא היו מחוברים יותר מ־',
+  'Only devices from this list are affected. Right before running, the list is checked again against the server and any device that no longer matches (for example it came back online) is skipped.':'רק מכשירים מהרשימה הזו מושפעים. רגע לפני הביצוע הרשימה נבדקת שוב מול השרת, ומכשיר שכבר לא עומד בקריטריונים (למשל חזר להיות מחובר) ידולג.',
+  'The devices will be reset and':'המכשירים יאופסו ו', 'deleted from the database':'. יימחקו ממסד הנתונים',
+  '. This action':' פעולה זו', 'cannot':'אינה ניתנת', 'be undone!':'לביטול!',
+  'The devices will be reset (unregistered from their sites) but':'המכשירים יאופסו (השיוך שלהם לאתרים יבוטל) אבל',
+  'kept in the database':', יישארו במסד הנתונים', ', so they can be registered again. Their':', כך שניתן יהיה לרשום אותם מחדש.',
+  'history will be deleted':'ההיסטוריה שלהם תימחק.', 'history will be preserved':'ההיסטוריה שלהם תישמר.',
+  'Cancel':'ביטול', 'Demo only — no real device is changed.':'דמו בלבד — שום מכשיר אמיתי לא משתנה.',
+  'device':'מכשיר',
+  // import
+  'Import Devices':'ייבוא מכשירים', 'Existing CSR feature · demo only':'יכולת קיימת ב־CSR · דמו בלבד',
+  'Select a CSV file to import devices.':'בחרו קובץ CSV לייבוא מכשירים.', 'Use a sample CSV':'שימוש ב־CSV לדוגמה',
+  'Import':'ייבוא', 'Import Results':'תוצאות ייבוא',
+  'Successfully Imported':'יובאו בהצלחה', 'Already Registered':'כבר רשומים', 'Already Imported':'כבר יובאו', 'Failed to Import':'הייבוא נכשל',
+  // device table / drawers
+  'Status':'סטטוס', 'Signal':'קליטה', 'Notes':'הערות', 'Quick actions':'פעולות מהירות',
+  'Details':'פרטים', 'History':'היסטוריה', 'Timers':'טיימרים', 'More actions':'פעולות נוספות',
+  '↻ Reset':'↻ איפוס', '↻ Reset (Keep History)':'↻ איפוס ושמירת היסטוריה', '🗑 Purge':'🗑 מחיקה (Purge)', '🗒 Note':'🗒 הערה',
+  'Action History':'היסטוריית פעולות', 'Date':'תאריך', 'Operation Type':'סוג פעולה', 'Performed By':'בוצע על ידי',
+  'Timer Name':'שם הטיימר', 'Timer Type':'סוג הטיימר', 'Time':'שעה', 'Days':'ימים', 'Enabled':'מופעל', 'Disabled':'מושבת',
+  'No timers found':'לא נמצאו טיימרים', '⏻ On':'⏻ דלוק', '⏻ Off':'⏻ כבוי',
+  'Wi-Fi signal (RSSI)':'קליטת Wi-Fi‏ (RSSI)', 'Last online':'חיבור אחרון', 'Last disconnect reason':'סיבת הניתוק האחרון',
+  'Product type':'סוג מוצר', 'First registered':'רישום ראשון', 'Uploaded':'הועלה', 'Domain':'דומיין', 'Tenant':'טננט',
+  'Remote actions':'פעולות מרחוק',
+  'Existing CSR diagnostics and remote actions, shown here in the refreshed layout.':'אבחון ופעולות מרחוק קיימים ב־CSR, מוצגים כאן בעיצוב המחודש.',
+  'Overview':'סקירה', 'Mobile':'נייד', 'Profile':'פרופיל', 'Profiles':'פרופילים', 'CSR note':'הערת CSR', 'No note.':'אין הערה.',
+  'Show OTP':'הצגת OTP', 'Change Domain':'שינוי דומיין', 'Show Devices':'הצגת מכשירים', 'Delete':'מחיקה',
+  'Close':'סגירה', 'Esc to close':'Esc לסגירה', 'Close (Esc)':'סגירה (Esc)', 'Save':'שמירה', 'CSR note…':'הערת CSR…',
+  'No devices':'אין מכשירים',
+  // users
+  'Filters update as you type (debounced, no flicker).':'המסננים מתעדכנים תוך כדי הקלדה (בהשהיה קצרה, בלי הבהוב).',
+  '＋ Create User':'＋ יצירת משתמש', 'Filter by email':'סינון לפי אימייל', 'Filter by mobile':'סינון לפי נייד', 'Filter by customer name':'סינון לפי שם לקוח',
+  'Name filter needs backend support on GET /api/users':'סינון לפי שם דורש תמיכה בשרת ב־GET /api/users',
+  'Showing the name assumes the users response includes first/last name':'הצגת השם מניחה שתשובת המשתמשים כוללת שם פרטי ושם משפחה',
+  'Created Date':'תאריך יצירה', 'No users match these filters.':'אין משתמשים שמתאימים למסננים.', 'Clear filters':'ניקוי מסננים',
+  // tenants / domains
+  'Users = active users, Devices = registered devices (as returned today by':'Users = משתמשים פעילים, Devices = מכשירים רשומים (כפי שמוחזר היום מ־',
+  '⚠ Purge / Reset Offline Devices':'⚠ איפוס / מחיקה של מכשירים לא מחוברים',
+  'Purge / Reset lives in the':'איפוס / מחיקה נמצאים ב', 'Danger Zone':'אזור המסוכן', 'at the bottom of Home.':'בתחתית מסך הבית.',
+  'Website':'אתר', 'Zone':'אזור זמן', 'Keep Alive':'Keep Alive', 'Users (active)':'משתמשים (פעילים)', 'Yes':'כן', 'No':'לא', 'drop':'ירידה',
+  '＋ Create Domain':'＋ יצירת דומיין', 'Created By':'נוצר על ידי',
+  // account
+  'Account · Settings':'חשבון · הגדרות', 'First name':'שם פרטי', 'Last name':'שם משפחה', 'Language':'שפה',
+  'Demo controls':'בקרות דמו', '↺ Reset demo data':'↺ איפוס נתוני הדמו',
+  'Reset clears recent searches saved in this browser.':'האיפוס מנקה חיפושים אחרונים שנשמרו בדפדפן הזה.',
+  // login
+  'Management & Support Portal':'פורטל ניהול ותמיכה',
+  'Session expired — please sign in again.':'פג תוקף החיבור — יש להתחבר מחדש.',
+  'Your previous session ended, so you were returned to the login screen.':'החיבור הקודם הסתיים, ולכן הוחזרתם למסך ההתחברות.',
+  'Login screen preview.':'תצוגה מקדימה של מסך ההתחברות.', 'Back to demo':'חזרה לדמו',
+  'Username':'שם משתמש', 'Password':'סיסמה', 'Login':'התחברות',
+  'Please enter username and password.':'יש להזין שם משתמש וסיסמה.',
+  'Demo: any username / password continues to the SMS code step.':'דמו: כל שם משתמש / סיסמה ממשיכים לשלב קוד ה־SMS.',
+  'Verification code':'קוד אימות', 'We sent a 4-digit code by SMS to the phone of':'שלחנו קוד בן 4 ספרות ב־SMS לטלפון של',
+  'Demo: type any 4 digits, e.g.':'דמו: הקלידו 4 ספרות כלשהן, למשל', '. Submits automatically when filled.':' השליחה מתבצעת אוטומטית כשהקוד מלא.',
+  '← Back':'→ חזרה', 'Resend code':'שליחת קוד מחדש',
+  // checklist
+  'Nexog Backend Checklist':'רשימת תוספות לשרת של נקסוג',
+  'The 2 backend additions that matter right now, and what already works on the frontend only':'2 התוספות לשרת שבאמת חשובות כרגע, ומה שכבר עובד בצד הלקוח בלבד',
+  '2 backend additions':'2 תוספות לשרת',
+  'Live “online right now” per tenant':'“מחוברים כרגע” לכל טננט',
+  'Add':'הוספת', 'to the response of':', לתשובה של',
+  '(e.g. seen in the last 5–15 minutes). Powers the gauges on Home and the sudden-drop alert.':' (למשל, נראו ב־5–15 הדקות האחרונות). מזין את המחוונים במסך הבית ואת התראת הירידה הפתאומית.',
+  'are already returned today.':'כבר מוחזרים היום.',
+  'Search users by customer name':'חיפוש משתמשים לפי שם לקוח',
+  'Add a':'הוספת מסנן', 'filter to':'ל־',
+  '(partial, case-insensitive match on first / last name), so Home search and the Users table support Name alongside MAC, phone and email. Search by email (':'(התאמה חלקית ללא הבחנה בין אותיות גדולות לקטנות בשם פרטי / משפחה), כך שהחיפוש בבית וטבלת המשתמשים יתמכו בחיפוש לפי שם לצד MAC, טלפון ואימייל. חיפוש לפי אימייל (',
+  '), MAC and phone already works today.':'), לפי MAC ולפי טלפון כבר עובד היום.',
+  'Works today — frontend only':'עובד כבר היום — צד לקוח בלבד', 'no backend change':'ללא שינוי בשרת',
+  'Copy summary':'העתקת הסיכום',
+  // sample data
+  'Living room':'סלון', 'Kitchen':'מטבח', 'Boiler':'דוד', 'Balcony':'מרפסת', 'Bedroom':'חדר שינה', 'Kids room':'חדר ילדים', 'Office':'משרד', 'Hallway':'מסדרון', 'Shutter - salon':'תריס - סלון', 'Garden':'גינה',
+  'Power Switch':'מתג חשמל', 'Shutter Switch':'מתג תריס', 'Boiler Switch':'מתג דוד', 'Dimmer':'דימר',
+  'User App':'אפליקציית משתמש', 'Timer':'טיימר', 'Physical Button':'כפתור פיזי', 'Scene':'תרחיש', 'scheduler':'מתזמן',
+  'On & Off':'הדלקה וכיבוי', 'Off & On':'כיבוי והדלקה', 'On':'הדלקה', 'Off':'כיבוי',
+  'Morning':'בוקר', 'Evening boiler':'דוד בערב', 'Shabbat':'שבת', 'Night':'לילה',
+  'Every day':'כל יום', 'Fri':'שישי',
+  'Wi-Fi lost (beacon timeout)':'אבד חיבור Wi-Fi (beacon timeout)', 'Router reboot':'הפעלה מחדש של הראוטר', 'MQTT keep-alive timeout':'פסק זמן keep-alive של MQTT', 'Power loss':'הפסקת חשמל', 'Wi-Fi authentication failed':'אימות Wi-Fi נכשל',
+  'English':'עברית',
+};
+const HE_LIST = {
+  'Light, calm visual refresh: brand blue, slate greys, clean gauges':'רענון עיצוב בהיר ורגוע: כחול מותג, גווני אפור־צפחה ומחוונים נקיים',
+  'Expired-token fix: JWT expiry check + global 401 → redirect to login with “Session expired” banner':'תיקון טוקן שפג תוקפו: בדיקת תוקף JWT + טיפול גלובלי ב־401 ← הפניה להתחברות עם ההודעה “פג תוקף החיבור”',
+  'Recent searches (saved in the browser)':'חיפושים אחרונים (נשמרים בדפדפן)',
+  'One-click Copy for MAC, phone and email, with toast confirmation':'העתקה בלחיצה של MAC, טלפון ואימייל, עם הודעת אישור',
+  'History & Timers buttons directly on device rows':'כפתורי היסטוריה וטיימרים ישירות בשורות המכשירים',
+  'Debounced Users filters + “Clear filters”':'מסננים מושהים בטבלת המשתמשים + “ניקוי מסננים”',
+  'Esc closes dialogs':'Esc סוגר חלונות',
+  'Danger Zone styling for the existing inactive-device Reset / Purge and Import tools':'עיצוב “אזור מסוכן” לכלי האיפוס / המחיקה של מכשירים לא פעילים ולייבוא הקיימים',
+};
+const HE_PATTERNS = [
+  [/^(\d+) customers? · (\d+) devices?$/, (m)=>m[1]+' לקוחות · '+m[2]+' מכשירים'],
+  [/^\((\d+) online\)$/, (m)=>'('+m[1]+' מחוברים)'],
+  [/^Devices \((\d+)\)$/, (m)=>'מכשירים ('+m[1]+')'],
+  [/^No (device|customer) found for “(.+)”.$/, (m)=>(m[1]==='device'?'לא נמצא מכשיר':'לא נמצא לקוח')+' עבור “'+m[2]+'”.'],
+  [/^Check the (.+) and try again.$/, (m)=>'בדקו את הפרטים ונסו שוב.'],
+  [/^▼ drop −(\d+)%$/, (m)=>'▼ ירידה של '+m[1]+'%'],
+  [/^⚠ (\d+) tenants? with a sudden online drop: (.+)$/, (m)=>'⚠ '+(m[1]==='1'?'טננט אחד עם ירידה פתאומית במחוברים: ':m[1]+' טננטים עם ירידה פתאומית במחוברים: ')+m[2]],
+  [/^(\d+) needs attention · (\d+) active$/, (m)=>m[1]+' דורש תשומת לב · '+m[2]+' פעילים'],
+  [/^all stable · (\d+) active$/, (m)=>'הכול יציב · '+m[1]+' פעילים'],
+  [/^across (\d+) tenants$/, (m)=>'ב־'+m[1]+' טננטים'],
+  [/^of ([\d,]+) active users$/, (m)=>'מתוך '+m[1]+' משתמשים פעילים'],
+  [/^of ([\d,]+) registered devices$/, (m)=>'מתוך '+m[1]+' מכשירים רשומים'],
+  [/^of ([\d,]+) registered users$/, (m)=>'מתוך '+m[1]+' משתמשים רשומים'],
+  [/^online users fell from ([\d,]+) yesterday to ([\d,]+) now\. Only (\d+)% of devices are online\.$/, (m)=>'המשתמשים המחוברים ירדו מ־'+m[1]+' אתמול ל־'+m[2]+' עכשיו. רק '+m[3]+'% מהמכשירים מחוברים.'],
+  [/^(\d+) months$/, (m)=>m[1]+' חודשים'],
+  [/^(\d+)\+ months$/, (m)=>m[1]+'+ חודשים'],
+  [/^([\d.]+) months$/, (m)=>m[1]+' חודשים'],
+  [/^(\d+) of (\d+)$/, (m)=>m[1]+' מתוך '+m[2]],
+  [/^under$/, ()=>'תחת'],
+  [/^⚠ Confirm (.+) Offline Devices$/, (m)=>'⚠ אישור '+trHE(m[1])+' של מכשירים לא מחוברים'],
+  [/^(.+) Offline Devices — Result$/, (m)=>trHE(m[1])+' של מכשירים לא מחוברים — תוצאה'],
+  [/^Type (PURGE|RESET) to confirm$/, (m)=>'הקלידו '+m[1]+' כדי לאשר'],
+  [/^Type (PURGE|RESET) \(case sensitive\) to enable the (.+) button\.$/, (m)=>'הקלידו '+m[1]+' (בדיוק כך, אותיות גדולות) כדי להפעיל את כפתור הפעולה.'],
+  [/^(Purge|Reset|Reset \(Keep History\)) \((\d+)\)$/, (m)=>trHE(m[1])+' ('+m[2]+')'],
+  [/^Skipped (\d+) device\(s\)$/, (m)=>'דולגו '+m[1]+' מכשירים'],
+  [/^(Successfully Imported|Already Registered|Already Imported|Failed to Import): (\d+)$/, (m)=>trHE(m[1])+': '+m[2]],
+  [/^Selected: (.+)$/, (m)=>'נבחר: '+m[1]],
+  [/^Device · (.+)$/, (m)=>'מכשיר · '+trHE(m[1])],
+  [/^(↻ )?Reset device$/, (m)=>'איפוס מכשיר'],
+  [/^Are you sure you want to (reset|reset \(keep history\)|purge) device$/, null],
+  [/^Site: (.+) · Tenant: (.+)$/, (m)=>'אתר: '+m[1]+' · טננט: '+m[2]],
+  [/^(\d+) users?$/, (m)=>m[1]+' משתמשים'],
+  [/^✕ Clear filters( \((\d+)\))?$/, (m)=>'✕ ניקוי מסננים'+(m[2]?' ('+m[2]+')':'')],
+  [/^Rows per page: (\d+)$/, (m)=>'שורות בעמוד: '+m[1]],
+  [/^(\d+)–(\d+) of (\d+)$/, (m)=>m[1]+'–'+m[2]+' מתוך '+m[3]],
+  [/^just now$/, ()=>'עכשיו'],
+  [/^(\d+) min ago$/, (m)=>'לפני '+m[1]+' דק׳'],
+  [/^(\d+) h ago$/, (m)=>'לפני '+m[1]+' שע׳'],
+  [/^(\d+) days? ago$/, (m)=>m[1]==='1'?'לפני יום':'לפני '+m[1]+' ימים'],
+  [/^(\d+) mo ago$/, (m)=>'לפני '+m[1]+' חודשים'],
+  [/^✓ Copied (MAC|email|phone|checklist)(.*)$/, (m)=>'✓ '+(m[1]==='checklist'?'הסיכום הועתק':'הועתק '+(m[1]==='MAC'?'MAC':m[1]==='email'?'אימייל':'טלפון'))+m[2]],
+  [/^✓ Signed in$/, ()=>'✓ התחברתם'],
+  [/^Type something to search$/, ()=>'הקלידו משהו לחיפוש'],
+  [/^Server returned$/, ()=>'השרת החזיר'],
+  [/^— session cleared$/, ()=>'— החיבור נוקה'],
+  [/^✓ (.+) simulated for (.+)$/, (m)=>'✓ '+trHE(m[1].replace(/ \(demo\)$/,''))+' הודמה עבור '+m[2]],
+  [/^OTP for$/, ()=>'קוד OTP עבור'],
+  [/^\(demo\)$/, ()=>'(דמו)'],
+  [/^✓ Note saved$/, ()=>'✓ ההערה נשמרה'],
+  [/^Filters cleared$/, ()=>'המסננים נוקו'],
+  [/^✓ Exported (\d+) devices to CSV$/, (m)=>'✓ '+m[1]+' מכשירים יוצאו ל־CSV'],
+  [/^(.+) simulated for (\d+) device\(s\)$/, (m)=>trHE(m[1])+' הודמתה עבור '+m[2]+' מכשירים'],
+  [/^(.+) — demo only$/, (m)=>trHE(m[1])+' — דמו בלבד'],
+  [/^Copy (MAC|email|phone)$/, (m)=>'העתקת '+(m[1]==='MAC'?'MAC':m[1]==='email'?'אימייל':'טלפון')],
+  [/^Signal (-?\d+) dBm$/, (m)=>'קליטה '+m[1]+' dBm'],
+  [/^Digit (\d)$/, (m)=>'ספרה '+m[1]],
+  [/^Sun–Thu$/, ()=>'א׳–ה׳'],
+  [/^Mon, Wed$/, ()=>'ב׳, ד׳'],
+];
+function trHE(s){
+  if (HE[s] !== undefined) return HE[s];
+  if (HE_LIST[s] !== undefined) return HE_LIST[s];
+  for (const [re, fn] of HE_PATTERNS) { const m = s.match(re); if (m && fn) return fn(m); }
+  return null;
+}
+
+Object.assign(HE, {
+  'Type a MAC (with or without : / -), a phone, an email or a customer name — the type is detected automatically.':'הקלידו כתובת MAC (עם או בלי ‎: / -), מספר טלפון, אימייל או שם לקוח — סוג החיפוש מזוהה אוטומטית.',
+  'Online right now':'מחוברים כרגע',
+  'Registered vs. active users and registered devices per tenant (existing':'משתמשים רשומים מול פעילים ומכשירים רשומים לכל טננט (השדות הקיימים',
+  'fields)':'בתשובה)',
+  'Unified search bar with restored':'שורת חיפוש מאוחדת עם כפתור',
+  'button and MAC cleanup (strips':', וניקוי MAC (הסרת',
+  'spaces)':'ורווחים)',
+  'Search by email via existing':'חיפוש לפי אימייל דרך',
+  'Needs a small backend addition from Nexog':'דורש תוספת קטנה בצד השרת של נקסוג',
+  'Name search needs a name filter on GET /api/users':'חיפוש לפי שם דורש מסנן name ב־GET /api/users',
+  'Keep Alive':'Keep Alive',
+});
+HE_PATTERNS.push(
+  [/^Detected: (MAC Address|Phone Number|Email|Customer Name)$/, (m)=>'זוהה: '+trHE(m[1])],
+  [/^(\d+) of (\d+) selected\. Only devices from this list are affected; right before running, the list is checked again and any device that came back online is skipped\.$/, (m)=>'נבחרו '+m[1]+' מתוך '+m[2]+'. רק מכשירים מהרשימה הזו מושפעים; רגע לפני הביצוע הרשימה נבדקת שוב, ומכשיר שחזר להיות מחובר ידולג.'],
+  [/^all tenants$/, ()=>'כל הטננטים'],
+  [/^(.+): (\d+)$/, (m)=>/^(SmartGrade|PowerNet|Dealor|Partner|Demo Lab)$/.test(m[1]) ? m[1]+': '+m[2] : null],
+);
+HE_PATTERNS.push(
+  [/^Looks up devices offline for more than (\d+) months under (.+)\. Nothing is changed until you confirm\.$/, (m)=>'מאתר מכשירים שלא היו מחוברים יותר מ־'+m[1]+' חודשים תחת '+(m[2]==='all tenants'?'כל הטננטים':m[2])+'. שום דבר לא משתנה עד שתאשרו.'],
+  [/^(\d+) of (\d+) selected\.$/, (m)=>'נבחרו '+m[1]+' מתוך '+m[2]+'.'],
+  [/^Only devices from this list are affected; right before running, the list is checked again and any device that came back online is skipped\.$/, ()=>'רק מכשירים מהרשימה הזו מושפעים; רגע לפני הביצוע הרשימה נבדקת שוב, ומכשיר שחזר להיות מחובר ידולג.'],
+  [/^(Purge|Reset|Reset \(Keep History\)) \((\d+)\) Devices$/, (m)=>trHE(m[1])+' של '+m[2]+' מכשירים'],
+  [/^Are you sure you want to (purge|reset|reset \(keep history\)) (\d+) device\(s\) that have been offline for more than (\d+) months under (.+)\?$/, (m)=>'האם אתם בטוחים שברצונכם לבצע '+({'purge':'מחיקה (Purge)','reset':'איפוס (Reset)','reset (keep history)':'איפוס ושמירת היסטוריה'}[m[1]])+' של '+m[2]+' מכשירים שלא היו מחוברים יותר מ־'+m[3]+' חודשים תחת '+(m[4]==='all tenants'?'כל הטננטים':m[4])+'?'],
+  [/^(Purge|Reset|Reset \(Keep History\)) completed for$/, (m)=>trHE(m[1])+' הושלמה עבור'],
+  [/^(\d+) needs attention · (\d+) active$/, (m)=>m[1]+' דורש תשומת לב · '+m[2]+' פעילים'],
+  [/^all stable · (\d+) active$/, (m)=>'הכול יציב · '+m[1]+' פעילים'],
+  [/^(.+) · demo only$/, (m)=>m[1]+' · דמו בלבד'],
+  [/^(purge|reset|reset \(keep history\))$/, (m)=>({'purge':'למחוק','reset':'לאפס','reset (keep history)':'לאפס ולשמור היסטוריה'}[m[1]])],
+);
+Object.assign(HE, {'registered devices':'מכשירים רשומים', 'mac':'MAC', 'phone':'טלפון', 'email':'אימייל'});
+let LANG = (()=>{ try { return localStorage.getItem('csrdemo.lang') || 'he'; } catch(e){ return 'he'; } })();
+const SKIP_TAGS = new Set(['SCRIPT','STYLE','CODE']);
+function translateTree(root){
+  if (!root) return;
+  const he = LANG === 'he';
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  const nodes = [];
+  if (root.nodeType === 3) nodes.push(root);
+  let n; while ((n = walker.nextNode())) nodes.push(n);
+  for (const node of nodes) {
+    if (node.nodeType === 3) {
+      if (node.parentElement && (SKIP_TAGS.has(node.parentElement.tagName) || node.parentElement.closest('[data-notr]'))) continue;
+      if (node.__en === undefined || (node.__last !== undefined && node.nodeValue !== node.__last)) node.__en = node.nodeValue;
+      const raw = node.__en;
+      let out = raw;
+      if (he) {
+        const core = raw.trim();
+        if (core) {
+          let t = trHE(core);
+          if (t === null && core.includes('→')) { const parts = core.split('→'); const tp = parts.map(p=>trHE(p.trim())); if (tp.some(x=>x!==null)) t = tp.map((x,i)=>x===null?parts[i].trim():x).join(' ← '); }
+          if (t !== null) { const lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0]; out = lead + t + tail; }
+        }
+      }
+      if (node.nodeValue !== out) node.nodeValue = out;
+      node.__last = out;
+    } else if (node.nodeType === 1) {
+      for (const a of ['placeholder','title','aria-label']) {
+        if (!node.hasAttribute(a)) continue;
+        const key = '__en_'+a;
+        const cur = node.getAttribute(a);
+        if (node[key] === undefined || (node['__last_'+a] !== undefined && cur !== node['__last_'+a])) node[key] = cur;
+        const orig = node[key];
+        let out = orig;
+        if (he) { const t = trHE(orig.trim()); if (t !== null) out = t; }
+        if (cur !== out) node.setAttribute(a, out);
+        node['__last_'+a] = out;
+      }
+    }
+  }
+}
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'he' ? 'rtl' : 'ltr';
+  document.title = LANG === 'he' ? 'IoTech CSR — דמו' : 'IoTech CSR — Demo';
+  $$('.langsw button').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
+  translateTree(document.body);
+}
+function setLang(l){
+  LANG = l; try { localStorage.setItem('csrdemo.lang', l); } catch(e){}
+  applyLang();
+}
+const __i18nObserver = new MutationObserver(muts => {
+  if (LANG !== 'he') return;
+  for (const m of muts) {
+    if (m.type === 'childList') m.addedNodes.forEach(nd => translateTree(nd));
+    else if (m.type === 'characterData') translateTree(m.target);
+  }
+});
+__i18nObserver.observe(document.body, {childList:true, subtree:true, characterData:true});
+$$('.langsw button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+applyLang();
 </script>
 </body>
 </html>
