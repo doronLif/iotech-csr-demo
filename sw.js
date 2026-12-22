@@ -1,5 +1,5 @@
 /* IoTech CSR demo service worker — caches the static portal and warehouse scanner. */
-const CACHE = 'iotech-csr-warehouse-v1';
+const CACHE = 'iotech-csr-warehouse-v2';
 const ASSETS = [
   './',
   './index.html',
