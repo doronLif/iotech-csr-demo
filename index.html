@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#305f9c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MAC Scanner">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>IoTech CSR — Demo</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23305f9c'/><path d='M9 21V13M16 21V8M23 21v-5' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <style>
 :root{
   --primary:#305f9c; --primary-dark:#254a7c; --primary-soft:#eaf1fa;
@@ -411,6 +419,61 @@ input.txt, textarea.txt{direction:auto}
 [dir=rtl] input.txt, [dir=rtl] textarea.txt{text-align:right}
 input.txt:placeholder-shown{direction:inherit}
 .ratio{unicode-bidi:isolate;direction:ltr;display:inline-block}
+
+/* ===== Warehouse / MAC Upload ===== */
+.wh-pickers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wh-picker .wh-picked{font-size:12.5px;margin:6px 0 8px}
+.wh-options{display:flex;flex-direction:column;gap:6px;max-height:168px;overflow:auto;border:1px solid var(--border);border-radius:10px;padding:6px;background:#fafbfc}
+.wh-opt{border:1px solid transparent;background:#fff;border-radius:8px;padding:10px 12px;text-align:start;min-height:44px;font-weight:500}
+.wh-opt:hover{border-color:#c3ccd8;background:#f8fbff}
+.wh-opt.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary);font-weight:650}
+.wh-switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:550;color:#475569;margin-inline-start:auto}
+.wh-modes{display:grid;grid-template-columns:1.05fr 1.15fr 1fr;gap:14px;align-items:stretch}
+.wh-mode{display:flex;flex-direction:column}
+.wh-mode .card-b{flex:1}
+.wh-single-btn{width:100%;justify-content:center;margin-top:10px;padding:12px 14px;font-size:15px;min-height:48px}
+.wh-ltr, .wh-ltr.mono, [dir=rtl] .wh-ltr, [dir=rtl] input.wh-ltr{direction:ltr!important;text-align:left!important;unicode-bidi:isolate}
+.wh-frame{position:relative;background:#0f172a;border-radius:12px;overflow:hidden;min-height:210px;aspect-ratio:4/3}
+.wh-frame video, .wh-frame #whHtml5, .wh-frame #whHtml5 video{width:100%;height:100%;object-fit:cover;display:block;background:#0f172a}
+.wh-frame #whHtml5{min-height:210px}
+.wh-reticle{pointer-events:none;position:absolute;inset:18% 12%;border:2px solid rgba(255,255,255,.72);border-radius:12px;box-shadow:0 0 0 999px rgba(15,23,42,.18)}
+.wh-frame.ok{box-shadow:0 0 0 4px #16a34a}
+.wh-frame.bad{box-shadow:0 0 0 4px #dc2626}
+.wh-frame.live .wh-reticle{border-color:#fff}
+.wh-cam-actions,.wh-manual-row,.wh-dock{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wh-cam-actions{margin-top:12px}
+.wh-cam-actions .btn, .wh-manual-row .btn, .wh-dock .btn{min-height:44px}
+.wh-manual{margin-top:14px}
+.wh-manual-row input{flex:1;min-width:160px}
+.wh-mac-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eef2f6}
+.wh-mac-row:last-child{border-bottom:0}
+.wh-undo{display:flex;align-items:center;gap:10px;padding:10px 18px;background:#f8fafc;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.wh-csv{margin:0;padding:10px 12px;background:#f8fafc;border:1px solid var(--border);border-radius:8px;max-height:220px;overflow:auto;white-space:pre;font-size:12px}
+.wh-res{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.wh-res.ok{background:#f4faf6;border-color:#cfe6d6}
+.wh-res.warn{background:#fbf8f1;border-color:#eadfca}
+.wh-res.bad{background:#fbf1f1;border-color:#efd3d3}
+.wh-res-h{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.wh-res-list{display:flex;gap:6px;flex-wrap:wrap}
+.wh-single-result{margin-top:12px;border-radius:10px;padding:10px 12px;border:1px solid var(--border)}
+.wh-single-result.ok{background:#f4faf6;border-color:#cfe6d6}
+.wh-single-result.warn{background:#fbf8f1;border-color:#eadfca}
+.wh-single-result.bad{background:#fbf1f1;border-color:#efd3d3}
+.wh-dock{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:transparent;padding:4px 0 8px;margin-top:4px}
+.wh-dock .btn.primary{flex:1;justify-content:center}
+.wh{padding-bottom:12px}
+@media (max-width:1100px){.wh-modes{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .wh-pickers{grid-template-columns:1fr}
+  .topbar{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px}
+  .brand{margin-right:0}
+  .nav{width:100%;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .nav a{min-height:44px;padding:10px 12px}
+  .topbar .right{margin-inline-start:auto}
+  main{padding:14px 12px 88px}
+  .wh-frame{min-height:240px}
+  .demobar{padding-inline:12px}
+}
 </style>
 </head>
 <body>
@@ -429,6 +492,7 @@ input.txt:placeholder-shown{direction:inherit}
     <a href="#/users" data-route="/users">Users</a>
     <a href="#/tenants" data-route="/tenants">Tenants</a>
     <a href="#/domains" data-route="/domains">Domains</a>
+    <a href="#warehouse" data-route="/warehouse">Warehouse Scanner</a>
   </nav>
   <div class="right">
     <button class="tbtn" id="btnChecklist" title="Summary of backend additions for the Nexog call">☰ Backend Additions <span class="count">2</span></button>
@@ -455,6 +519,9 @@ input.txt:placeholder-shown{direction:inherit}
 <div id="overlay"></div>
 <div class="toasts" id="toasts"></div>
 
+<script src="vendor/html5-qrcode.min.js"></script>
+<script src="vendor/xlsx.mini.min.js"></script>
+<script src="warehouse.js"></script>
 <script>
 /* ======================= DATA (fictional) ======================= */
 const NOW = Date.now();
@@ -641,7 +708,11 @@ let loginPreview = false;     // preview login while signed in
 let sessionExpiredFlag = false;
 let twofa = null;             // {username}
 
-function currentRoute(){ const h = location.hash.replace(/^#/,''); return h || '/'; }
+function currentRoute(){
+  const h = location.hash.replace(/^#/,'');
+  if (h === 'warehouse' || h === '/warehouse' || h.indexOf('warehouse') === 0) return '/warehouse';
+  return h || '/';
+}
 
 function render(){
   route = currentRoute();
@@ -649,12 +720,17 @@ function render(){
   $('#topbar').hidden = showLogin;
   closeMenus();
   if (showLogin) { renderLogin(); return; }
+  if (route !== '/warehouse' && window.WarehouseScanner) WarehouseScanner.stop();
   $$('#nav a').forEach(a => a.classList.toggle('active', a.dataset.route===route || (route==='/domains' && false)));
   const main = $('#main');
   if (route === '/users') renderUsers(main);
   else if (route === '/tenants') renderTenants(main);
   else if (route === '/domains') renderDomains(main);
   else if (route === '/account') renderAccount(main);
+  else if (route === '/warehouse') {
+    if (window.WarehouseScanner) WarehouseScanner.render(main);
+    else main.innerHTML = '<div class="empty">Warehouse scanner failed to load.</div>';
+  }
   else renderHome(main);
   main.insertAdjacentHTML('beforeend', '<div class="foot-note">IoTech CSR · Light UI refresh demo · Sample data only · Press <b>Esc</b> to close any dialog</div>');
 }
@@ -1498,6 +1574,7 @@ const HE = {
   'Marks a feature that needs a small backend addition from Nexog':'מסמן יכולת שדורשת תוספת קטנה בצד השרת של נקסוג',
   'API +':'API +',
   '⌂ Home':'⌂ בית', 'Users':'משתמשים', 'Tenants':'טננטים', 'Domains':'דומיינים',
+  'Warehouse Scanner':'סורק מחסן',
   '☰ Backend Additions':'☰ תוספות לשרת', 'Summary of backend additions for the Nexog call':'סיכום התוספות לשרת לשיחה עם נקסוג',
   'Yoda':'יודה', '⚙ Settings':'⚙ הגדרות',
   '🔐 Preview Login / OTP screen':'🔐 תצוגה מקדימה של מסך התחברות / קוד SMS',
@@ -1809,6 +1886,90 @@ const __i18nObserver = new MutationObserver(muts => {
 });
 __i18nObserver.observe(document.body, {childList:true, subtree:true, characterData:true});
 $$('.langsw button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+Object.assign(HE, {
+  'Warehouse / MAC Upload':'מחסן / העלאת MAC',
+  'Upload one MAC now, scan a warehouse batch, or import a CSV / Excel shipment. Replaces the legacy Android warehouse app.':'העלו MAC אחד עכשיו, סרקו אצוות מחסן, או ייבאו משלוח CSV / Excel. מחליף את אפליקציית המחסן הישנה לאנדרואיד.',
+  'Demo Mode':'מצב דמו', 'Live API':'API חי',
+  'Demo Mode is on. Tenants, products and import results are simulated. Nothing is sent to any server.':'מצב דמו פעיל. טננטים, מוצרים ותוצאות הייבוא מדומים. שום דבר לא נשלח לשרת.',
+  'Live API mode uses':'מצב API חי משתמש ב־',
+  'with a Bearer JWT.':'עם JWT מסוג Bearer.',
+  'Tenant and catalog number':'טננט ומק״ט',
+  'Catalog Number':'מק״ט',
+  'Search…':'חיפוש…',
+  'None selected':'לא נבחר',
+  'Selected:':'נבחר:',
+  'No matches':'אין התאמות',
+  'Show MAC addresses with colons':'הצגת כתובות MAC עם נקודתיים',
+  'Quick Single-MAC Upload':'העלאת MAC בודד',
+  'For a customer call about one device that missed the bulk Excel upload. Type or paste a single MAC and upload it immediately.':'לשיחת לקוח על מכשיר אחד שפוספס בהעלאת האקסל המרוכזת. הקלידו או הדביקו MAC אחד והעלו אותו מיד.',
+  'Single MAC':'MAC בודד',
+  'Upload Single MAC':'העלה MAC עכשיו',
+  'Uploading…':'מעלה…',
+  'Uses':'משתמש ב־',
+  'with a 1-row CSV. No camera or batch list required.':'עם CSV של שורה אחת. אין צורך במצלמה או ברשימת אצווה.',
+  'This MAC was uploaded and saved.':'ה־MAC הועלה ונשמר.',
+  'This MAC is already registered.':'ה־MAC כבר רשום.',
+  'This MAC could not be imported.':'לא ניתן לייבא את ה־MAC.',
+  'Camera batch scanner':'סורק אצווה במצלמה',
+  'Continuous rear-camera barcode / QR scanning for warehouse phones. Pin this page to the home screen for pocket use.':'סריקת ברקוד / QR רציפה במצלמה האחורית לטלפוני מחסן. אפשר להצמיד את העמוד למסך הבית לשימוש בכיס.',
+  'Start camera':'הפעלת מצלמה', 'Stop camera':'עצירת מצלמה', 'Torch':'פנס',
+  'Simulate Scan':'הדמיית סריקה', 'Simulate invalid':'הדמיית סריקה לא תקינה',
+  'Add MAC to batch':'הוספת MAC לאצווה', 'Add to batch':'הוספה לאצווה',
+  'Accepts 6 hex pairs with optional : . or - separators. Duplicates are ignored regardless of letter case.':'מקבל 6 זוגות הקס עם מפרידי : . או - אופציונליים. כפילויות מתעלמות בלי תלות באותיות גדולות או קטנות.',
+  'Bulk CSV / Excel upload':'העלאת CSV / Excel מרוכזת',
+  'For large shipments: choose a CSV or Excel file, review the MAC list, then import.':'למשלוחים גדולים: בחרו קובץ CSV או Excel, עברו על רשימת ה־MAC ואז ייבאו.',
+  'CSV or Excel file':'קובץ CSV או Excel',
+  'Use a sample CSV':'שימוש ב־CSV לדוגמה',
+  'Choose a CSV or Excel file from a large shipment.':'בחרו קובץ CSV או Excel ממשלוח גדול.',
+  'Import file':'ייבוא הקובץ',
+  'Scanned batch':'אצווה שנסרקה',
+  'MAC(s)':'כתובות MAC',
+  'Clear batch':'ניקוי האצווה',
+  'No MAC addresses in this batch yet.':'אין עדיין כתובות MAC באצווה זו.',
+  'Remove':'הסרה', 'Remove MAC':'הסרת MAC', 'Undo':'ביטול',
+  'Import batch':'ייבוא האצווה', 'Download CSV':'הורדת CSV',
+  'Loading warehouse…':'טוען את המחסן…',
+  'Warehouse scanner failed to load.':'סורק המחסן לא נטען.',
+  'Select a tenant and catalog number first':'בחרו קודם טננט ומק״ט',
+  'Invalid MAC address':'כתובת MAC לא תקינה',
+  'Duplicate MAC — already in this batch':'MAC כפול — כבר נמצא באצווה זו',
+  'Scan or enter at least one MAC':'סרקו או הזינו לפחות MAC אחד',
+  'Confirm import':'אישור ייבוא', 'Confirm file import':'אישור ייבוא קובץ',
+  'CSV payload · import.csv':'תוכן CSV · import.csv',
+  'Importing…':'מייבא…',
+  'Import results':'תוצאות ייבוא',
+  'Saved':'נשמרו', 'Already Registered':'כבר רשומים', 'Failed':'נכשלו',
+  'None':'אין',
+  'Retry failed items':'ניסיון חוזר לפריטים שנכשלו',
+  'Start a new batch':'התחלת אצווה חדשה',
+  'This removes every scanned MAC from the current batch.':'פעולה זו מסירה כל MAC שנסרק מהאצווה הנוכחית.',
+  'Tenant and catalog number stay selected.':'הטננט והמק״ט נשארים בחורים.',
+  'Batch cleared':'האצווה נוקתה',
+  'Batch is already empty':'האצווה כבר ריקה',
+  'Failed items restored to the batch':'הפריטים שנכשלו הוחזרו לאצווה',
+  'Ready for a new batch':'מוכן לאצווה חדשה',
+  'Downloaded import.csv':'הקובץ import.csv הורד',
+  'Camera unavailable — use manual entry or Simulate Scan':'המצלמה אינה זמינה — השתמשו בהזנה ידנית או בהדמיית סריקה',
+  'Torch is not available on this camera':'הפנס אינו זמין במצלמה זו',
+  'Could not load tenants or products':'לא ניתן לטעון טננטים או מוצרים',
+  'Could not read file':'לא ניתן לקרוא את הקובץ',
+  'Use a CSV or Excel file':'השתמשו בקובץ CSV או Excel',
+  'Excel parser failed to load':'מפענח ה־Excel לא נטען',
+  'JWT':'JWT', 'Bearer token':'טוקן Bearer',
+  'Removed':'הוסר',
+});
+HE_PATTERNS.push(
+  [/^Selected: (.+)$/, (m)=>'נבחר: '+m[1]],
+  [/^Added (.+)$/, (m)=>'נוסף '+m[1]],
+  [/^Saved (.+)$/, (m)=>'נשמר '+m[1]],
+  [/^Already registered (.+)$/, (m)=>'כבר רשום '+m[1]],
+  [/^Failed (.+)$/, (m)=>'נכשל '+m[1]],
+  [/^Clear (\d+) scanned MAC address\(es\)\? Tenant and catalog number stay selected\.$/, (m)=>'לנקות '+m[1]+' כתובות MAC שנסרקו? הטננט והמק״ט נשארים בחורים.'],
+  [/^Import (\d+) device\(s\) as (.+) under (.+)\?$/, (m)=>'לייבא '+m[1]+' מכשירים כ־'+m[2]+' תחת '+m[3]+'?'],
+  [/^Loaded (\d+) MAC\(s\) from (.+)$/, (m)=>'נטענו '+m[1]+' כתובות MAC מ־'+m[2]],
+  [/^Skipped (\d+) row\(s\) that were not valid MAC addresses\.$/, (m)=>'דולגו '+m[1]+' שורות שאינן כתובות MAC תקינות.'],
+  [/^Import failed: (.+)$/, (m)=>'הייבוא נכשל: '+m[1]],
+);
 applyLang();
 </script>
 </body>
