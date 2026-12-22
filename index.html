@@ -700,7 +700,6 @@ function lastOnlineCell(d){
   return '<span class="rel" title="'+fmtDate(d.lastOnline)+'"><span class="dot '+dot+'"></span>'+rel(d.lastOnline)+'</span>';
 }
 const normalizeMac = s => s.replace(/[:\-\s.]/g,'').toUpperCase();
-const prettyMac = m => m.replace(/(.{2})(?=.)/g,'$1:');
 
 /* ======================= ROUTER / SESSION ======================= */
 let route = '/';
@@ -870,7 +869,7 @@ function renderHome(main){
   + ' </form>'
   + ' <div class="hint" id="hint"></div>'
   + ' <div class="recent" id="recent"></div>'
-  + ' <div class="try"><span>Try:</span><code data-try="08:F9:E0:57:C5:36">08:F9:E0:57:C5:36</code><code data-try="052-1234567">052-1234567</code><code data-try="yael.cohen@example.com">yael.cohen@example.com</code><code data-try="Cohen">Cohen</code></div>'
+  + ' <div class="try"><span>Try:</span><code data-try="08F9E057C536">08F9E057C536</code><code data-try="052-1234567">052-1234567</code><code data-try="yael.cohen@example.com">yael.cohen@example.com</code><code data-try="Cohen">Cohen</code></div>'
   + '</div>'
   + '<div class="results" id="results"></div>'
 
@@ -1888,7 +1887,7 @@ __i18nObserver.observe(document.body, {childList:true, subtree:true, characterDa
 $$('.langsw button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
 Object.assign(HE, {
   'Warehouse / MAC Upload':'מחסן / העלאת MAC',
-  'Upload one MAC now, scan a warehouse batch, or import a CSV / Excel shipment. Replaces the legacy Android warehouse app.':'העלו MAC אחד עכשיו, סרקו אצוות מחסן, או ייבאו משלוח CSV / Excel. מחליף את אפליקציית המחסן הישנה לאנדרואיד.',
+  'Upload one MAC now, scan a warehouse batch, or import a CSV / Excel shipment. Replaces the legacy Android warehouse app.':'העלו MAC אחד עכשיו, סרקו רשימת מחסן, או ייבאו משלוח CSV / Excel. מחליף את אפליקציית המחסן הישנה לאנדרואיד.',
   'Demo Mode':'מצב דמו', 'Live API':'API חי',
   'Demo Mode is on. Tenants, products and import results are simulated. Nothing is sent to any server.':'מצב דמו פעיל. טננטים, מוצרים ותוצאות הייבוא מדומים. שום דבר לא נשלח לשרת.',
   'Live API mode uses':'מצב API חי משתמש ב־',
@@ -1899,40 +1898,39 @@ Object.assign(HE, {
   'None selected':'לא נבחר',
   'Selected:':'נבחר:',
   'No matches':'אין התאמות',
-  'Show MAC addresses with colons':'הצגת כתובות MAC עם נקודתיים',
   'Quick Single-MAC Upload':'העלאת MAC בודד',
   'For a customer call about one device that missed the bulk Excel upload. Type or paste a single MAC and upload it immediately.':'לשיחת לקוח על מכשיר אחד שפוספס בהעלאת האקסל המרוכזת. הקלידו או הדביקו MAC אחד והעלו אותו מיד.',
   'Single MAC':'MAC בודד',
   'Upload Single MAC':'העלה MAC עכשיו',
   'Uploading…':'מעלה…',
   'Uses':'משתמש ב־',
-  'with a 1-row CSV. No camera or batch list required.':'עם CSV של שורה אחת. אין צורך במצלמה או ברשימת אצווה.',
+  'with a 1-row CSV. No camera or batch list required.':'עם CSV של שורה אחת. אין צורך במצלמה או ברשימת סריקה.',
   'This MAC was uploaded and saved.':'ה־MAC הועלה ונשמר.',
   'This MAC is already registered.':'ה־MAC כבר רשום.',
   'This MAC could not be imported.':'לא ניתן לייבא את ה־MAC.',
-  'Camera batch scanner':'סורק אצווה במצלמה',
+  'Camera batch scanner':'סריקת רשימה במצלמה',
   'Continuous rear-camera barcode / QR scanning for warehouse phones. Pin this page to the home screen for pocket use.':'סריקת ברקוד / QR רציפה במצלמה האחורית לטלפוני מחסן. אפשר להצמיד את העמוד למסך הבית לשימוש בכיס.',
   'Start camera':'הפעלת מצלמה', 'Stop camera':'עצירת מצלמה', 'Torch':'פנס',
   'Simulate Scan':'הדמיית סריקה', 'Simulate invalid':'הדמיית סריקה לא תקינה',
-  'Add MAC to batch':'הוספת MAC לאצווה', 'Add to batch':'הוספה לאצווה',
-  'Accepts 6 hex pairs with optional : . or - separators. Duplicates are ignored regardless of letter case.':'מקבל 6 זוגות הקס עם מפרידי : . או - אופציונליים. כפילויות מתעלמות בלי תלות באותיות גדולות או קטנות.',
+  'Add MAC to batch':'הוספת MAC לרשימה', 'Add to batch':'הוספה לרשימה',
+  'Use 12 uppercase hex characters, for example 08F9E0AABB01. Colons, dashes, dots, and spaces are removed automatically. Duplicates are ignored regardless of letter case.':'השתמשו ב־12 תווי הקס באותיות גדולות, למשל 08F9E0AABB01. נקודתיים, מקפים, נקודות ורווחים מוסרים אוטומטית. כפילויות מתעלמות בלי תלות באותיות גדולות או קטנות.',
   'Bulk CSV / Excel upload':'העלאת CSV / Excel מרוכזת',
   'For large shipments: choose a CSV or Excel file, review the MAC list, then import.':'למשלוחים גדולים: בחרו קובץ CSV או Excel, עברו על רשימת ה־MAC ואז ייבאו.',
   'CSV or Excel file':'קובץ CSV או Excel',
   'Use a sample CSV':'שימוש ב־CSV לדוגמה',
   'Choose a CSV or Excel file from a large shipment.':'בחרו קובץ CSV או Excel ממשלוח גדול.',
   'Import file':'ייבוא הקובץ',
-  'Scanned batch':'אצווה שנסרקה',
+  'Scanned batch':'רשימת סריקה',
   'MAC(s)':'כתובות MAC',
-  'Clear batch':'ניקוי האצווה',
-  'No MAC addresses in this batch yet.':'אין עדיין כתובות MAC באצווה זו.',
+  'Clear batch':'נקה רשימה',
+  'No MAC addresses in this batch yet.':'אין עדיין כתובות MAC ברשימה זו.',
   'Remove':'הסרה', 'Remove MAC':'הסרת MAC', 'Undo':'ביטול',
-  'Import batch':'ייבוא האצווה', 'Download CSV':'הורדת CSV',
+  'Import batch':'העלה רשימה', 'Download CSV':'הורדת CSV',
   'Loading warehouse…':'טוען את המחסן…',
   'Warehouse scanner failed to load.':'סורק המחסן לא נטען.',
   'Select a tenant and catalog number first':'בחרו קודם טננט ומק״ט',
   'Invalid MAC address':'כתובת MAC לא תקינה',
-  'Duplicate MAC — already in this batch':'MAC כפול — כבר נמצא באצווה זו',
+  'Duplicate MAC — already in this batch':'MAC כפול — כבר נמצא ברשימה זו',
   'Scan or enter at least one MAC':'סרקו או הזינו לפחות MAC אחד',
   'Confirm import':'אישור ייבוא', 'Confirm file import':'אישור ייבוא קובץ',
   'CSV payload · import.csv':'תוכן CSV · import.csv',
@@ -1941,13 +1939,13 @@ Object.assign(HE, {
   'Saved':'נשמרו', 'Already Registered':'כבר רשומים', 'Failed':'נכשלו',
   'None':'אין',
   'Retry failed items':'ניסיון חוזר לפריטים שנכשלו',
-  'Start a new batch':'התחלת אצווה חדשה',
-  'This removes every scanned MAC from the current batch.':'פעולה זו מסירה כל MAC שנסרק מהאצווה הנוכחית.',
+  'Start a new batch':'התחל רשימה חדשה',
+  'This removes every scanned MAC from the current batch.':'פעולה זו מסירה כל MAC שנסרק מהרשימה הנוכחית.',
   'Tenant and catalog number stay selected.':'הטננט והמק״ט נשארים בחורים.',
-  'Batch cleared':'האצווה נוקתה',
-  'Batch is already empty':'האצווה כבר ריקה',
-  'Failed items restored to the batch':'הפריטים שנכשלו הוחזרו לאצווה',
-  'Ready for a new batch':'מוכן לאצווה חדשה',
+  'Batch cleared':'הרשימה נוקתה',
+  'Batch is already empty':'הרשימה כבר ריקה',
+  'Failed items restored to the batch':'הפריטים שנכשלו הוחזרו לרשימה',
+  'Ready for a new batch':'מוכן לרשימה חדשה',
   'Downloaded import.csv':'הקובץ import.csv הורד',
   'Camera unavailable — use manual entry or Simulate Scan':'המצלמה אינה זמינה — השתמשו בהזנה ידנית או בהדמיית סריקה',
   'Torch is not available on this camera':'הפנס אינו זמין במצלמה זו',

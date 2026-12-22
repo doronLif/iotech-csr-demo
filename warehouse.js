@@ -2,8 +2,8 @@
 (function (global) {
   'use strict';
 
-  const MAC_RE = /^([0-9A-Fa-f]{2}[:.-]?){5}[0-9A-Fa-f]{2}$/;
-  const MAC_FIND = /(?:[0-9A-Fa-f]{2}[:.\-]?){5}[0-9A-Fa-f]{2}/;
+  const MAC_RE = /^[0-9A-F]{12}$/;
+  const MAC_FIND = /(?:[0-9A-Fa-f]{2}[:.\-\s]?){5}[0-9A-Fa-f]{2}|[0-9A-Fa-f]{12}/;
   const STORE_KEY = 'warehouse';
   const API_BASE = 'https://api.iotechv.com/';
 
@@ -24,7 +24,6 @@
     tenantId: null,
     productId: null,
     macs: [],
-    colonFormat: true,
     tenants: [],
     products: [],
     tenantQuery: '',
@@ -81,8 +80,9 @@
       state.jwt = v.jwt || '';
       state.tenantId = v.tenantId ?? null;
       state.productId = v.productId ?? null;
-      state.macs = Array.isArray(v.macs) ? v.macs.filter(m => typeof m === 'string') : [];
-      state.colonFormat = v.colonFormat !== false;
+      state.macs = Array.isArray(v.macs)
+        ? v.macs.filter(m => typeof m === 'string').map(compactMac).filter(m => MAC_RE.test(m))
+        : [];
     } catch (e) { /* ignore corrupt storage */ }
   }
 
@@ -93,8 +93,7 @@
         jwt: state.jwt,
         tenantId: state.tenantId,
         productId: state.productId,
-        macs: state.macs,
-        colonFormat: state.colonFormat,
+        macs: state.macs.map(compactMac),
       }));
     } catch (e) { /* quota / private mode */ }
   }
@@ -103,23 +102,33 @@
     return String(s || '').replace(/[:.\-\s]/g, '').toUpperCase();
   }
   function prettyMac(s) {
-    const c = compactMac(s);
-    return c.length === 12 ? c.replace(/(.{2})(?=.)/g, '$1:') : String(s || '').toUpperCase();
+    return compactMac(s);
   }
   function displayMac(s) {
-    return state.colonFormat ? prettyMac(s) : compactMac(s);
+    return compactMac(s);
   }
   function extractMac(raw) {
     const s = String(raw || '').trim();
-    if (MAC_RE.test(s)) return s;
+    const compact = compactMac(s);
+    if (MAC_RE.test(compact)) return compact;
     const m = s.toUpperCase().match(MAC_FIND);
-    return m ? m[0] : s;
+    return m ? compactMac(m[0]) : compact;
   }
   function isValidMac(raw) {
-    return MAC_RE.test(String(raw || '').trim());
+    return MAC_RE.test(compactMac(extractMac(raw)));
   }
   function macKey(raw) {
     return compactMac(extractMac(raw));
+  }
+  function bindMacField(inp) {
+    if (!inp) return;
+    const apply = () => {
+      const next = compactMac(inp.value);
+      if (inp.value !== next) inp.value = next;
+    };
+    inp.addEventListener('input', apply);
+    inp.addEventListener('paste', () => setTimeout(apply, 0));
+    inp.addEventListener('blur', apply);
   }
 
   function selectedTenant() {
@@ -150,7 +159,7 @@
     const type = product ? product.catalogNum : '';
     const tname = tenant ? tenant.name : '';
     const rows = ['mac,type,tenant'].concat((macs || state.macs).map(m =>
-      [prettyMac(m), type, tname].map(csvEscape).join(',')
+      [compactMac(m), type, tname].map(csvEscape).join(',')
     ));
     return rows.join('\n') + '\n';
   }
@@ -200,9 +209,9 @@
         return;
       }
       const key = macKey(found);
-      if (seen.has(key)) { skipped.push(prettyMac(found) + ' (duplicate)'); return; }
+      if (seen.has(key)) { skipped.push(compactMac(found) + ' (duplicate)'); return; }
       seen.add(key);
-      macs.push(prettyMac(found));
+      macs.push(compactMac(found));
     });
     return { macs, skipped };
   }
@@ -267,7 +276,7 @@
         for (const k of keys) if (obj && Array.isArray(obj[k])) return obj[k];
         return null;
       };
-      const asMacs = arr => (arr || []).map(x => typeof x === 'string' ? prettyMac(x) : prettyMac(x.mac || x.MAC || x.id || '')).filter(Boolean);
+      const asMacs = arr => (arr || []).map(x => typeof x === 'string' ? compactMac(x) : compactMac(x.mac || x.MAC || x.id || '')).filter(Boolean);
       if (data && typeof data === 'object') {
         const saved = pick(data, ['saved', 'Saved', 'success', 'imported', 'SuccessfullyImported']);
         const already = pick(data, ['alreadyRegistered', 'AlreadyRegistered', 'already', 'duplicates']);
@@ -276,14 +285,14 @@
           return { saved: asMacs(saved), alreadyRegistered: asMacs(already), failed: asMacs(failed) };
         }
       }
-      return { saved: sentMacs.map(prettyMac), alreadyRegistered: [], failed: [] };
+      return { saved: sentMacs.map(compactMac), alreadyRegistered: [], failed: [] };
     },
     demoImport(macs) {
       const existing = new Set(((typeof DEVICES !== 'undefined' && Array.isArray(DEVICES)) ? DEVICES : []).map(d => compactMac(d.mac)));
       const saved = [], alreadyRegistered = [], failed = [];
       macs.forEach(m => {
         const key = compactMac(m);
-        const shown = prettyMac(m);
+        const shown = compactMac(m);
         if (existing.has(key)) alreadyRegistered.push(shown);
         else if (key.endsWith('00')) failed.push(shown);
         else saved.push(shown);
@@ -351,9 +360,9 @@
       feedback(false, 'Duplicate MAC — already in this batch');
       return false;
     }
-    state.macs.push(displayMac(candidate));
+    state.macs.push(compactMac(candidate));
     saveStore();
-    feedback(true, 'Added ' + prettyMac(candidate));
+    feedback(true, 'Added ' + compactMac(candidate));
     refreshBatch();
     const inp = $('#whMacInput');
     if (inp && source === 'manual') { inp.value = ''; inp.focus(); }
@@ -383,7 +392,7 @@
     const bar = $('#whUndo');
     if (!bar || !state.lastRemoved) return;
     bar.hidden = false;
-    bar.querySelector('[data-mac]').textContent = prettyMac(state.lastRemoved.mac);
+    bar.querySelector('[data-mac]').textContent = compactMac(state.lastRemoved.mac);
   }
   function hideUndo() {
     const bar = $('#whUndo');
@@ -420,7 +429,7 @@
     const title = kind === 'saved' ? 'Saved' : kind === 'already' ? 'Already Registered' : 'Failed';
     const cls = kind === 'saved' ? 'ok' : kind === 'already' ? 'warn' : 'bad';
     return '<div class="wh-single-result ' + cls + '" id="whSingleResult">'
-      + '<div class="wh-res-h"><b>' + title + '</b><span class="mono" dir="ltr" data-notr>' + esc(prettyMac(mac)) + '</span></div>'
+      + '<div class="wh-res-h"><b>' + title + '</b><span class="mono" dir="ltr" data-notr>' + esc(compactMac(mac)) + '</span></div>'
       + '<div class="small">' + (kind === 'saved'
         ? 'This MAC was uploaded and saved.'
         : kind === 'already'
@@ -442,7 +451,7 @@
     }
     const btn = $('#whSingleUpload');
     if (btn) { btn.disabled = true; btn.textContent = 'Uploading…'; }
-    const mac = prettyMac(candidate);
+    const mac = compactMac(candidate);
     const csv = buildCsv([mac]);
     try {
       const result = await WarehouseAPI.importCsv(csv, [mac]);
@@ -767,7 +776,7 @@
     do {
       mac = '08F9E0' + Array.from({ length: 6 }, () => Math.floor(Math.random() * 16).toString(16).toUpperCase()).join('');
     } while (state.macs.some(m => macKey(m) === mac) || mac.endsWith('00'));
-    addMac(prettyMac(mac), 'sim');
+    addMac(mac, 'sim');
   }
 
   function viewHTML() {
@@ -791,7 +800,6 @@
       + pickerHTML('tenant', 'Tenant', state.tenantQuery, state.tenants, state.tenantId, t => t.name)
       + pickerHTML('product', 'Catalog Number', state.productQuery, state.products, state.productId, productLabel)
       + '</div>'
-      + '<label class="wh-switch" style="margin-top:12px"><input type="checkbox" id="whColon" ' + (state.colonFormat ? 'checked' : '') + '> Show MAC addresses with colons</label>'
       + '<div class="small muted" style="margin-top:6px">API: <span class="mono" dir="ltr">GET api/v1/tenants</span> · <span class="mono" dir="ltr">GET api/v1/products</span></div>'
       + '</div></div>'
 
@@ -801,14 +809,14 @@
       + '<p class="small muted">For a customer call about one device that missed the bulk Excel upload. Type or paste a single MAC and upload it immediately.</p>'
       + '<form id="whSingleForm" autocomplete="off">'
       + '<label class="lbl" for="whSingleMac">Single MAC</label>'
-      + '<input class="txt wh-ltr mono" id="whSingleMac" dir="ltr" inputmode="text" placeholder="AA:BB:CC:DD:EE:FF" spellcheck="false">'
+      + '<input class="txt wh-ltr mono" id="whSingleMac" dir="ltr" inputmode="text" placeholder="08F9E0AABB01" spellcheck="false" maxlength="32">'
       + '<button class="btn primary wh-single-btn" type="submit" id="whSingleUpload">Upload Single MAC</button>'
       + '</form>'
       + '<div class="small muted" style="margin-top:8px">Uses <span class="mono" dir="ltr">POST api/v1/devices/import</span> with a 1-row CSV. No camera or batch list required.</div>'
       + '<div class="try" style="margin-top:8px"><span>Try:</span>'
-      + '<code data-single-try="08:F9:E0:AA:BB:01">08:F9:E0:AA:BB:01</code>'
-      + '<code data-single-try="08:F9:E0:57:C5:36">08:F9:E0:57:C5:36</code>'
-      + '<code data-single-try="08:F9:E0:00:00:00">08:F9:E0:00:00:00</code></div>'
+      + '<code data-single-try="08F9E0AABB01">08F9E0AABB01</code>'
+      + '<code data-single-try="08F9E057C536">08F9E057C536</code>'
+      + '<code data-single-try="08F9E0000000">08F9E0000000</code></div>'
       + '<div id="whSingleResultWrap">' + (state.lastSingle ? singleResultHTML(state.lastSingle.result, state.lastSingle.mac) : '') + '</div>'
       + '</div></section>'
 
@@ -823,9 +831,9 @@
       + '</div>'
       + '<form class="wh-manual" id="whManual" autocomplete="off">'
       + '<label class="lbl" for="whMacInput">Add MAC to batch</label>'
-      + '<div class="wh-manual-row"><input class="txt wh-ltr mono" id="whMacInput" dir="ltr" inputmode="text" placeholder="AA:BB:CC:DD:EE:FF" spellcheck="false">'
+      + '<div class="wh-manual-row"><input class="txt wh-ltr mono" id="whMacInput" dir="ltr" inputmode="text" placeholder="08F9E0AABB01" spellcheck="false" maxlength="32">'
       + '<button class="btn" type="submit">Add to batch</button></div>'
-      + '<div class="small muted">Accepts 6 hex pairs with optional : . or - separators. Duplicates are ignored regardless of letter case.</div>'
+      + '<div class="small muted">Use 12 uppercase hex characters, for example 08F9E0AABB01. Colons, dashes, dots, and spaces are removed automatically. Duplicates are ignored regardless of letter case.</div>'
       + '</form></div></section>'
 
       + '<section class="card wh-mode" id="whModeBulk"><div class="card-h"><h2>Bulk CSV / Excel upload</h2></div><div class="card-b">'
@@ -864,13 +872,8 @@
     };
     const jwt = $('#whJwt', main);
     if (jwt) jwt.onchange = async () => { state.jwt = jwt.value.trim(); saveStore(); await loadCatalog(); render(main); };
-    const colon = $('#whColon', main);
-    if (colon) colon.onchange = () => {
-      state.colonFormat = colon.checked;
-      state.macs = state.macs.map(displayMac);
-      saveStore();
-      refreshBatch();
-    };
+    bindMacField($('#whSingleMac', main));
+    bindMacField($('#whMacInput', main));
 
     $('#whSingleForm', main).onsubmit = e => { e.preventDefault(); uploadSingleMac(); };
     $$('[data-single-try]', main).forEach(c => c.onclick = () => {
@@ -912,7 +915,7 @@
     };
     $('#whBulkSample', main).onclick = () => {
       state.bulkName = 'shipment-sample.csv';
-      state.bulkMacs = ['08:F9:E0:AA:BB:11', '08:F9:E0:57:C5:36', '08:F9:E0:00:00:00'];
+      state.bulkMacs = ['08F9E0AABB11', '08F9E057C536', '08F9E0000000'];
       state.bulkSkipped = [];
       refreshBulk();
     };
